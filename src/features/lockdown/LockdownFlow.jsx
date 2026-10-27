@@ -3,7 +3,8 @@ import { useState } from "react";
 import LockdownDashboard from "./LockdownDashboard";
 import LockdownSetup from "./LockdownSetup";
 import LockdownSuccess from "./LockdownSuccess";
-import "./lockdown.css";
+
+
 
 const initialMaterials = [
   { id: 1, name: "Reading 1", locked: true, showInMaterials: true },

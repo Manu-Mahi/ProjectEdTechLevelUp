@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 //import './index.css';
+import './Sidebar.css';
 
 function Sidebar({activeSection, onNavigate}) {
     return (

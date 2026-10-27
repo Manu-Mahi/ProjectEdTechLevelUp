@@ -1,5 +1,6 @@
 //import necessary libraries
 //import react from "react";
+import './lockdownSuccess.css';
 
 //temp reading class so my code works, will be replaced
 function Reading (label, locked) {

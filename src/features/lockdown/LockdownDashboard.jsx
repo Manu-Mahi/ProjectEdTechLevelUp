@@ -1,4 +1,4 @@
-import './lockdown.css';
+import './lockdownDashboard.css';
 
 function LockdownDashboard({onSelectExam}) {
     return (
