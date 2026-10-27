@@ -1,5 +1,5 @@
 //import necessary libraries
-import react from "react";
+//import react from "react";
 
 //temp reading class so my code works, will be replaced
 function Reading (label, locked) {
@@ -8,12 +8,18 @@ function Reading (label, locked) {
 };
 
 //lockdown success page
-function LockdownSuccess ({
-        materials = [new Reading("Reading 1", true), new Reading("Reading 2", false), new Reading("Lecture 1", true)], 
-        courseName = "BIO 4321.01", 
-        assignmentName = "Exam 1", 
-        dueDate = new Date("October 16, 2026 23:59:59")
-    })
+function LockdownSuccess({
+    materials = [
+        new Reading("Reading 1", true),
+        new Reading("Reading 2", false),
+        new Reading("Lecture 1", true)
+    ],
+    courseName = "BIO 4321.01",
+    assignmentName = "Exam 1",
+    dueDate = new Date("October 16, 2026 23:59:59"),
+    onBack,
+    onFinish
+})
     // ^^ default values, can be overridden by parent component
     {
         //healper functions to format data for display
@@ -57,14 +63,14 @@ function LockdownSuccess ({
                 <footer className="lockdown-success_footer">
                     <button
                         type="button"
-                        onClick={() => window.location.href = "/lockdown-setup"}
+                        onClick={onBack}
                     >
                         Return to Lockdown Setup
                     </button>
                     <button
                         type = "button"
                         className = "lockdown-success_finish"
-                        onClick={() => window.location.href = "/"}
+                        onClick={onFinish}
                     >
                         Finish
                     </button>
