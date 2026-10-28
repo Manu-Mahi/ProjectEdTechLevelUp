@@ -3,6 +3,7 @@ import { useState } from "react";
 import LockdownDashboard from "./LockdownDashboard";
 import LockdownSetup from "./LockdownSetup";
 import LockdownSuccess from "./LockdownSuccess";
+import LockdownPreview from "./LockdownPreview";
 
 
 
@@ -16,6 +17,7 @@ export default function LockdownFlow() {
   const [screen, setScreen] = useState("dashboard");
   const [exam, setExam] = useState("Biology Exam 1");
   const [materials, setMaterials] = useState(initialMaterials);
+  const [confirmed, setConfirmed] = useState(false);
 
   const toggleLock = (id) => {
     setMaterials((previous) =>
@@ -41,32 +43,29 @@ export default function LockdownFlow() {
       <LockdownSetup
         materials={materials}
         onToggleLock={toggleLock}
-        onPreview={() => setScreen("preview")}
+        onPreview={() => {
+          setConfirmed(false);
+          setScreen("preview");
+        }}
       />
     );
   }
 
   // Temporary preview until Member 4's component is merged
-  if (screen === "preview") {
-    return (
-      <main className="lockdown-preview">
-        <h1>Lockdown Preview</h1>
-        <h2>{exam}</h2>
-
-        <h3>Exam 1 Materials</h3>
-        {materials.map((item) => (
-          <p key={item.id}>
-            {item.name}: {item.locked ? "Locked" : "Unlocked"}
-          </p>
-        ))}
-
-        <button onClick={() => setScreen("setup")}>Back</button>
-        <button onClick={() => setScreen("success")}>
-          Confirm & Publish
-        </button>
-      </main>
-    );
-  }
+ if (screen === "preview") {
+  return (
+    <LockdownPreview
+      materials={materials}
+      confirmed={confirmed}
+      onBack={() => {
+        setConfirmed(false);
+        setScreen("setup");
+      }}
+      onConfirm={() => setConfirmed(true)}
+      onPublish={() => setScreen("success")}
+    />
+  );
+}
 
   if (screen === "success") {
     return (

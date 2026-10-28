@@ -33,7 +33,7 @@ function LockdownPreview({ materials, confirmed, onBack, onConfirm, onPublish })
 
   // Look up each material by title; if it's missing, treat it as locked
   const items = titles.map((title) => {
-    const match = (materials || []).find((m) => m.title === title);
+    const match = (materials || []).find((m) => m.name === title);
     return { title, locked: match ? match.locked : true };
   });
 
