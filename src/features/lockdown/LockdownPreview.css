@@ -1,1 +1,24 @@
-// Needs Styling for preview
+
+.lockdown-preview__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/*Aliging status text and icons*/
+.lockdown-preview__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/*Arranging material names and statuses in each row*/
+.lockdown-preview__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  list-style: none;
+}
