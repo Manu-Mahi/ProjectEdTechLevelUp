@@ -1,0 +1,115 @@
+.lockdown-setup {
+  /* Colors only this page needs (from the prototype) */
+  --lockdown-warning: #8f1a10;
+  --lockdown-item-bg: #d9d9d9;
+
+  background-color: var(--background-light);
+  padding: 24px;
+}
+
+/* Header */
+.lockdown-setup__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.lockdown-setup__header h1 {
+  margin: 0;
+}
+
+.lockdown-setup__header button {
+  background-color: var(--primary);
+  color: var(--background);
+  border: none;
+  border-radius: 999px;
+  padding: 10px 32px;
+  font-weight: 700;
+}
+
+.lockdown-setup__header button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Class pill */
+.lockdown-setup__course {
+  width: 100%;
+  text-align: left;
+  background-color: var(--background);
+  color: var(--primary);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 14px 24px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+/* White card holding both panels */
+.lockdown-setup__panels {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  background-color: var(--background);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.lockdown-setup__materials,
+.lockdown-setup__warnings {
+  border-radius: 16px;
+  padding: 24px;
+  min-height: 400px;
+  color: var(--background);
+}
+
+.lockdown-setup__materials {
+  background-color: var(--primary);
+}
+
+.lockdown-setup__warnings {
+  background-color: var(--lockdown-warning);
+}
+
+/* index.css sets headings dark, so make them white inside the panels */
+.lockdown-setup__materials h2,
+.lockdown-setup__warnings h2 {
+  color: var(--background);
+  margin: 0 0 24px;
+}
+
+/* Material and warning rows */
+.lockdown-setup__material,
+.lockdown-setup__warning-material {
+  display: flex;
+  align-items: center;
+  background-color: var(--lockdown-item-bg);
+  color: var(--text-primary);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.lockdown-setup__material {
+  justify-content: space-between;
+}
+
+.lockdown-setup__warning-material {
+  gap: 8px;
+  border: none;
+}
+
+.lockdown-setup__lock-button {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 4px;
+}
+
+@media (max-width: 768px) {
+  .lockdown-setup__panels {
+    grid-template-columns: 1fr;
+  }
+}

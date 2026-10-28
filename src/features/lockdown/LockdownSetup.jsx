@@ -1,4 +1,5 @@
 //import React from "react";
+import "./lockdownSetup.css";
 
 function LockdownSetup({ materials = [], onToggleLock, onPreview }) {
   const getName = (material) => material.name ?? material.title ?? material.label ?? "";
