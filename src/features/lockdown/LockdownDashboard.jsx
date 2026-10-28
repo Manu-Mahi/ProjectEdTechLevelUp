@@ -1,4 +1,5 @@
-import './lockdownDashboard.css';
+import './LockdownSetup';
+import './LockdownDashboard.css';
 
 function LockdownDashboard({onSelectExam}) {
     return (
