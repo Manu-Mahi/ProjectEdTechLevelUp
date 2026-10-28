@@ -1,6 +1,6 @@
 //import necessary libraries
 //import react from "react";
-import './lockdownSuccess.css';
+import './LockdownSuccess.css';
 
 //temp reading class so my code works, will be replaced
 function Reading (label, locked) {
@@ -44,7 +44,6 @@ function LockdownSuccess({
                     <p>{courseName} - {assignmentName} is now live for student view.</p>
                     <section className="lockdown-success_permissions">
                         <h2>{assignmentName} Permissions Submitted</h2>
-                        <div>
                             <p>{assignmentName} Permissions</p>
                             {materials.map((material) => (
                                 <div>
@@ -54,11 +53,10 @@ function LockdownSuccess({
                                         className={isMaterialLocked(material) ? "lockdown-success_lockedMat" : "lockdown-success_unlockedMat"}
                                         onClick={() => alert(`${getMaterialName(material)} is currently ${isMaterialLocked(material) ? "locked" : "unlocked"}. Please return to the Lockdown Setup page to change this setting.`)}
                                     >
-                                        {isMaterialLocked(material) ? "Locked" : "Unlocked"}
+                                        {isMaterialLocked(material) ? "Locked 🔒" : "Unlocked 🔓"}
                                     </button>
                                 </div>
                             ))}
-                        </div>
                     </section>
                 </section>
                 <footer className="lockdown-success_footer">
