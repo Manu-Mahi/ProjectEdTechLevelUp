@@ -8,7 +8,7 @@
 
 }
 
-/* Page header styling: distinct background, padding, and bottom border */
+/* Header styling */
 .page-header {
     height: 70px;
     background-color: #FFFFFF;
@@ -17,14 +17,14 @@
     padding: 24px;
 }
 
-/* Page header1 title styling */
+/* Header 1 title styling */
 .page-header h1 {
     margin: 0;
     font-size: 24px;
     font-weight: bold;
 }
 
-/*Dashboard overall content styling */
+/*Dashboard overall styling */
 .dashboard-content {
     background-color: #EEEEEE;
     padding: 40px;
@@ -35,7 +35,7 @@
     margin-bottom: 200px;
 }
 
-/*Dashboard content header styling */
+/*Dashboard header styling */
 .dashboard-content h2 {
     margin-top: 0;
     margin-bottom: 20px;
@@ -43,14 +43,14 @@
     font-weight: bold;
 }
 
-/*Dashboard divider before content styling */
+/*Dashboard divider styling */
 .dashboard-content hr {
     border-top: 2px solid #00000000;
     margin-bottom: 30px;
     border-width: 2px;
 }
 
-/*Course content card styling, purple background, and rounded corners */
+/*Course card styling */
 .course-card {
     background-color: #49418B;
     border-radius: 16px;
@@ -59,7 +59,7 @@
     width: 100%;
 }
 
-/* Course card h2 title styling */
+/* Course header 2 styling */
 .course-card h2 {
     color: #ffffff;
     margin-top: 0;
@@ -68,12 +68,12 @@
     font-weight: bold;
 }
 
-/* Container for exam button */
+/* Exam button styling for container */
 .exam-card {
     margin-top: 15px;
 }
 
-/* Exam button styling: color contrasting background, rounded corners, and hover effect */
+/* Exam button styling */
 .exam-button {
     background-color: #D9D9D9;
     border: none;
@@ -85,7 +85,7 @@
     transition: 0.2s ease;
 }
 
-/* Exam button hover effect */
+/* Exam button hover styling */
 .exam-button:hover {
     background-color: #ffffff;
 }
