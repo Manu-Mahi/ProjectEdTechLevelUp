@@ -3,12 +3,9 @@
     width: 240px;
     height: 100vh;
     background-color: #ffffff;
-
     display: flex;
     flex-direction: column;
-
     padding-top: 130px;
-
     border-right: 1px solid #e0e0e0;
 }
 
@@ -16,19 +13,15 @@
 .sidebar-item {
     padding: 24px 20px;
     border-bottom: 1px solid #e0e0e0;
-
     cursor: pointer;
-
-    transition: 0.2s ease-in-out;
-
+    transition: 0.2s all ease-in-out;
     font-size: 16px;
 }
 
 /* Sidebar item link styling: remove default link styles, make link fill the entire item */
 .sidebar-item a {
-    text-decoration: none;
     color: #000000;
-
+    text-decoration: none;
     width: 100%;
     display: block;
 }
@@ -36,12 +29,9 @@
 /* Active sidebar item styling: purple background stands out, adjusted padding and margins, rounded corners */
 .sidebar-item.active {
     background-color: #6860AE;
-
     padding: 20px;
-
     margin: 2px 8px;
     margin-top: 6px;
-
     border-radius: 4px;
     border-bottom: none;
 }

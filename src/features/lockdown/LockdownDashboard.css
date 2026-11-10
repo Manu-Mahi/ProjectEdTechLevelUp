@@ -13,6 +13,7 @@
     height: 70px;
     background-color: #FFFFFF;
     display: flex;
+    justify-content: space-between;
     align-items: center;
     padding: 24px;
 }
@@ -24,23 +25,42 @@
     font-weight: bold;
 }
 
+/* Profile icon styling */
+.profile-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    margin-left: auto; /* Push the icon to the right */
+}
+
 /*Dashboard overall styling */
 .dashboard-content {
     background-color: #EEEEEE;
     padding: 40px;
-    margin: 0px;
     min-height: 650px;
     width: 100%; /* Adjust width considering the margin */
     border-radius: 18px;
+    margin-top: 10px;
     margin-bottom: 200px;
 }
 
 /*Dashboard header styling */
 .dashboard-content h2 {
     margin-top: 0;
-    margin-bottom: 20px;
-    font-size: 20px;
+    margin-bottom: 8px;
+    font-size: 24px;
     font-weight: bold;
+}
+
+/*Dashboard paragraph styling */
+.dashboard-content p {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 18px;
+    color: #333333;
+    font-weight: semi-bold;
 }
 
 /*Dashboard divider styling */
@@ -53,10 +73,12 @@
 /*Course card styling */
 .course-card {
     background-color: #49418B;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
     border-radius: 16px;
     padding: 40px;
     color: #FFFFFF;
     width: 100%;
+    margin-bottom: 30px;
 }
 
 /* Course header 2 styling */

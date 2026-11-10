@@ -9,8 +9,9 @@ import './Sidebar.css';
 function Sidebar({activeSection, onNavigate}) {
     return (
         <div className="sidebar">
+
             <div
-                // Sidebar item for the home page
+                /*Sidebar tab for home*/
                 className={`sidebar-item ${
                     activeSection === "home" ? "active" : ""
                 }`}
@@ -18,9 +19,9 @@ function Sidebar({activeSection, onNavigate}) {
             >
                 <Link to="/home">Home</Link>
             </div>
-            
-            // Sidebar item for the open note page
+
             <div
+                /*Sidebar tab for open note*/
                 className={`sidebar-item ${
                     activeSection === "openNote" ? "active" : ""
                 }`}
@@ -29,8 +30,8 @@ function Sidebar({activeSection, onNavigate}) {
                 <Link to="/openNote">Open Note</Link>
             </div>
             
-            // Sidebar item for the lockdown page
             <div
+                /*Sidebar tab for lockdown*/
                 className={`sidebar-item ${
                     activeSection === "lockdown" ? "active" : ""
                 }`}
@@ -39,8 +40,8 @@ function Sidebar({activeSection, onNavigate}) {
                 <Link to="/lockdown">Lockdown</Link>
             </div>
 
-            // Sidebar item for the group project page
             <div
+                /*Sidebar tab for group project*/
                 className={`sidebar-item ${
                     activeSection === "groupProject" ? "active" : ""
                 }`}
@@ -49,8 +50,8 @@ function Sidebar({activeSection, onNavigate}) {
                 <Link to="/groupProject">Group Project</Link>
             </div>
             
-            // Sidebar item for the adaptive assessments page
             <div
+                /*Sidebar tab for adaptive assessments*/
                 className={`sidebar-item ${
                     activeSection === "adaptiveAssessments" ? "active" : ""
                 }`}
@@ -59,8 +60,8 @@ function Sidebar({activeSection, onNavigate}) {
                 <Link to="/adaptiveAssessments">Adaptive Assessments</Link>
             </div>
             
-            // Sidebar item for the sandbox page
             <div
+                /*Sidebar tab for sandbox*/
                 className={`sidebar-item ${
                     activeSection === "sandbox" ? "active" : ""
                 }`}
