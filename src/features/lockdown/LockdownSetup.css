@@ -1,115 +1,615 @@
-.lockdown-setup {
-  /* Colors only this page needs (from the prototype) */
-  --lockdown-warning: #8f1a10;
-  --lockdown-item-bg: #d9d9d9;
 
-  background-color: var(--background-light);
-  padding: 24px;
+/* =========================================
+   LOCKDOWN SETUP - MAIN PAGE
+========================================= */
+
+/* Main container for Lockdown Setup page. It sets the color palette, font, and background. */
+.lockdown-setup {
+  width: 100%;
+  max-width: 1200px;  /* No more than 1200px */
+  margin: 0 auto; /* Centers the page horizontally. */
+  padding: 32px 40px;
+  box-sizing: border-box; /*To ensure page doesnt overflow */
+  color: #202344;
+  font-family: inherit; /*For uniformity, uses the same font */
 }
 
-/* Header */
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+/* Layout for the page header(Title on the left, Preview on the right) */
 .lockdown-setup__header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
 }
 
-.lockdown-setup__header h1 {
-  margin: 0;
-}
-
-.lockdown-setup__header button {
-  background-color: var(--primary);
-  color: var(--background);
-  border: none;
-  border-radius: 999px;
-  padding: 10px 32px;
-  font-weight: 700;
-}
-
-.lockdown-setup__header button:hover {
-  background-color: var(--primary-hover);
-}
-
-/* Class pill */
-.lockdown-setup__course {
-  width: 100%;
-  text-align: left;
-  background-color: var(--background);
-  color: var(--primary);
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  padding: 14px 24px;
-  font-weight: 700;
-  margin-bottom: 24px;
-}
-
-/* White card holding both panels */
-.lockdown-setup__panels {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 24px;
-  background-color: var(--background);
-  border-radius: 16px;
-  padding: 24px;
-}
-
-.lockdown-setup__materials,
-.lockdown-setup__warnings {
-  border-radius: 16px;
-  padding: 24px;
-  min-height: 400px;
-  color: var(--background);
-}
-
-.lockdown-setup__materials {
-  background-color: var(--primary);
-}
-
-.lockdown-setup__warnings {
-  background-color: var(--lockdown-warning);
-}
-
-/* index.css sets headings dark, so make them white inside the panels */
-.lockdown-setup__materials h2,
-.lockdown-setup__warnings h2 {
-  color: var(--background);
-  margin: 0 0 24px;
-}
-
-/* Material and warning rows */
-.lockdown-setup__material,
-.lockdown-setup__warning-material {
+/* Aligns the lock icon and heading next to each other. */
+.lockdown-setup__heading {
   display: flex;
   align-items: center;
-  background-color: var(--lockdown-item-bg);
-  color: var(--text-primary);
+  gap: 16px;
+}
+
+/* Creates the lavender background behind the lock icon. */
+.lockdown-setup__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #E5E2F8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+}
+
+/* Main page heading. */
+.lockdown-setup__header h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  font-weight: 750;
+  color: #202344;
+}
+
+/* Smaller text for the description below the heading. */
+.lockdown-setup__header p {
+  margin: 0;
+  font-size: 15px;
+  color: #62627D;
+}
+
+
+/* Styling for the Preview button. */
+.lockdown-setup__preview {
+  border: none;
+  border-radius: 9px;
+  padding: 11px 20px;
+  background: #5559A6;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  /* Places the preview icon and text next to each other. */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  /* Smoothly changes the background when hovered over. */
+  transition: background 0.2s ease;
+}
+
+/* Darkens Preview button to show hover effect */
+.lockdown-setup__preview:hover {
+  background: #414582;
+}
+
+
+/* =========================================
+   CONTENT AND COURSE DROPDOWN
+========================================= */
+
+/* Makes the content section fill the available width. */
+.lockdown-setup__content {
+  width: 100%;
+}
+
+/* Styles the course selection dropdown. */
+.lockdown-setup__course {
+  display: block;
+  width: 245px;
+  padding: 13px 40px 13px 20px;
+  margin-bottom: 24px;
+  border: 1px solid #D6D1EE;
+  border-radius: 10px;
+  background-color: #E5E2F8;
+  color: #202344;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Slightly changes the dropdown color when hovered over. */
+.lockdown-setup__course:hover {
+  background-color: #DCD7F4;
+}
+
+/* Adds an outline when the dropdown is selected or focused. */
+.lockdown-setup__course:focus {
+  outline: 2px solid #7774C5;
+  outline-offset: 2px;
+}
+
+
+/* =========================================
+   MATERIALS CARD
+========================================= */
+
+/* Main white card containing the exam materials. */
+.lockdown-setup__materials {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 28px;
+  background: #FFFFFF;
+  border: 1px solid #E7E5F0;
   border-radius: 16px;
-  padding: 16px 20px;
-  margin-bottom: 16px;
+
+  /* Adds a subtle shadow around the card. */
+  box-shadow: 0 4px 15px rgba(32, 35, 68, 0.06);
+}
+
+/* Places the materials heading on the left
+   and the locked count on the right. */
+.lockdown-setup__materials-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+/* Aligns the Exam 1 Materials heading and info icon. */
+.lockdown-setup__title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Styling for Exam 1 Materials heading. */
+.lockdown-setup__materials-header h2 {
+  margin: 0 0 9px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #202344;
+}
+
+/* Styles the description below the materials heading. */
+.lockdown-setup__materials-header p {
+  margin: 0;
+  color: #686881;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Smaller label shows the locked no.of materials. */
+.lockdown-setup__count {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  border-radius: 20px;
+  background: #EADCE8;
+  color: #5559A6;
+  font-size: 13px;
   font-weight: 700;
 }
 
+
+/* =========================================
+   MATERIAL LIST
+========================================= */
+
+/* Stacks all material rows vertically with equal spacing. */
+.lockdown-setup__material-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Basic styling shared by every material row. */
 .lockdown-setup__material {
+  display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 19px;
+  border: 1px solid #E8E6F0;
+  border-radius: 11px;
+  background: #FAF9FD;
+
+  /* Makes color changes smoother when the row changes. */
+  transition: border-color 0.2s ease,
+              background 0.2s ease;
 }
 
-.lockdown-setup__warning-material {
-  gap: 8px;
-  border: none;
+/* Green left border indicates that the material is locked. */
+.lockdown-setup__material--locked {
+  border-left: 4px solid #347A55;
 }
 
+/* Red left border indicates that the material is unlocked. */
+.lockdown-setup__material--unlocked {
+  border-left: 4px solid #A84451;
+  background: #FCF8FA;
+}
+
+/* Stacks the material name and status vertically. */
+.lockdown-setup__material-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Styles the name of each material. */
+.lockdown-setup__material-name {
+  color: #25253A;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+
+/* =========================================
+   MATERIAL STATUS LABELS
+========================================= */
+
+/* Shared styling for both Locked and Unlocked labels. */
+.lockdown-setup__status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+.lockdown-setup__status--locked {
+  color: #347A55;/* Green highlight to indicate locked materials. */
+}
+
+
+.lockdown-setup__status--unlocked {
+  color: #A84451;/* Red highlight for unlocked materials. */
+}
+
+/* Small colored circle beside the status text.
+   currentColor makes it use the same color as the status label. */
+.lockdown-setup__status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+
+/* =========================================
+   LOCK BUTTONS AND ACTIONS
+========================================= */
+
+/* Places the info icon and lock button next to each other. */
+.lockdown-setup__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Styles the button used to lock or unlock a material. */
 .lockdown-setup__lock-button {
-  background: none;
-  border: none;
-  font-size: 1.4rem;
-  line-height: 1;
-  padding: 4px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #DCD9EB;
+  border-radius: 9px;
+  background: #FFFFFF;
+  font-size: 18px;
+  cursor: pointer;
+
+  /* Adds a smooth hover effect. */
+  transition: background 0.2s ease,
+              transform 0.2s ease;
 }
 
-@media (max-width: 768px) {
-  .lockdown-setup__panels {
+/* Changes the button background and slightly moves it up on hover. */
+.lockdown-setup__lock-button:hover {
+  background: #E5E2F8;
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   INFORMATION TOOLTIPS
+========================================= */
+
+/* The tooltip is positioned relative to this container. */
+.lockdown-setup__tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Circular information icon. */
+.lockdown-setup__info {
+  width: 19px;
+  height: 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #7774C5;
+  border-radius: 50%;
+  color: #5559A6;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: help;
+}
+
+/* Styling for Tooltip message. */
+/*hidden by default, only appears when you hover */
+.lockdown-setup__tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  z-index: 10;
+  bottom: 135%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 230px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #292747;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+
+  /* Adds a shadow so the tooltip stands out. */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  /* Makes the tooltip fade in smoothly. */
+  transition: opacity 0.2s ease;
+
+  /* Prevents the tooltip from interfering with mouse movement. */
+  pointer-events: none;
+}
+
+/* Shows the tooltip when the user hovers over the info icon. */
+.lockdown-setup__tooltip:hover .lockdown-setup__tooltip-text,
+.lockdown-setup__tooltip:focus-within .lockdown-setup__tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+
+/* =========================================
+   REMEMBER FOOTER
+========================================= */
+
+/* Dark indigo reminder section at the bottom of the card. */
+.lockdown-setup__footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 17px 20px;
+  border-left: 4px solid #7774C5;
+  border-radius: 9px;
+  background: #292747;
+  color: #F5F2FC;
+}
+
+/* Styles the information icon in the footer. */
+.lockdown-setup__footer > span {
+  flex-shrink: 0;
+  color: #D6B5D0;
+  font-size: 20px;
+}
+
+/* Footer reminder text. */
+.lockdown-setup__footer p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #F5F2FC;
+}
+
+/* Makes the word Remember stand out. */
+.lockdown-setup__footer strong {
+  color: #FFFFFF;
+}
+
+
+/* =========================================
+   EMPTY MATERIALS MESSAGE
+========================================= */
+
+/* Displayed when there are no materials to show. */
+.lockdown-setup__empty {
+  padding: 20px;
+  text-align: center;
+  color: #77748D;
+  font-size: 14px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* These styles apply when the screen width is
+   700px or smaller, such as on a phone or tablet. */
+@media (max-width: 700px) {
+
+  /* Reduces the page padding on smaller screens. */
+  .lockdown-setup {
+    padding: 22px 16px;
+  }
+
+  /* Stacks the heading and Preview button vertically. */
+  .lockdown-setup__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  /* Reduces the space inside the materials card. */
+  .lockdown-setup__materials {
+    padding: 18px;
+  }
+
+  /* Stacks the materials heading and count vertically. */
+  .lockdown-setup__materials-header {
+    flex-direction: column;
+  }
+
+  /* Reduces padding inside individual material rows. */
+  .lockdown-setup__material {
+    padding: 14px;
+  }
+
+  /* Aligns the reminder icon and text to the top. */
+  .lockdown-setup__footer {
+    align-items: flex-start;
+  }
+}
+
+/* =========================================
+   ADD MATERIAL BUTTON AND PANEL
+========================================= */
+
+/* Keep count of the locked materials and Add Material button together. */
+.lockdown-setup__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Styles the Add Material button. */
+.lockdown-setup__add-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #5559A6;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lockdown-setup__add-button:hover {
+  background: #414582;
+}
+
+/* Plus symbol larger for users to see clearly. */
+.lockdown-setup__add-button span {
+  font-size: 19px;
+}
+
+/* Main panel that appears when Add Material is clicked. */
+.lockdown-setup__add-panel {
+  margin-bottom: 24px;
+  padding: 22px;
+  border: 1px solid #E5E2F8;
+  border-radius: 12px;
+  background: #FAF9FD;
+}
+
+.lockdown-setup__add-panel h3 {
+  margin: 0 0 7px;
+  color: #202344;
+  font-size: 18px;
+}
+
+.lockdown-setup__add-panel > p {
+  margin: 0 0 20px;
+  color: #686881;
+  font-size: 14px;
+}
+
+/* Places the upload and existing-material options side by side. */
+.lockdown-setup__add-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Individual upload and existing-material boxes. */
+.lockdown-setup__add-option {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid #E7E5F0;
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+
+.lockdown-setup__add-option h4 {
+  margin: 0 0 5px;
+  color: #202344;
+  font-size: 15px;
+}
+
+.lockdown-setup__add-option h4 span {
+  color: #7774C5;
+  margin-right: 6px;
+}
+
+/* Labels above the input fields. */
+.lockdown-setup__add-option label {
+  color: #25253A;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Styles the material name field and existing-material dropdown. */
+.lockdown-setup__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #D6D1EE;
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: #25253A;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* Highlights an input when the professor selects it. */
+.lockdown-setup__input:focus {
+  outline: 2px solid #7774C5;
+  outline-offset: 1px;
+}
+
+/* Styles the file selection field. */
+.lockdown-setup__file-input {
+  width: 100%;
+  box-sizing: border-box;
+  color: #686881;
+  font-size: 13px;
+}
+
+/* Styling the Button used to upload or add an existing material. */
+.lockdown-setup__add-submit {
+  margin-top: 8px;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 7px;
+  background: #E5E2F8;
+  color: #414582;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* To darken when hovered over. */
+.lockdown-setup__add-submit:hover {
+  background: #D6D1EE;
+}
+
+/* Stacks the two options on smaller screens. */
+@media (max-width: 700px) {
+  .lockdown-setup__add-options {
     grid-template-columns: 1fr;
+  }
+
+  .lockdown-setup__header-actions {
+    width: 100%;
+    justify-content: space-between;
   }
 }
