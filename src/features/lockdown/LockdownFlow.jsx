@@ -1,4 +1,5 @@
 
+// Adding imports
 import { useState } from "react";
 import LockdownDashboard from "./LockdownDashboard";
 import LockdownSetup from "./LockdownSetup";
@@ -6,7 +7,7 @@ import LockdownSuccess from "./LockdownSuccess";
 import LockdownPreview from "./LockdownPreview";
 
 
-
+// Initial material and their lock settings
 const initialMaterials = [
   { id: 1, name: "Reading 1", locked: true, showInMaterials: true },
   { id: 2, name: "Reading 2", locked: false, showInMaterials: true },
@@ -14,11 +15,13 @@ const initialMaterials = [
 ];
 
 export default function LockdownFlow() {
+  // Keeping track if the current screen and lockdown settings
   const [screen, setScreen] = useState("dashboard");
   const [exam, setExam] = useState("Biology Exam 1");
   const [materials, setMaterials] = useState(initialMaterials);
   const [confirmed, setConfirmed] = useState(false);
-
+  
+  // Switching materials between locked and unlocked
   const toggleLock = (id) => {
     setMaterials((previous) =>
       previous.map((item) =>
@@ -26,7 +29,8 @@ export default function LockdownFlow() {
       )
     );
   };
-
+  
+  // Dashboard - select an exam
   if (screen === "dashboard") {
     return (
       <LockdownDashboard
@@ -37,7 +41,8 @@ export default function LockdownFlow() {
       />
     );
   }
-
+  
+  // Setup - Choose which materials to lock
   if (screen === "setup") {
     return (
       <LockdownSetup
@@ -51,7 +56,7 @@ export default function LockdownFlow() {
     );
   }
 
-  // Temporary preview until Member 4's component is merged
+  // Preview - Review and confirm selected settings
  if (screen === "preview") {
   return (
     <LockdownPreview
@@ -66,7 +71,7 @@ export default function LockdownFlow() {
     />
   );
 }
-
+  // Success - show confirmation after publishing
   if (screen === "success") {
     return (
       <LockdownSuccess

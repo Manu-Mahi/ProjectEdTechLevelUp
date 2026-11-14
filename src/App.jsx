@@ -1,10 +1,12 @@
 
+// Adding imports
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useLocation, useNavigate } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
 import LockdownFlow from "./features/lockdown/LockdownFlow";
 import "./App.css";
 
+// Matching each router to its sidebar section
 const sections = {
   "/home": "home",
   "/openNote": "openNote",
@@ -14,6 +16,7 @@ const sections = {
   "/sandbox": "sandbox",
 };
 
+// Temporary page for features that are not connected yet
 function Placeholder({ title }) {
   return <h1>{title} - Coming Soon</h1>;
 }
@@ -33,7 +36,8 @@ function AppLayout() {
           if (path) navigate(path);
         }}
       />
-
+      
+      {/*Disaplaying the selected page*/}
       <div className="app-content">
         <Routes>
           <Route path="/" element={<Navigate to="/lockdown" replace />} />
@@ -50,6 +54,7 @@ function AppLayout() {
   );
 }
 
+// Enabling routing for the application
 export default function App() {
   return (
     <BrowserRouter>
