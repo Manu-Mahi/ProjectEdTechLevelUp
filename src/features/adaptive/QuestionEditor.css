@@ -1,0 +1,624 @@
+
+/* Main page */
+.question-editor {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 32px 36px;
+  background: #FAF9FD;
+  color: #202344;
+  font-family: inherit;
+}
+
+/* Header */
+.qe-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.qe-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.qe-heading-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: #E5E2F8;
+  font-size: 30px;
+}
+
+.qe-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qe-title-row h1 {
+  margin: 0;
+  color: #202344;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.qe-heading p {
+  margin: 7px 0 0;
+  color: #62627D;
+  font-size: 16px;
+}
+
+/* Information tooltip */
+.qe-tooltip-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.qe-info-icon {
+  width: 23px;
+  height: 23px;
+  border: 1.5px solid #7774C5;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #5559A6;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: help;
+}
+
+.qe-tooltip {
+  position: absolute;
+  z-index: 5;
+  top: 32px;
+  left: 50%;
+  width: 220px;
+  padding: 11px 13px;
+  border-radius: 7px;
+  background: #292747;
+  color: #FFFFFF;
+  font-size: 13px;
+  line-height: 1.5;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.2s ease;
+}
+
+.qe-tooltip-wrapper:hover .qe-tooltip,
+.qe-tooltip-wrapper:focus-within .qe-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Save Draft button */
+.qe-save-button,
+.qe-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 9px;
+  background: #5559A6;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.qe-save-button:hover,
+.qe-primary-button:hover {
+  background: #414582;
+}
+
+.qe-save-message {
+  margin: -12px 0 18px;
+  color: #347A55;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Course dropdown */
+.qe-course-row {
+  margin-bottom: 25px;
+}
+
+.qe-course-select {
+  width: 250px;
+  padding: 13px 16px;
+  border: 1px solid #D6D1EE;
+  border-radius: 9px;
+  background: #E5E2F8;
+  color: #202344;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Exam title and due date */
+.qe-exam-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.qe-exam-heading h2 {
+  margin: 0;
+  color: #202344;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.qe-due-date {
+  padding: 6px 12px;
+  border: 1px solid #E5E2F8;
+  border-radius: 20px;
+  background: #F0EDF9;
+  color: #62627D;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Three difficulty columns */
+.qe-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+
+.qe-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #E5E2F8;
+  border-radius: 13px;
+  background: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(41, 39, 71, 0.04);
+}
+
+.qe-difficulty-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.qe-difficulty-label {
+  min-width: 135px;
+  padding: 9px 22px;
+  border-radius: 25px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Difficulty colors */
+.qe-easy .qe-difficulty-label {
+  background: #E7F5E6;
+  color: #347A3D;
+}
+
+.qe-medium .qe-difficulty-label {
+  background: #FFF0D9;
+  color: #98500D;
+}
+
+.qe-difficult .qe-difficulty-label {
+  background: #F9E1E5;
+  color: #A84451;
+}
+
+/* Editable points */
+.qe-points-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.qe-points-row label {
+  color: #292747;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.qe-points-row input {
+  width: 65px;
+  padding: 7px;
+  border: 1px solid #D6D1EE;
+  border-radius: 8px;
+  color: #202344;
+  background: #FFFFFF;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+/* Question cards */
+.qe-question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qe-question-card {
+  padding: 13px;
+  border: 1px solid #E5E2F8;
+  border-radius: 11px;
+  background: #FFFFFF;
+  box-shadow: 0 2px 4px rgba(41, 39, 71, 0.05);
+}
+
+.qe-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.qe-source-label {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #EAE7FA;
+  color: #5559A6;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.qe-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.qe-icon-button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #E5E2F8;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #292747;
+  font-size: 19px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.qe-icon-button:hover {
+  background: #E5E2F8;
+}
+/* Tooltip that appears above the edit and delete buttons */
+.qe-icon-button {
+  position: relative;
+}
+
+.qe-icon-button::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 5;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #292747;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.qe-icon-button:hover::after,
+.qe-icon-button:focus-visible::after {
+  visibility: visible;
+  opacity: 1;
+}
+
+.qe-question-text {
+  margin: 0;
+  color: #292747;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Add Question button */
+.qe-add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: auto;
+  padding: 12px;
+  border: 1px solid #5559A6;
+  border-radius: 9px;
+  background: #FAF9FD;
+  color: #5559A6;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.qe-question-list + .qe-add-button {
+  margin-top: 15px;
+}
+
+.qe-add-button:hover {
+  background: #E5E2F8;
+}
+
+.qe-add-button span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* Modal background */
+.qe-modal-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(32, 35, 68, 0.38);
+}
+
+/* Modal panels */
+.qe-modal {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 27px;
+  border: 1px solid #D6D1EE;
+  border-radius: 13px;
+  background: #FFFFFF;
+  box-shadow: 0 12px 35px rgba(41, 39, 71, 0.18);
+}
+
+.qe-modal h2 {
+  margin: 0 35px 18px 0;
+  color: #202344;
+  font-size: 21px;
+}
+
+.qe-modal-close {
+  position: absolute;
+  top: 17px;
+  right: 20px;
+  border: none;
+  background: transparent;
+  color: #5559A6;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.qe-modal-description {
+  margin: -8px 0 18px;
+  color: #62627D;
+  font-size: 14px;
+}
+
+/* Add question choice cards */
+.qe-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.qe-choice-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 95px;
+  padding: 15px;
+  border: 1px solid #D6D1EE;
+  border-radius: 10px;
+  background: #FAF9FD;
+  color: #202344;
+  text-align: left;
+  cursor: pointer;
+}
+
+.qe-choice-card:hover {
+  border-color: #7774C5;
+  background: #F1EFFB;
+}
+
+.qe-choice-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #5559A6;
+  color: #FFFFFF;
+  font-size: 23px;
+}
+
+.qe-choice-card strong,
+.qe-choice-card small {
+  display: block;
+}
+
+.qe-choice-card strong {
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.qe-choice-card small {
+  color: #62627D;
+  font-size: 12px;
+}
+
+/* Manual editor form */
+.qe-editor-modal {
+  max-width: 560px;
+}
+
+.qe-editor-modal label {
+  display: block;
+  margin: 14px 0 6px;
+  color: #292747;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.qe-editor-modal input,
+.qe-editor-modal textarea,
+.qe-editor-modal select {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border: 1px solid #D6D1EE;
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: #202344;
+  font: inherit;
+}
+
+.qe-editor-modal textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.qe-editor-modal input:focus,
+.qe-editor-modal textarea:focus,
+.qe-editor-modal select:focus {
+  outline: 2px solid #7774C5;
+  outline-offset: 1px;
+}
+
+/* Upload panel */
+.qe-upload-modal {
+  max-width: 480px;
+}
+
+.qe-file-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 25px;
+  border: 1px dashed #7774C5;
+  border-radius: 10px;
+  background: #FAF9FD;
+  color: #5559A6;
+  cursor: pointer;
+}
+
+.qe-file-picker span {
+  font-size: 30px;
+}
+
+.qe-file-picker small {
+  color: #62627D;
+}
+
+.qe-file-picker input {
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+.qe-selected-file {
+  color: #347A55;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* Modal footer buttons */
+.qe-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #E5E2F8;
+}
+
+.qe-back-button {
+  padding: 11px 15px;
+  border: none;
+  background: transparent;
+  color: #5559A6;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qe-back-button:hover {
+  text-decoration: underline;
+}
+
+.qe-primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Smaller screens */
+@media (max-width: 950px) {
+  .qe-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .qe-column {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .question-editor {
+    padding: 20px 14px;
+  }
+
+  .qe-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .qe-heading {
+    align-items: flex-start;
+  }
+
+  .qe-title-row h1 {
+    font-size: 23px;
+  }
+
+  .qe-heading p {
+    font-size: 14px;
+  }
+
+  .qe-choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qe-course-select {
+    width: 100%;
+  }
+}
