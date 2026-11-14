@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useLocation, useNavigate } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
 import LockdownFlow from "./features/lockdown/LockdownFlow";
+import AdaptiveFlow from "./features/adaptive/AdaptiveFlow";
 import "./App.css";
 
 // Matching each router to its sidebar section
@@ -45,7 +46,7 @@ function AppLayout() {
           <Route path="/lockdown" element={<LockdownFlow />} />
           <Route path="/openNote" element={<Placeholder title="Open Note" />} />
           <Route path="/groupProject" element={<Placeholder title="Group Project" />} />
-          <Route path="/adaptiveAssessments" element={<Placeholder title="Adaptive Assessments" />} />
+          <Route path="/adaptiveAssessments" element={<AdaptiveFlow />} />
           <Route path="/sandbox" element={<Placeholder title="Sandbox" />} />
           <Route path="*" element={<Navigate to="/lockdown" replace />} />
         </Routes>
