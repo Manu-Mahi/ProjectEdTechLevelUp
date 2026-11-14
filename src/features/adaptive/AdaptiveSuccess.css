@@ -1,0 +1,54 @@
+/*AdaptiveSuccess.css*/
+
+.adaptive-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    font-size: 1.1rem;
+    color: #25253a;
+  }
+  
+  .adaptive-success-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    margin-bottom: 1.5rem;
+    border-radius: 50%;
+    background: #dff0e6;
+    color: #347a55;
+    font-size: 3rem;
+    font-weight: 700;
+  }
+  
+  .adaptive-success-title {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+    color: #202344;
+  }
+  
+  .adaptive-success-course {
+    margin: 0 0 1rem;
+    font-weight: 700;
+    color: #5559a6;
+  }
+  
+  .adaptive-success-message {
+    max-width: 420px;
+    margin: 0 0 2rem;
+    line-height: 1.5;
+  }
+  
+  .adaptive-success-button {
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 10px;
+    background: #5559a6;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+  }

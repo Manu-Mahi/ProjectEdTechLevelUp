@@ -1,0 +1,146 @@
+/* QuestionPreview.css - styles for the Review Questions page (Task 2, page 3) */
+
+.question-preview {
+    padding: 1.5rem 2rem;
+    font-size: 1.1rem; /* larger text for readability */
+    color: #25253a;
+  }
+  
+  .question-preview__back {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-bottom: 0.75rem;
+    color: #5559a6;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .question-preview__title {
+    margin: 0 0 0.4rem;
+    font-size: 2rem;
+    color: #202344;
+  }
+  
+  .question-preview__subtitle {
+    margin: 0 0 1.5rem;
+    max-width: 700px;
+    line-height: 1.5;
+  }
+  
+  /* Two cards side by side; they stack on small screens */
+  .question-preview__columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+  
+  .question-preview__card {
+    flex: 1 1 320px;
+    background: #ffffff;
+    border: 1px solid #e5e2f8;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-sizing: border-box;
+  }
+  
+  .question-preview__heading {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    color: #202344;
+  }
+  
+  /* Student paths */
+  .question-preview__path {
+    margin-bottom: 1rem;
+  }
+  
+  .question-preview__path-name {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+  }
+  
+  .question-preview__arrow {
+    color: #7774c5;
+  }
+  
+  /* Difficulty pills */
+  .question-preview__pill {
+    display: inline-block;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .question-preview__pill--easy { background: #dff0e6; color: #347a55; }
+  .question-preview__pill--medium { background: #e5e2f8; color: #5559a6; }
+  .question-preview__pill--hard { background: #eadce8; color: #a84451; }
+  
+  /* Question list */
+  .question-preview__question {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e5e2f8;
+  }
+  .question-preview__question:last-child { border-bottom: none; }
+  
+  .question-preview__question-text {
+    margin: 0 0 0.4rem;
+    font-weight: 600;
+  }
+  
+  .question-preview__source {
+    margin-left: 0.6rem;
+    font-size: 0.95rem;
+    color: #5559a6;
+  }
+  
+  .question-preview__empty {
+    color: #7774c5;
+  }
+  
+  .question-preview__icons {
+    display: flex;
+    gap: 0.4rem;
+  }
+  
+  .question-preview__icon-btn {
+    background: #faf9fd;
+    border: 1px solid #e5e2f8;
+    border-radius: 8px;
+    padding: 0.35rem 0.6rem;
+    font-size: 1.1rem;
+    color: #5559a6;
+    cursor: pointer;
+  }
+  .question-preview__icon-btn--delete { color: #a84451; }
+  
+  /* Buttons sit bottom right and wrap on small screens */
+  .question-preview__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  
+  .question-preview__btn {
+    padding: 0.8rem 1.6rem;
+    border: 2px solid #5559a6;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #5559a6;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  .question-preview__btn--primary {
+    background: #5559a6;
+    color: #ffffff;
+  }
