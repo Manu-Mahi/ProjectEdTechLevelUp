@@ -12,7 +12,6 @@ const sections = {
   "/home": "home",
   "/openNote": "openNote",
   "/lockdown": "lockdown",
-  "/groupProject": "groupProject",
   "/adaptiveAssessments": "adaptiveAssessments",
   "/sandbox": "sandbox",
 };
@@ -45,7 +44,6 @@ function AppLayout() {
           <Route path="/home" element={<Placeholder title="Home" />} />
           <Route path="/lockdown" element={<LockdownFlow />} />
           <Route path="/openNote" element={<Placeholder title="Open Note" />} />
-          <Route path="/groupProject" element={<Placeholder title="Group Project" />} />
           <Route path="/adaptiveAssessments" element={<AdaptiveFlow />} />
           <Route path="/sandbox" element={<Placeholder title="Sandbox" />} />
           <Route path="*" element={<Navigate to="/lockdown" replace />} />

@@ -29,16 +29,6 @@ function Sidebar({activeSection, onNavigate}) {
             >
                 <Link to="/lockdown">Lock Assessments</Link>
             </div>
-
-            <div
-                /*Sidebar tab for group project*/
-                className={`sidebar-item ${
-                    activeSection === "groupProject" ? "active" : ""
-                }`}
-                onClick={() => onNavigate("groupProject")}
-            >
-                <Link to="/groupProject">Group Project</Link>
-            </div>
             
             <div
                 /*Sidebar tab for adaptive assessments*/

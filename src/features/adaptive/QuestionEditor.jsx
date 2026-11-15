@@ -62,10 +62,12 @@ const emptyQuestion = {
 
 function QuestionEditor({
   onSaveDraft,
+  onPreview,
   initialQuestions,
+  initialCourse ="BIO 4321.01",
   dueDate = "10/16",
 }) {
-  const [selectedCourse, setSelectedCourse] = useState("BIO 4321.01");
+  const [selectedCourse, setSelectedCourse] = useState(initialCourse);
 
   const [questions, setQuestions] = useState(() => ({
     ...startingQuestions,
@@ -267,6 +269,20 @@ function QuestionEditor({
         >
           <span>▣</span> Save Draft
         </button>
+
+        <button
+  type="button"
+  className="qe-save-button"
+  onClick={() =>
+    onPreview({
+      course: selectedCourse,
+      questions,
+      points,
+    })
+  }
+>
+  Preview Questions →
+</button>
       </div>
 
       {saveMessage && (
