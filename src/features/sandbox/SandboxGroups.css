@@ -1,0 +1,159 @@
+/*SandboxGroups.css*/
+
+/*page background*/
+.sandbox-groups {
+    min-height: 100%;
+    padding: 1.5rem 2rem;
+    background: #faf9fd;
+    font-size: 1.1rem;
+    color: #25253a;
+  }
+  
+  .sandbox-groups-title {
+    margin: 0 0 0.4rem;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #202344;
+  }
+  
+  .sandbox-groups-subtitle {
+    margin: 0 0 1.5rem;
+    max-width: 700px;
+    line-height: 1.5;
+    color: #5c5c75;
+  }
+  
+  .sandbox-groups-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+  
+  /*white cards with soft shadow*/
+  .sandbox-groups-card {
+    flex: 2 1 340px;
+    background: #ffffff;
+    border: 1px solid #e5e2f8;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(32, 35, 68, 0.08);
+    padding: 1.5rem;
+    box-sizing: border-box;
+  }
+  
+  .sandbox-groups-card--add {
+    flex: 1 1 260px;
+    align-self: flex-start;
+  }
+  
+  .sandbox-groups-heading {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #202344;
+  }
+  
+  .sandbox-groups-empty {
+    padding: 1rem;
+    border-radius: 10px;
+    background: #faf9fd;
+    color: #7774c5;
+  }
+  
+  /*group rows with accent stripe on the left*/
+  .sandbox-groups-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid #e5e2f8;
+    border-left: 5px solid #7774c5;
+    border-radius: 10px;
+    background: #faf9fd;
+  }
+  
+  .sandbox-groups-name {
+    margin: 0 0 0.2rem;
+    font-weight: 700;
+    color: #202344;
+  }
+  
+  .sandbox-groups-members {
+    margin: 0;
+    font-size: 1rem;
+    color: #5559a6;
+  }
+  
+  /*remove button (red = warning)*/
+  .sandbox-groups-remove {
+    padding: 0.4rem 0.9rem;
+    border: 2px solid #a84451;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #a84451;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sandbox-groups-remove:hover {
+    background: #a84451;
+    color: #ffffff;
+  }
+  
+  /*group form*/
+  .sandbox-groups-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    color: #202344;
+  }
+  
+  .sandbox-groups-input {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 1rem;
+    padding: 0.7rem 0.9rem;
+    border: 2px solid #e5e2f8;
+    border-radius: 8px;
+    background: #faf9fd;
+    color: #25253a;
+    font-size: 1.05rem;
+  }
+  .sandbox-groups-input:focus {
+    outline: none;
+    border-color: #5559a6;
+    background: #ffffff;
+  }
+  
+  /*buttons sit bottom right*/
+  .sandbox-groups-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  
+  .sandbox-groups-button {
+    padding: 0.8rem 1.6rem;
+    border: 2px solid #5559a6;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #5559a6;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sandbox-groups-button:hover {
+    background: #e5e2f8;
+  }
+  
+  /*main buttons are solid indigo*/
+  .sandbox-groups-button--primary {
+    background: #5559a6;
+    color: #ffffff;
+  }
+  .sandbox-groups-button--primary:hover {
+    background: #202344;
+  }
