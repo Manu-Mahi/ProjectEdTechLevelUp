@@ -1,11 +1,12 @@
 /* Lockdown Dashboard overall styling */
 .lockdown-dashboard {
+    color: #202344;
     display: flex;
     flex: 1;
     flex-direction: column;
     min-height: 100vh;
+    min-width: 0;
     background-color: #EEEEEE;
-
 }
 
 /* Header styling */
@@ -32,7 +33,7 @@
     border-radius: 50%;
     object-fit: cover;
     cursor: pointer;
-    margin-left: auto; /* Push the icon to the right */
+    margin-left: auto; 
 }
 
 /*Dashboard overall styling */
@@ -40,7 +41,8 @@
     background-color: #EEEEEE;
     padding: 40px;
     min-height: 650px;
-    width: 100%; /* Adjust width considering the margin */
+    width: 100%; 
+    max-width: 100%;
     border-radius: 18px;
     margin-top: 10px;
     margin-bottom: 200px;
@@ -60,7 +62,8 @@
     margin-bottom: 10px;
     font-size: 18px;
     color: #333333;
-    font-weight: semi-bold;
+    font-weight: 600;
+    line-height: 1.5;
 }
 
 /*Dashboard divider styling */
@@ -70,24 +73,64 @@
     border-width: 2px;
 }
 
-/*Course card styling */
-.course-card {
-    background-color: #49418B;
-    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+/*Assessment card styling */
+.assessment-card {
+    background-color: #FFFFFF;
+    box-shadow: 0px 4px 15px rgba(32, 35, 68, 0.06);
     border-radius: 16px;
-    padding: 40px;
-    color: #FFFFFF;
+    border: 1px solid #E7E5F0;
+    padding: 28px;
+    color: #202344;
     width: 100%;
     margin-bottom: 30px;
 }
 
-/* Course header 2 styling */
-.course-card h2 {
-    color: #ffffff;
-    margin-top: 0;
-    margin-bottom: 20px;
+/*Assessment Header styling for the card*/
+.assessment-header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 24px;
+    align-items: center;
+    display: flex;
+}
+
+/* Assessment header 2 styling */
+.assessment-header h2 {
+    color: #202344;
+    margin: 0;
     font-size: 20px;
     font-weight: bold;
+}
+
+/* Styling the status that shows progress or if not started*/
+.user-status {
+    color: #A84451;
+    background: #EADCE8;
+    display: inline-flex;
+    border-radius: 15px;
+    border-left: 4px solid #A84451;
+    font-size: 12px;
+    font-weight: 600;
+    align-items: center;
+    padding: 8px 16px;
+}
+
+/* styling the assessment's name */
+.assessment-name {
+    margin: 0 0 16px;
+    font-weight: 700;
+    font-size: 20px;
+    color: #202344;
+}
+
+/*styling the inside details of the assessment, the exams*/
+.assessment-content {
+    position: relative;
+    align-items: center;
+    gap: 10px;
+    display: flex;
+    width: fit-content;
 }
 
 /* Exam button styling for container */
@@ -97,17 +140,66 @@
 
 /* Exam button styling */
 .exam-button {
-    background-color: #D9D9D9;
+    background-color: #5559A6;
     border: none;
     border-radius: 12px;
     padding: 16px 90px;
     font-size: 18px;
     font-weight: 600;
+    color: #FFFFFF;
     cursor: pointer;
     transition: 0.2s ease;
 }
 
 /* Exam button hover styling */
 .exam-button:hover {
-    background-color: #ffffff;
+    background-color: #414582;
+}
+
+/*styling for the i tool tip positioning*/
+.assessment-info-section {
+    display: inline-flex;
+    position: relative;
+}
+
+/*styling and function or i tool tip button*/
+.assessment-info-section > button {
+    color: #5559A6;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: help;
+    font-size: 18px;
+    padding: 4px;
+}
+
+/*focus state of i tool tip*/
+.assessment-info-section > button:focus-visible {
+    outline-offset: 2px solid #7774C5;
+    outline: 2px solid #7774C5;
+}
+
+/*tooltip text message styling, the message that pops up when hovering over i*/
+.assessment-info-section > p[role="tooltip"] {
+    color: #FFFFFF;
+    background-color: #202344;
+    padding: 10px 14px;
+    z-index: 10;
+    font-size: 14px;
+    font-weight: 400;
+    margin: 0;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 240px;
+    transform: translateX(-50%);
+    border-radius: 8px;
+    visibility: hidden;
+    line-height: 1.5;
+}
+
+/*hover state and focus-within styling for i tool tip*/
+.assessment-info-section:hover > p[role="tooltip"],
+.assessment-info-section >:focus-within > p[role="tooltip"] {
+    visibility: visible;
 }
