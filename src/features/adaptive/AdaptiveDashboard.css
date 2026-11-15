@@ -1,0 +1,266 @@
+/* =========================================
+   ADAPTIVE DASHBOARD - STARTING PAGE CSS 
+========================================= */
+
+/* The landing page for adaptive assessments feature includes styling for the header, paragraphs, assessment cards, button, and accessibility features.*/
+
+/* Adaptive dashboard overall styling  */
+.adaptive-dashboard {
+    background-color: #EEEEEE;
+    color: #202344;
+    min-height: 100vh;
+    min-width: 0;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+ 
+/* styling box */
+.adaptive-dashboard, .adaptive-dashboard * {
+    box-sizing: border-box;
+}
+
+/* Header styling */
+.adaptive-dashboard .page-header {
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    padding: 24px;
+    height: 70px;
+    justify-content: space-between;
+    
+}
+
+/* Page header h1 styling */
+.adaptive-dashboard .page-header h1 {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0; 
+}
+
+/* Dashboard content styling */
+.adaptive-dashboard .dashboard-content {
+    background-color: #EEEEEE; 
+    padding: 40px;
+    width: 100%;
+    max-width: 100%;
+    min-height: 650px;
+    border-radius: 18px;
+    margin-top: 10px;
+    margin-bottom: 200px;
+}
+
+/* Dashboard h2 styling */
+.adaptive-dashboard .dashboard-content h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+/* Dashboard paragraph styling */
+.adaptive-dashboard .dashboard-content p {
+    color: #333333; 
+    font-size: 18px;
+    font-weight: 600; 
+    margin-top: 0;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+/* Dashboard hr break styling */
+.adaptive-dashboard .dashboard-content hr {
+    border-top: 2px solid #00000000;
+    margin-bottom: 30px;
+    border-width: 2px;
+}
+
+/* Assessment card styling */
+.assessment-card {
+    background-color: #FFFFFF;
+    color: #202344;
+    width: 100%;
+    margin-bottom: 30px;
+    box-shadow: 0px 4px 15px rgba(32, 35, 68, 0.06);
+    border: 1px solid #E7E5F0;
+    border-radius: 16px;
+    box-sizing: border-box;
+    padding: 28px;
+}
+
+/* Assessment card header styling - progress status */
+.assessment-header {
+    display: flex;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+/* Assessment header h2 styling */
+.assessment-header h2 {
+    color: #202344;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 20px; 
+}
+
+/* Assessment's progress label styling */
+.user-status {
+    background: #EADCE8;
+    color: #A84451;
+    font-size: 12px;
+    font-weight: 600;
+    border: none; 
+    border-left: 4px solid #A84451;
+    border-radius: 15px;
+    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Assessment content styling */
+.assessment-content {
+    display: flex;
+    margin-bottom: 20px; 
+    width: fit-content;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+/* Assessment content h4 styling */
+.assessment-content h4 {
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0; 
+}
+
+/* assessment content button styling */
+.assessment-content > button[aria-describedby] {
+    color: #FFFFFF;
+    font-size: 18px;
+    border: none;
+    border-radius: 6px;
+    padding: 4px;
+    line-height: 1;
+    cursor: help;
+}
+
+/* Assessment content paragraph styling */
+.assessment-content p {
+    color: #FFFFFF;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+/* assessment name styling - name of exam/quiz*/
+.assessment-name {
+    color: #202344;
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* styling for the i tool tip overall*/
+.assessment-info-section {
+    display: inline-flex;
+    position: relative;
+}
+
+/* styling for i tool tip button */
+.assessment-info-section > button {
+    color: #5559A6;
+    background: transparent;
+    padding: 4px;
+    line-height: 1;
+    font-size: 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: help;
+}
+
+/* styling for i tool top focus */
+.assessment-info-section > button:focus-visible {
+    outline-offset: 3px;
+    outline: 2px solid #FFFFFF;
+    outline-color: #7774C5;
+}
+
+/* styling for tool tip message */
+.assessment-info-section > p[role="tooltip"] {
+    background-color: #202344;
+    color: #ffffff;
+    visibility: hidden;
+    width: 240px;
+    font-size: 14px;
+    font-weight: 400;
+    bottom: 100%;
+    left: 50%;
+    position: absolute;
+    border-radius: 8px;
+    padding: 10px 14px;
+    z-index: 10;
+    transform: translateX(-50%);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* styling for tool tip hover and focus states */
+.assessment-info-section:hover > p[role="tooltip"],
+.assessment-info-section:focus-within > p[role="tooltip"] {
+    visibility: visible; 
+}
+
+/* assessment button styling */
+.create-assessment-button {
+    background-color: #5559A6;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    max-width: 100%;
+    padding: 16px 90px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* assessment button hover state styling */
+.create-assessment-button:hover {
+    background-color: #414582;
+}
+
+/* styling positioning of the tooltip message */
+.assessment-content > p[role="tooltip"] {
+    background-color: #202344;
+    color:#FFFFFF;
+    bottom: 100%;
+    position: absolute;
+    left: 0;
+    z-index: 10;
+    width: 240px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    visibility: hidden; 
+}
+
+/* Visibility styling for the button when there's interacting */
+.assessment-content > button:focus-visible {
+    outline: 2px solid #ffffff;
+    border-radius: 4px;
+    outline-offset: 3px;
+}
+
+/* Hover and focus states for tooltip and ensures visible tooltip */
+.assessment-content > button:hover + p[role="tooltip"],
+.assessment-content > button:focus + p[role="tooltip"],
+.assessment-content > p[role="tooltip"]:hover {
+    visibility: visible;
+}
