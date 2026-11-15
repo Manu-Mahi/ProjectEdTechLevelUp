@@ -5,22 +5,17 @@ import { useLocation, useNavigate } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
 import LockdownFlow from "./features/lockdown/LockdownFlow";
 import AdaptiveFlow from "./features/adaptive/AdaptiveFlow";
+import SandboxFlow from "./features/sandbox/SandboxFlow";
 import HomeDashboard from "./features/home/HomeDashboard";
 import "./App.css";
 
 // Matching each router to its sidebar section
 const sections = {
   "/home": "home",
-  "/openNote": "openNote",
   "/lockdown": "lockdown",
   "/adaptiveAssessments": "adaptiveAssessments",
   "/sandbox": "sandbox",
 };
-
-// Temporary page for features that are not connected yet
-function Placeholder({ title }) {
-  return <h1>{title} - Coming Soon</h1>;
-}
 
 function AppLayout() {
   const location = useLocation();
@@ -44,9 +39,8 @@ function AppLayout() {
           <Route path="/" element={<Navigate to="/home" replace />} />
           <Route path="/home" element={<HomeDashboard />} />
           <Route path="/lockdown" element={<LockdownFlow />} />
-          <Route path="/openNote" element={<Placeholder title="Open Note" />} />
           <Route path="/adaptiveAssessments" element={<AdaptiveFlow />} />
-          <Route path="/sandbox" element={<Placeholder title="Sandbox" />} />
+          <Route path="/sandbox" element={<SandboxFlow />} />
           <Route path="*" element={<Navigate to="/home" replace />} />
         </Routes>
       </div>

@@ -100,6 +100,7 @@ export default function SandboxSetup({
   initialData = {},
   onConfirm,
   onNext,
+  onBack,
   classOptions = DEFAULT_CLASSES,
   groupOptions = DEFAULT_GROUPS,
 }) {
@@ -231,7 +232,7 @@ export default function SandboxSetup({
 
     // Goes back to the previous page.
   const handleBack = () => {
-    window.history.back();
+    onBack?.();
   };
 
   // JSX structure for the Sandbox Setup page, including form fields, buttons, and modals for AI Help.

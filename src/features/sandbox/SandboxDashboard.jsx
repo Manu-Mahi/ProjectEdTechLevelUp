@@ -42,7 +42,7 @@ function SandboxDashboard({ onSelectTemplate }) {
                         <button
                             type="button"
                             className="create-template-button"
-                            onClick={() => onSelectExam("Group Projects")}
+                            onClick={() => onSelectTemplate("Group Projects")}
                         >
                             Open Template
                         </button>
@@ -83,7 +83,7 @@ function SandboxDashboard({ onSelectTemplate }) {
                         <button
                             type="button"
                             className="create-template-button"
-                            onClick={() => onSelectExam("Open Notes")}
+                            onClick={() => onSelectTemplate("Open Notes")}
                         >
                             Open Template
                         </button>
@@ -124,7 +124,7 @@ function SandboxDashboard({ onSelectTemplate }) {
                         <button
                             type="button"
                             className="create-template-button"
-                            onClick={() => onSelectExam("Quiz")}
+                            onClick={() => onSelectTemplate("Quiz")}
                         >
                             Quiz
                         </button>
