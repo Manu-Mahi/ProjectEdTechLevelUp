@@ -45,7 +45,7 @@ function LockdownDashboard({ onSelectExam }) {
                         <button
                             type="button"
                             className="exam-button"
-                            onClick={() => onSelectExam("Biology Exam 1")}
+                           onClick={() => onSelectExam("Biology Exam 1", "BIO 4321.01")}
                         >
                             Lock Assessment
                         </button>
@@ -86,7 +86,7 @@ function LockdownDashboard({ onSelectExam }) {
                         <button
                             type="button"
                             className="exam-button"
-                            onClick={() => onSelectExam("Chemistry Exam 1")}
+                           onClick={() => onSelectExam("Chemistry Exam 1", "CHEM 4321.01")}
                         >
                             Lock Assessment
                         </button>
