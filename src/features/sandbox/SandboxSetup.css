@@ -1,0 +1,791 @@
+
+/* =========================================
+   SANDBOX SETUP
+   Uses the shared Lockdown design palette
+========================================= */
+
+.sandbox-setup-page { /*Main container for the sandbox setup page*/
+  --sandbox-primary: #5559A6;
+  --sandbox-primary-hover: #414582;
+  --sandbox-heading: #202344;
+  --sandbox-light-purple: #E5E2F8;
+  --sandbox-border: #D6D1EE;
+  --sandbox-text: #62627D;
+  --sandbox-background: #FAF9FD;
+  --sandbox-white: #FFFFFF;
+
+  width: 100%;
+  min-height: 100%;
+  padding: 30px 40px 50px;
+  background: var(--sandbox-background);
+  color: var(--sandbox-heading);
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.sandbox-setup-page *,
+.sandbox-setup-page *::before,
+.sandbox-setup-page *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+/*Header section */
+.sandbox-setup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.sandbox-heading-content {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.sandbox-heading-icon {
+  width: 66px;
+  height: 66px;
+  border-radius: 17px;
+  background: var(--sandbox-light-purple);
+  color: var(--sandbox-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  flex-shrink: 0;
+}
+
+/*Title and confirmation button row */
+.sandbox-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sandbox-title-row h1 {
+  margin: 0;
+  color: var(--sandbox-heading);
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.sandbox-heading-content p {
+  margin: 6px 0 0;
+  color: var(--sandbox-text);
+  font-size: 17px;
+}
+
+.sandbox-confirm-button {
+  min-width: 155px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 10px;
+  background: var(--sandbox-primary);
+  color: var(--sandbox-white);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.sandbox-confirm-button:hover {
+  background: var(--sandbox-primary-hover);
+}
+
+.sandbox-confirm-button.confirmed {
+  background: #4F8060;
+}
+
+/* =========================================
+   TOOLTIP
+========================================= */
+
+/* Info icon for tooltip button */
+.sandbox-info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 1.7px solid var(--sandbox-primary);
+  border-radius: 50%;
+  color: var(--sandbox-primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: help;
+}
+
+.sandbox-tooltip {
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  width: 230px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: #292747;
+  color: white;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(30, 25, 65, 0.16);
+}
+
+.sandbox-info:hover .sandbox-tooltip, /*If user hiver over info icon, show tooltip*/
+.sandbox-info:focus .sandbox-tooltip {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =========================================
+   CLASS AND GROUP SELECTION
+========================================= */
+
+/* Class and group selection row */
+.sandbox-selection-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 850px;
+  margin-bottom: 30px;
+}
+
+.sandbox-selection-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sandbox-selection-field label,
+.sandbox-form-field label,
+.sandbox-label-row label {
+  color: var(--sandbox-heading);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.sandbox-selection-field select {
+  width: 100%;
+  height: 52px;
+  padding: 0 15px;
+  border: 1px solid var(--sandbox-border);
+  border-radius: 9px;
+  outline: none;
+  background: var(--sandbox-light-purple);
+  color: var(--sandbox-heading);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sandbox-selection-field select:focus {
+  border-color: var(--sandbox-primary);
+  box-shadow: 0 0 0 3px rgba(85, 89, 166, 0.12);
+}
+
+/* =========================================
+   MAIN SETUP CARD
+========================================= */
+
+/* Main card container for the sandbox setup form */
+/* Specifies different background color, border, and shadow for the card */
+.sandbox-setup-card {
+  width: 100%;
+  padding: 28px 30px 22px;
+  border: 1px solid var(--sandbox-border);
+  border-radius: 17px;
+  background: var(--sandbox-white);
+  box-shadow: 0 3px 12px rgba(39, 35, 90, 0.035);
+}
+
+.sandbox-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.sandbox-card-heading h2 {
+  margin: 0;
+  color: var(--sandbox-heading);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.sandbox-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.sandbox-label-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sandbox-form-field input,
+.sandbox-form-field textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--sandbox-border);
+  border-radius: 9px;
+  outline: none;
+  background: var(--sandbox-white);
+  color: var(--sandbox-heading);
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1.6;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sandbox-form-field input {
+  min-height: 52px;
+}
+
+.sandbox-form-field textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.sandbox-form-field input:focus,
+.sandbox-form-field textarea:focus {
+  border-color: var(--sandbox-primary);
+  box-shadow: 0 0 0 3px rgba(85, 89, 166, 0.10);
+}
+
+.sandbox-form-field input::placeholder,
+.sandbox-form-field textarea::placeholder {
+  color: #9998AE;
+}
+
+/* =========================================
+   RESOURCES AND FILE UPLOAD
+========================================= */
+
+/* Resources section for uploading files and managing resources */
+.sandbox-resources-section {
+  margin-top: 26px;
+}
+
+.sandbox-resources-section > .sandbox-label-row {
+  margin-bottom: 12px;
+}
+
+.sandbox-resource-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/*styling for the upload button in the resources section */
+.sandbox-upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 19px;
+  border: 1.5px solid var(--sandbox-primary);
+  border-radius: 9px;
+  background: var(--sandbox-white);
+  color: var(--sandbox-primary);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sandbox-upload-button:hover {
+  background: var(--sandbox-light-purple);
+}
+
+.sandbox-upload-button svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sandbox-upload-button input {
+  display: none;
+}
+
+.sandbox-resource-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.sandbox-resource-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--sandbox-border);
+  border-radius: 9px;
+  background: var(--sandbox-light-purple);
+  color: var(--sandbox-heading);
+}
+
+/* File icon */
+.sandbox-file-icon {
+  color: var(--sandbox-primary);
+  font-size: 20px;
+}
+/* File name with ellipsis for long names */
+.sandbox-file-name {
+  max-width: 260px;
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sandbox-remove-file,
+.sandbox-modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: var(--sandbox-primary);
+  cursor: pointer;
+}
+
+.sandbox-remove-file svg,
+.sandbox-modal-close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* =========================================
+   CARD FOOTER
+========================================= */
+
+/* Footer section of the sandbox setup card, containing action buttons and notes */
+.sandbox-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 27px;
+  padding-top: 19px;
+  border-top: 1px solid var(--sandbox-border);
+}
+
+.sandbox-footer-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--sandbox-text);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.sandbox-continue-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 9px;
+  background: var(--sandbox-primary);
+  color: white;
+  font-family: inherit;
+  font-size: 16 px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+/*Hover effect for the continue button to change background color on hover*/
+.sandbox-continue-button:hover {
+  background: var(--sandbox-primary-hover);
+}
+
+.sandbox-continue-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Keeps the Back and Continue buttons together. */
+.sandbox-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Back button styling. */
+.sandbox-back-button {
+  min-height: 46px;
+  padding: 11px 20px;
+  border: 1px solid var(--sandbox-border);
+  border-radius: 9px;
+  background: var(--sandbox-white);
+  color: var(--sandbox-primary);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+/*Back button hover effect*/
+.sandbox-back-button:hover {
+  background: var(--sandbox-light-purple);
+}
+.sandbox-status-message {
+  margin: 15px 0 0;
+  color: var(--sandbox-primary);
+  font-size: 15px;
+}
+
+/* =========================================
+   FLOATING AI HELP BUTTON
+========================================= */
+
+/*Styling floating button for AI help, positioned at the bottom right corner of the page*/
+.sandbox-ai-floating-button {
+  position: fixed;
+  right: 30px;
+  bottom: 28px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: var(--sandbox-primary);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(53, 47, 120, 0.2);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/*Hover to change background color and slightly lift the button for a visual effect*/
+.sandbox-ai-floating-button:hover {
+  background: var(--sandbox-primary-hover);
+  transform: translateY(-3px);
+}
+
+.sandbox-ai-floating-button svg {
+  width: 29px;
+  height: 29px;
+  fill: white;
+}
+
+/* =========================================
+   AI HELP MODAL
+========================================= */
+
+/* Overlay for the AI help modal, covering the entire viewport with a semi-transparent background */
+.sandbox-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(32, 35, 68, 0.42);
+}
+
+.sandbox-ai-modal {
+  width: 100%;
+  max-width: 620px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 25px;
+  border: 1px solid var(--sandbox-border);
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 15px 45px rgba(32, 35, 68, 0.2);
+}
+
+.sandbox-ai-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--sandbox-border);
+}
+
+.sandbox-ai-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sandbox-ai-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+  background: var(--sandbox-light-purple);
+  color: var(--sandbox-primary);
+}
+
+.sandbox-ai-modal-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: var(--sandbox-primary);
+}
+
+.sandbox-ai-modal-title h2 {
+  margin: 0;
+  color: var(--sandbox-heading);
+  font-size: 25px;
+}
+
+.sandbox-ai-modal-title p {
+  margin: 4px 0 0;
+  color: var(--sandbox-text);
+  font-size: 16px;
+}
+
+.sandbox-ai-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-top: 20px;
+}
+/*AI description box in modal gives info about the AI help feature, including an icon and text description*/
+.sandbox-ai-description {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px;
+  border-radius: 10px;
+  background: var(--sandbox-background);
+}
+
+.sandbox-ai-description svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: var(--sandbox-primary);
+}
+
+.sandbox-ai-description p {
+  margin: 0;
+  color: var(--sandbox-text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.sandbox-ai-modal-body > label {
+  color: var(--sandbox-heading);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/*Text boxes for original instructions and AI suggestions, with scrollable content if it exceeds the max height*/
+.sandbox-ai-original-text,
+.sandbox-ai-suggestion-text {
+  max-height: 190px;
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid var(--sandbox-border);
+  border-radius: 9px;
+  background: white;
+  color: var(--sandbox-heading);
+  font-size: 17px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sandbox-ai-primary-button,
+.sandbox-ai-secondary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 52px;
+  padding: 11px 15px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.sandbox-ai-primary-button {
+  border: none;
+  background: var(--sandbox-primary);
+  color: white;
+}
+
+.sandbox-ai-primary-button:hover:not(:disabled) {
+  background: var(--sandbox-primary-hover);
+}
+
+.sandbox-ai-primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sandbox-ai-primary-button svg {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+
+.sandbox-ai-secondary-button {
+  border: 1px solid var(--sandbox-border);
+  background: white;
+  color: var(--sandbox-primary);
+}
+
+.sandbox-ai-secondary-button:hover {
+  background: var(--sandbox-background);
+}
+
+.sandbox-ai-suggestion-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sandbox-ai-suggestion-heading svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--sandbox-primary);
+}
+
+.sandbox-ai-suggestion-heading h3 {
+  margin: 0;
+  color: var(--sandbox-heading);
+  font-size: 21px;
+}
+
+.sandbox-ai-helper-text {
+  margin: 0;
+  color: var(--sandbox-text);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+  .sandbox-setup-page {
+    padding: 25px 22px 85px;
+  }
+
+  .sandbox-selection-row {
+    max-width: none;
+  }
+
+  .sandbox-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sandbox-continue-button {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 600px) {
+  .sandbox-setup-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sandbox-heading-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 24px;
+  }
+
+  .sandbox-title-row h1 {
+    font-size: 28px;
+  }
+
+  .sandbox-heading-content p {
+    font-size: 15px;
+  }
+
+  .sandbox-confirm-button {
+    align-self: flex-end;
+  }
+
+  .sandbox-selection-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .sandbox-setup-card {
+    padding: 22px 17px;
+  }
+
+  .sandbox-card-heading h2 {
+    font-size: 22px;
+  }
+
+  .sandbox-ai-floating-button {
+    right: 18px;
+    bottom: 18px;
+    width: 54px;
+    height: 54px;
+  }
+
+  .sandbox-footer-note {
+    align-items: flex-start;
+  }
+
+  .sandbox-tooltip {
+    left: 0;
+    transform: translate(0, 4px);
+  }
+
+  .sandbox-info:hover .sandbox-tooltip,
+  .sandbox-info:focus .sandbox-tooltip {
+    transform: translate(0, 0);
+  }
+}
