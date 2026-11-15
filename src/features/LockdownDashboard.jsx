@@ -18,7 +18,7 @@ function LockdownDashboard({onSelectExam}) {
 
                     <div className="exam-card">
                         <button className="exam-button"
-                          onClick={() => onSelectExam("Biology Exam 1")}
+                         onClick={() => onSelectExam("Biology Exam 1", "BIO 4321.01")}
                     >
                         Biology Exam 1
                         </button>
