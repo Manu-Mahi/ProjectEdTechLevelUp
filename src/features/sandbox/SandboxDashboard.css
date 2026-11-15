@@ -1,0 +1,191 @@
+/* Sandbox Dashboard overall styling */
+.sandboc-dashboard {
+    color: #202344;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 100vh;
+    min-width: 0;
+    background-color: #EEEEEE;
+}
+
+/* Header styling */
+.page-header {
+    height: 70px;
+    background-color: #FFFFFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+}
+
+/* Header 1 title styling */
+.page-header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/*Dashboard overall styling */
+.dashboard-content {
+    background-color: #EEEEEE;
+    padding: 40px;
+    min-height: 650px;
+    width: 100%; 
+    max-width: 100%;
+    border-radius: 18px;
+    margin-top: 10px;
+    margin-bottom: 200px;
+}
+
+/*Template header styling */
+.dashboard-content h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/*Dashboard paragraph styling */
+.dashboard-content p {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 18px;
+    color: #333333;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/*Dashboard divider styling */
+.dashboard-content hr {
+    border-top: 2px solid #00000000;
+    margin-bottom: 30px;
+    border-width: 2px;
+}
+
+/*Template card styling */
+.template-card {
+    background-color: #FFFFFF;
+    box-shadow: 0px 4px 15px rgba(32, 35, 68, 0.06);
+    border-radius: 16px;
+    border: 1px solid #E7E5F0;
+    padding: 28px;
+    color: #202344;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+/*Template Header styling for the card*/
+.template-header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 24px;
+    align-items: center;
+    display: flex;
+}
+
+/* Template header 2 styling */
+.template-header h2 {
+    color: #202344;
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Styling the status that shows progress or if not started*/
+.user-status {
+    color: #A84451;
+    background: #EADCE8;
+    display: inline-flex;
+    border-radius: 15px;
+    border-left: 4px solid #A84451;
+    font-size: 12px;
+    font-weight: 600;
+    align-items: center;
+    padding: 8px 16px;
+}
+
+/* styling the template name area*/
+.template-name {
+    margin: 0 0 16px;
+    font-weight: 700;
+    font-size: 20px;
+    color: #202344;
+}
+
+/*styling the positioning and padding of template section*/
+.template-content {
+    position: relative;
+    align-items: center;
+    gap: 10px;
+    display: flex;
+    width: fit-content;
+}
+
+
+/* Template button styling */
+.create-template-button {
+    background-color: #5559A6;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 90px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* template button hover styling */
+.create-template-button:hover {
+    background-color: #414582;
+}
+
+/*styling for the i tool tip positioning*/
+.template-info-section {
+    display: inline-flex;
+    position: relative;
+}
+
+/*styling and function or i tool tip button*/
+.template-info-section > button {
+    color: #5559A6;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: help;
+    font-size: 18px;
+    padding: 4px;
+}
+
+/*focus state of i tool tip*/
+.template-info-section > button:focus-visible {
+    outline-offset: 2px solid #7774C5;
+    outline: 3px;
+}
+
+/*tooltip text message styling, the message that pops up when hovering over i*/
+.template-info-section > p[role="tooltip"] {
+    color: #FFFFFF;
+    background-color: #202344;
+    padding: 10px 14px;
+    z-index: 10;
+    font-size: 14px;
+    font-weight: 400;
+    margin: 0;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 240px;
+    transform: translateX(-50%);
+    border-radius: 8px;
+    visibility: hidden;
+    line-height: 1.5;
+}
+
+/*hover state and focus-within styling for i tool tip*/
+.template-info-section:hover > p[role="tooltip"],
+.template-info-section >:focus-within > p[role="tooltip"] {
+    visibility: visible;
+}
