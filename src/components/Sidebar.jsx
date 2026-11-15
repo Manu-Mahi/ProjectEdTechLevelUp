@@ -19,16 +19,6 @@ function Sidebar({activeSection, onNavigate}) {
             >
                 <Link to="/home">Home</Link>
             </div>
-
-            <div
-                /*Sidebar tab for open note*/
-                className={`sidebar-item ${
-                    activeSection === "openNote" ? "active" : ""
-                }`}
-                onClick={() => onNavigate("openNote")}
-            >
-                <Link to="/openNote">Open Note</Link>
-            </div>
             
             <div
                 /*Sidebar tab for lockdown*/
@@ -37,7 +27,7 @@ function Sidebar({activeSection, onNavigate}) {
                 }`}
                 onClick={() => onNavigate("lockdown")}
             >
-                <Link to="/lockdown">Lockdown</Link>
+                <Link to="/lockdown">Lock Assessments</Link>
             </div>
 
             <div
