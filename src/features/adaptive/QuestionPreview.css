@@ -1,0 +1,211 @@
+/*QuestionPreview.css*/
+
+/*page background*/
+.question-preview {
+    min-height: 100%;
+    padding: 2rem 2.5rem;
+    background: #faf9fd;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1rem;
+    color: #25253a;
+  }
+  
+  .question-preview-back {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-bottom: 1rem;
+    color: #5559a6;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .question-preview-back:hover {
+    color: #7774c5;
+  }
+  .question-preview-back:focus-visible {
+    outline: 3px solid #e5e2f8;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  
+  .question-preview-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #202344;
+  }
+  
+  .question-preview-subtitle {
+    margin: 0 0 1.75rem;
+    max-width: 700px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #25253a;
+    opacity: 0.7;
+  }
+  
+  .question-preview-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+  
+ 
+  .question-preview-card {
+    flex: 1 1 320px;
+    background: #ffffff;
+    border: 1px solid #e5e2f8;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(32, 35, 68, 0.06);
+    padding: 1.5rem;
+    box-sizing: border-box;
+  }
+  
+  .question-preview-heading {
+    margin: 0 0 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #202344;
+  }
+  
+  /*question paths*/
+  .question-preview-path {
+    margin-bottom: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid #e5e2f8;
+    border-left: 4px solid #5559a6;
+    border-radius: 12px;
+    background: #faf9fd;
+  }
+  
+  .question-preview-path-name {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #202344;
+  }
+  
+  .question-preview-arrow {
+    color: #7774c5;
+  }
+  
+  /*difficulty pills*/
+  .question-preview-pill {
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .question-preview-pill--easy { background: #e3f1e9; color: #347a55; }
+  .question-preview-pill--medium { background: #fbefd5; color: #8a6212; }
+  .question-preview-pill--hard { background: #f6e0e3; color: #a84451; }
+  
+  /*questons*/
+  .question-preview-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid #e5e2f8;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(32, 35, 68, 0.05);
+  }
+  .question-preview-question:last-child { margin-bottom: 0; }
+  
+  .question-preview-question-text {
+    margin: 0 0 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #202344;
+  }
+  
+ 
+  .question-preview-source {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.2rem 0.8rem;
+    border-radius: 999px;
+    background: #e5e2f8;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #5559a6;
+  }
+  .question-preview-empty {
+    padding: 1rem;
+    border-radius: 12px;
+    background: #faf9fd;
+    font-size: 0.9rem;
+    color: #7774c5;
+  }
+  
+  .question-preview-icons {
+    display: flex;
+    gap: 0.4rem;
+  }
+  
+  .question-preview-icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: #ffffff;
+    border: 1px solid #e5e2f8;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 0.95rem;
+    color: #5559a6;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .question-preview-icon-button:hover { background: #e5e2f8; }
+  .question-preview-icon-button--delete { color: #a84451; }
+  .question-preview-icon-button--delete:hover { background: #f6e0e3; }
+  .question-preview-icon-button:focus-visible {
+    outline: 3px solid #e5e2f8;
+    outline-offset: 2px;
+  }
+  
+  /*buttons sit bottom right*/
+  .question-preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  
+  .question-preview-button {
+    padding: 0.7rem 1.5rem;
+    border: 1px solid #5559a6;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #5559a6;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .question-preview-button:hover {
+    background: #e5e2f8;
+  }
+  .question-preview-button:focus-visible {
+    outline: 3px solid #e5e2f8;
+    outline-offset: 2px;
+  }
+  
+  /*main buttons*/
+  .question-preview-button--primary {
+    background: #5559a6;
+    color: #ffffff;
+  }
+  .question-preview-button--primary:hover {
+    background: #7774c5;
+  }

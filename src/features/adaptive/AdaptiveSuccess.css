@@ -1,0 +1,95 @@
+/*AdaptiveSuccess.css*/
+
+.adaptive-success-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+  background: #faf9fd;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+
+.adaptive-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 560px;
+  padding: 3rem 2rem;
+  background: #ffffff;
+  border: 1px solid #e5e2f8;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(32, 35, 68, 0.06);
+  box-sizing: border-box;
+  color: #25253a;
+}
+
+/*green check*/
+.adaptive-success-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 1.5rem;
+  border-radius: 18px;
+  background: #e8f4ed;
+  box-shadow: 0 0 0 8px #f3f9f5;
+  color: #347a55;
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.adaptive-success-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #202344;
+}
+
+.adaptive-success-course {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: #e5e2f8;
+  color: #5559a6;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.adaptive-success-message {
+  max-width: 400px;
+  margin: 0 0 2rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #25253a;
+  opacity: 0.75;
+}
+
+/*main button*/
+.adaptive-success-button {
+  padding: 0.75rem 1.75rem;
+  border: none;
+  border-radius: 8px;
+  background: #5559a6;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.adaptive-success-button:hover {
+  background: #7774c5;
+}
+
+/*focus ring*/
+.adaptive-success-button:focus-visible {
+  outline: 3px solid #e5e2f8;
+  outline-offset: 2px;
+}
