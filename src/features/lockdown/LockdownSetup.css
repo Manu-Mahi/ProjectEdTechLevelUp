@@ -6,7 +6,7 @@
 /* Main container for Lockdown Setup page. It sets the color palette, font, and background. */
 .lockdown-setup {
   width: 100%;
-  max-width: 1200px;  /* No more than 1200px */
+  max-width: none; 
   margin: 0 auto; /* Centers the page horizontally. */
   padding: 32px 40px;
   box-sizing: border-box; /*To ensure page doesnt overflow */
