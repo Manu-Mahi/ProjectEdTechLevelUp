@@ -79,15 +79,9 @@ const selectedMaterials = [
   // This is used to calculate the locked materials count.
   const lockedMaterials = selectedMaterials.filter(isLocked);
 
-  // Decides which materials should appear in the materials list.
-  // For BIO, show locked materials and materials marked showInMaterials.
-  // For CHEM, show all three materials.
-  const visibleMaterials =
-    selectedCourse === "BIO 4321.01"
-      ? selectedMaterials.filter(
-          (material) => isLocked(material) || material.showInMaterials
-        )
-      : selectedMaterials;
+  // Displays all materials, whether they are locked or unlocked.
+  // Unlocking a material should change its status, not remove it from the list.
+  const visibleMaterials = selectedMaterials;
 
       // Uploades new matrial when professor clicks the Upload Material button
 const handleUploadMaterial = () => {
