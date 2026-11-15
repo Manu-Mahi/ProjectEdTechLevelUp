@@ -613,3 +613,17 @@
     justify-content: space-between;
   }
 }
+/* Page-title tooltip: keeps the icon aligned with the h1 */
+.lockdown-setup__title-row--page {
+  margin-bottom: 8px;
+}
+
+.lockdown-setup__title-row--page h1 {
+  margin: 0;
+}
+
+/* Opens the tooltip below the icon so it isn't cut off at the top of the page */
+.lockdown-setup__tooltip-text--below {
+  bottom: auto;
+  top: 135%;
+}

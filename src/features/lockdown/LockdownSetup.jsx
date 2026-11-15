@@ -208,12 +208,28 @@ const handleToggleLock = (material) => {
           </div>
 
           <div>
-            <h1>Lockdown Setup</h1>
+      <div className="lockdown-setup__title-row lockdown-setup__title-row--page">
+        <h1>Lockdown Setup</h1>
 
-            <p>
-              Manage student access to course materials during exams.
-            </p>
-          </div>
+        <div className="lockdown-setup__tooltip">
+          <span
+            className="lockdown-setup__info"
+            tabIndex={0}
+            aria-label="Choose which course materials are locked or accessible to students during an exam."
+          >
+            i
+          </span>
+
+          <span className="lockdown-setup__tooltip-text lockdown-setup__tooltip-text--below">
+            Choose which course materials are locked or accessible to students during an exam.
+          </span>
+        </div>
+      </div>
+
+      <p>
+        Manage student access to course materials during exams.
+      </p>
+    </div>
 
         </div>
 
