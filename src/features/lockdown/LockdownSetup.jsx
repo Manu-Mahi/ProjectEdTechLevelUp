@@ -1,13 +1,11 @@
 
 
-// useState lets us store information that can change on the page,
-// such as which course is selected and whether materials are locked.
-import { useState } from "react";
-
+import { useState, useEffect } from "react";
 
 import "./lockdownSetup.css"; // CSS file imported for styling(colors, fonts, layout, etc.)
-
+const COURSES = ["BIO 4321.01", "CHEM 4321.01"];
 function LockdownSetup({
+   initialCourse = "BIO 4321.01",
   materials = [],     //Materials in the selected course
  availableMaterials = [
   { id: "existing-reading-3", name: "Reading 3" }, //examples of exisitng materials that professors can choose from
@@ -22,9 +20,15 @@ function LockdownSetup({
 
 {
 
-  // Stores the currently selected course.
-  // BIO is selected by default when the page first loads.
-  const [selectedCourse, setSelectedCourse] = useState("BIO 4321.01");
+  const [selectedCourse, setSelectedCourse] = useState(
+  COURSES.includes(initialCourse) ? initialCourse : COURSES[0]
+);
+
+useEffect(() => {
+  if (COURSES.includes(initialCourse)) {
+    setSelectedCourse(initialCourse);
+  }
+}, [initialCourse]);
 
   // Stores the Chemistry course materials.
   // All three materials start as locked.
