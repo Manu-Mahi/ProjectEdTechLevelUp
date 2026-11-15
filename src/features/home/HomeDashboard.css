@@ -1,0 +1,287 @@
+
+/* Main homepage styling */
+.home-dashboard {
+    min-height: 100%;
+    padding: 40px 48px;
+    background-color: #F8F8FC;
+    color: #202344;
+    box-sizing: border-box;
+}
+
+/* Welcome heading and dashboard label */
+.home-header {
+    margin-bottom: 32px;
+}
+
+.home-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #7774C5;
+    margin-bottom: 12px;
+}
+
+.home-header h1 {
+    font-size: 32px;
+    margin: 0 0 12px;
+}
+
+.home-header p {
+    font-size: 16px;
+    color: #666980;
+    margin: 0;
+}
+
+/* Introduction banner */
+.home-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background-color: #E7E5F8;
+    padding: 32px;
+    border-radius: 14px;
+    margin-bottom: 36px;
+}
+
+/* Banner title and its description*/
+.home-banner h2 {
+    font-size: 25px;
+    margin: 0 0 12px;
+}
+
+
+.home-banner p {
+    font-size: 16px;
+    color: #555578;
+    line-height: 1.6;
+    margin: 0;
+    max-width: none;
+    white-space: nowrap;
+}
+
+/*Styling for the banner icon*/
+.home-banner-icon {
+    font-size: 70px;
+    flex-shrink: 0;
+}
+
+/* Heading above the feature cards */
+.home-section-title {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* Arranging the three feature cards */
+.home-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Induvidual styling for feature card  */
+.home-feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    background-color: #FFFFFF;
+    border: 1px solid #E3E2EC;
+    border-radius: 12px;
+    padding: 28px;
+    min-height: 240px;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    box-shadow: 0 3px 10px rgba(32, 35, 68, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Slight lift when hovering over a card*/
+.home-feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(32, 35, 68, 0.12);
+}
+
+/* Highligting the selected card when using keyboard navigation */
+.home-feature-card:focus-visible {
+    outline: 3px solid #7774C5;
+    outline-offset: 3px;
+}
+
+/* icons inside the feature cards */
+.home-feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background-color: #EDEBFA;
+    border-radius: 10px;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+/* Feature card titles and its descriptions */
+.home-feature-card h3 {
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.home-feature-card p {
+    font-size: 14px;
+    color: #666980;
+    line-height: 1.6;
+    margin: 0 0 24px;
+}
+
+/* Open feature link */
+.home-feature-link {
+    color: #5559A6;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: auto;
+}
+
+/* Responsiveness for stacking feature cards in smaller screens */
+@media (max-width: 1000px) {
+    .home-feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-feature-card {
+        min-height: auto;
+    }
+}
+
+/* Adjusting spacing for any mobile screens*/
+@media (max-width: 600px) {
+    .home-dashboard {
+        padding: 24px 18px;
+    }
+
+    .home-banner {
+        padding: 24px;
+    }
+
+    .home-banner-icon {
+        display: none;
+    }
+}
+
+
+/* Upcoming exams and projects section */
+.home-upcoming {
+    margin-top: 40px;
+    margin-bottom: 30px;
+}
+
+.home-upcoming-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.home-upcoming-header h2 {
+    font-size: 22px;
+    color: #202344;
+    margin: 0;
+}
+
+/* Upcoming items container */
+.home-upcoming-list {
+    background-color: #FFFFFF;
+    border: 2px solid #E3E2EC;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* Individual exam or project */
+.home-upcoming-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px 20px;
+    border-bottom: 1px solid #E3E2EC;
+}
+
+.home-upcoming-item:last-child {
+    border-bottom: none;
+}
+
+/* Date display */
+.home-date-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 78px;
+    height: 78px;
+    background-color: #EDEBFA;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.home-date-box span {
+    font-size: 13px;
+    color: #5559A6;
+    margin-bottom: 5px;
+}
+
+.home-date-box strong {
+    font-size: 26px;
+    color: #202344;
+    font-weight: 600;
+}
+
+/* Exam and project details */
+.home-upcoming-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.home-upcoming-details h3 {
+    font-size: 19px;
+    color: #202344;
+    margin: 0 0 8px;
+}
+
+.home-upcoming-details p {
+    font-size: 15px;
+    color: #666980;
+    margin: 0;
+}
+
+/* Exam and project labels */
+.home-upcoming-type {
+    background-color: #F1F0F9;
+    color: #5559A6;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Adjust layout for smaller screens */
+@media (max-width: 600px) {
+    .home-upcoming-item {
+        padding: 16px 12px;
+        gap: 12px;
+    }
+
+    .home-date-box {
+        width: 60px;
+        height: 65px;
+    }
+
+    .home-upcoming-details h3 {
+        font-size: 15px;
+    }
+
+    .home-upcoming-type {
+        padding: 6px 9px;
+        font-size: 11px;
+    }
+}
+
