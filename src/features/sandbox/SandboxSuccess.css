@@ -1,0 +1,82 @@
+/* Sandbox success overall styling for page */
+.sandbox-success {
+    color: #25253A;
+    background-color: #FAF9FD;
+    display: flex;
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    box-sizing: border-box;
+    justify-content: center;
+}
+
+/*Sandbox Success confirmation details styling*/
+.sandbox-success-confirm {
+    background-color: #E8F4ED;
+    color: #347A55;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.25 rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    border-radius: 18px;
+    box-shadow: 0 0 0 8px #F3F9F5;
+    width: 72px;
+    height: 72px;
+}
+
+/*sandbox success heading styling*/
+.sandbox-success h1 {
+    color: #202344;
+    font-weight: 700;
+    font-size: 1.75rem;
+    margin: 0 0 0.75rem;
+}
+
+/* styling for the template type section, group projects positioning and colors */
+.template-type {
+    color: #5559A6;
+    background: #E5E2F8;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0 0 1.25rem;
+    border-radius: 999px;
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+}
+
+/*styling for the description of the success confirmation to the user*/
+.success-description {
+    color: #25253A;
+    max-width: 420px;
+    line-height: 1.6;
+    font-size: 1rem;
+    margin: 0 0 2rem;
+}
+
+/*styling the return button, returning to dashboard*/
+.return-button {
+    background-color: #5559A6;
+    color: #FFFFFF;
+    padding: 0.75rem 1.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+    cursor: pointer;
+    border-radius: 9px;
+    border: none;
+}
+
+/*styling the hover state for the return button*/
+.return-button:hover {
+    background-color: #7774C5;
+}
+
+/*styling the focus accessibility for the return button*/
+.return-button:focus-visible {
+    outline-offset: 2px;
+    outline: 3px solid #E5E2F8;
+}
