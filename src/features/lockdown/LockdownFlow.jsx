@@ -29,7 +29,20 @@ export default function LockdownFlow() {
       )
     );
   };
+
   
+  // Add new materials to the shared list
+  const addMaterial = (material) => {
+    setMaterials((previous) => [
+      ...previous,
+      {
+        ...material,
+        locked: material.isLocked ?? true,
+        showInMaterials: true,
+      },
+    ]);
+  };
+
   // Dashboard - select an exam
   if (screen === "dashboard") {
     return (
@@ -48,6 +61,8 @@ export default function LockdownFlow() {
       <LockdownSetup
         materials={materials}
         onToggleLock={toggleLock}
+        onUploadMaterial={addMaterial}
+        onAddExistingMaterial={addMaterial}
         onPreview={() => {
           setConfirmed(false);
           setScreen("preview");
@@ -55,6 +70,7 @@ export default function LockdownFlow() {
       />
     );
   }
+
 
   // Preview - Review and confirm selected settings
  if (screen === "preview") {

@@ -622,3 +622,11 @@
     width: 100%;
   }
 }
+
+/* Keep heading on the left and both buttons on the right */
+.qe-header {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    column-gap: 12px;
+}

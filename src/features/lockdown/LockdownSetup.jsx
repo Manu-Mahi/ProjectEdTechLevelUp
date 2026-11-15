@@ -139,7 +139,7 @@ const handleAddExistingMaterial = (materialId) => {
 
   // If the parent handles adding existing materials, notify it.
   if (onAddExistingMaterial) {
-    onAddExistingMaterial(materialId, selectedCourse);
+    onAddExistingMaterial(newMaterial);
   } else {
     // Otherwise, add it locally for testing.
     setLocalAddedMaterials((previous) => [

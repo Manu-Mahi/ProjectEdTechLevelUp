@@ -46,7 +46,7 @@ function LockdownSuccess({
                         <h2>{assignmentName} Permissions Submitted</h2>
                             <p>{assignmentName} Permissions</p>
                             {materials.map((material) => (
-                                <div>
+                                <div key={material.id}>
                                     <p>{getMaterialName(material)}</p>
                                     <button
                                         type="button"

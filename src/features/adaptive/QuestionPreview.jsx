@@ -111,12 +111,9 @@ function QuestionPreview({
 
       {/*action button placement right*/}
       <div className="question-preview-actions">
-        <button type="button" className="question-preview-button" onClick={() => onSaveDraft && onSaveDraft(list)}>
-          Save Draft
-        </button>
-        <button
-          type="button"
-          className="question-preview-button question-preview-button--primary"
+        <button 
+          type="button" 
+          className="question-preview-button" 
           onClick={() => onPublish && onPublish(list)}
         >
           Publish Assessment

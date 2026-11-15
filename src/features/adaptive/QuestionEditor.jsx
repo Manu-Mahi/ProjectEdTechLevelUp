@@ -263,14 +263,6 @@ function QuestionEditor({
         </div>
 
         <button
-          type="button"
-          className="qe-save-button"
-          onClick={handleSaveDraft}
-        >
-          <span>▣</span> Save Draft
-        </button>
-
-        <button
   type="button"
   className="qe-save-button"
   onClick={() =>

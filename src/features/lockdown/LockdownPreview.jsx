@@ -29,13 +29,10 @@ function EyeIcon() {
 
 function LockdownPreview({ materials, confirmed, onBack, onConfirm, onPublish }) {
   // Only the three materials this screen needs, in the order Figma shows them
-  const titles = ['Reading 2', 'Reading 1', 'Lecture 1'];
-
-  // Look up each material by title; if it's missing, treat it as locked
-  const items = titles.map((title) => {
-    const match = (materials || []).find((m) => m.name === title);
-    return { title, locked: match ? match.locked : true };
-  });
+  const items = (materials || []).map((material) => ({
+  title: material.name,
+  locked: material.locked ?? material.isLocked ?? false,
+}));
 
   return (
     <div className="lockdown-preview">
