@@ -18,6 +18,7 @@ export default function LockdownFlow() {
   // Keeping track if the current screen and lockdown settings
   const [screen, setScreen] = useState("dashboard");
   const [exam, setExam] = useState("Biology Exam 1");
+  const [course, setCourse] = useState("BIO 4321.01");
   const [materials, setMaterials] = useState(initialMaterials);
   const [confirmed, setConfirmed] = useState(false);
   
@@ -47,8 +48,9 @@ export default function LockdownFlow() {
   if (screen === "dashboard") {
     return (
       <LockdownDashboard
-        onSelectExam={(name) => {
+        onSelectExam={(name, courseName) => {
           setExam(name);
+          setCourse(courseName);
           setScreen("setup");
         }}
       />
@@ -59,6 +61,7 @@ export default function LockdownFlow() {
   if (screen === "setup") {
     return (
       <LockdownSetup
+        initialCourse={course}
         materials={materials}
         onToggleLock={toggleLock}
         onUploadMaterial={addMaterial}
@@ -93,7 +96,7 @@ export default function LockdownFlow() {
       <LockdownSuccess
         materials={materials}
         assignmentName={exam}
-        courseName="BIO 4321.01"
+        courseName={course}
         dueDate={new Date("2026-11-16T23:59:00")}
         onBack={() => setScreen("setup")}
         onFinish={() => setScreen("dashboard")}
