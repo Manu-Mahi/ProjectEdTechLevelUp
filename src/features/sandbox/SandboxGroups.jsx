@@ -14,6 +14,7 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
   const [list, setList] = useState(groups || SAMPLE_GROUPS);
   const [newName, setNewName] = useState('');
   const [nextId, setNextId] = useState(100);
+  const [memberInputs, setMemberInputs] = useState({});
 
   const handleAdd = () => {
     const name = newName.trim() || `Group ${list.length + 1}`;
@@ -25,13 +26,34 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
   const handleRemove = (id) => {
     setList(list.filter((g) => g.id !== id));
   };
+  const handleAddMember = (groupId) => {
+    const name = (memberInputs[groupId] || '').trim();
+    if (!name) return;
+    setList(
+      list.map((g) =>
+        g.id === groupId && !g.members.includes(name)
+          ? { ...g, members: [...g.members, name] }
+          : g
+      )
+    );
+    setMemberInputs({ ...memberInputs, [groupId]: '' });
+  };
 
+  const handleRemoveMember = (groupId, memberName) => {
+    setList(
+      list.map((g) =>
+        g.id === groupId
+          ? { ...g, members: g.members.filter((m) => m !== memberName) }
+          : g
+      )
+    );
+  };
   return (
     <div className="sandbox-groups">
       <h1 className="sandbox-groups-title">Create and Manage Groups</h1>
       <p className="sandbox-groups-subtitle">
-        Set up the student groups for this group project. You can add a new
-        group or remove one you no longer need.
+         Set up the student groups for this group project. You can add or
+        remove groups, and add or remove the participants in each group.
       </p>
 
       <div className="sandbox-groups-columns">
@@ -44,16 +66,58 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
             </p>
           )}
 
-          {list.map((group) => (
+                    {list.map((group) => (
             <div key={group.id} className="sandbox-groups-row">
-              <div>
+              <div className="sandbox-groups-info">
                 <p className="sandbox-groups-name">{group.name}</p>
-                <p className="sandbox-groups-members">
-                  {group.members.length > 0
-                    ? group.members.join(', ')
-                    : 'No members yet'}
-                </p>
+
+                {group.members.length === 0 ? (
+                  <p className="sandbox-groups-members">No members yet</p>
+                ) : (
+                  <ul className="sandbox-groups-chips">
+                    {group.members.map((member) => (
+                      <li key={member} className="sandbox-groups-chip">
+                        {member}
+                        <button
+                          type="button"
+                          className="sandbox-groups-chip-remove"
+                          aria-label={`Remove ${member} from ${group.name}`}
+                          onClick={() => handleRemoveMember(group.id, member)}
+                        >
+                          ×
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <div className="sandbox-groups-member-add">
+                  <input
+                    className="sandbox-groups-member-input"
+                    type="text"
+                    placeholder="Add a participant"
+                    aria-label={`Add a participant to ${group.name}`}
+                    value={memberInputs[group.id] || ''}
+                    onChange={(e) =>
+                      setMemberInputs({
+                        ...memberInputs,
+                        [group.id]: e.target.value,
+                      })
+                    }
+                    onKeyDown={(e) =>
+                      e.key === 'Enter' && handleAddMember(group.id)
+                    }
+                  />
+                  <button
+                    type="button"
+                    className="sandbox-groups-button sandbox-groups-member-button"
+                    onClick={() => handleAddMember(group.id)}
+                  >
+                    Add
+                  </button>
+                </div>
               </div>
+
               <button
                 type="button"
                 className="sandbox-groups-remove"
