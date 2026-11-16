@@ -28,6 +28,19 @@ function SandboxRubric({rubric, dueDate, onPrevious, onNext}) {
 
     const dueDateFormatted = dueDateState.toISOString().split('T')[0];
 
+    const SAMPLE_AI_CRITERIA = [
+        {
+            id: 101,
+            description: "Consistency of Content",
+            points: 20
+        },
+        {
+            id: 102,
+            description: "Timely Submission",
+            points: 15
+        }
+    ];
+
     const handleAdd = () => {
         const description = newDesc.trim() || `New Criterion`;
         setCritList([...critList, {id: nextId, description, points: 0}]);
@@ -54,6 +67,11 @@ function SandboxRubric({rubric, dueDate, onPrevious, onNext}) {
     const handleTotalPointsChange = () => {
         const total = critList.reduce((sum, c) => sum + c.points, 0);
         setTotalPoints(total);
+    }
+
+    const handleGenerateAI = () => {
+        setCritList([...critList, ...SAMPLE_AI_CRITERIA]);
+        handleTotalPointsChange();
     }
 
     return (
@@ -113,6 +131,15 @@ function SandboxRubric({rubric, dueDate, onPrevious, onNext}) {
                     ))}
                     <div className= "sandbox-rubric-total">Total Points: {totalPoints}</div>
                     <div className="sandbox-rubric-add">
+                    <button
+                        className="sandbox-rubric-add-criterion"
+                        onClick={
+                            handleGenerateAI
+                        }
+                    >
+                       ✨ Generate Rubric with AI
+
+                    </button>
                     <button
                         className="sandbox-rubric-add-criterion"
                         onClick={handleAdd}
