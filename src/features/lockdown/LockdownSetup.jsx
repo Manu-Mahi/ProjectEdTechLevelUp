@@ -1,6 +1,5 @@
 
-
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 import "./lockdownSetup.css"; // CSS file imported for styling(colors, fonts, layout, etc.)
 const COURSES = ["BIO 4321.01", "CHEM 4321.01"];
@@ -24,11 +23,6 @@ function LockdownSetup({
   COURSES.includes(initialCourse) ? initialCourse : COURSES[0]
 );
 
-useEffect(() => {
-  if (COURSES.includes(initialCourse)) {
-    setSelectedCourse(initialCourse);
-  }
-}, [initialCourse]);
 
   // Stores the Chemistry course materials.
   // All three materials start as locked.
@@ -60,7 +54,7 @@ const [localAddedMaterials, setLocalAddedMaterials] = useState([]);
   // If isLocked is unavailable, it checks the locked property instead.
   // If neither property exists, the material is treated as unlocked.
   const isLocked = (material) =>
-    material.isLocked ?? material.locked ?? false;
+    material.locked ?? material.isLocked ?? false;
 
   // Gets the original materials for the selected course.
 const courseMaterials =
@@ -107,7 +101,7 @@ const handleUploadMaterial = () => {
   };
 
   // If the parent component handles uploads, send it the material.
-  if (onUploadMaterial) {
+  if (onUploadMaterial && selectedCourse === "BIO 4321.01") {
     onUploadMaterial(newMaterial);
   } else {
     // Otherwise, add it locally so the interface can be tested.
@@ -142,7 +136,7 @@ const handleAddExistingMaterial = (materialId) => {
   };
 
   // If the parent handles adding existing materials, notify it.
-  if (onAddExistingMaterial) {
+   if (onAddExistingMaterial && selectedCourse === "BIO 4321.01") {
     onAddExistingMaterial(newMaterial);
   } else {
     // Otherwise, add it locally for testing.
