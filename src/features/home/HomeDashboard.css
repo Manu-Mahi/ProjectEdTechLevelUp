@@ -42,6 +42,12 @@
     padding: 32px;
     border-radius: 14px;
     margin-bottom: 36px;
+    min-width: 0;
+}
+
+.home-banner > div {
+    min-width: 0;
+    max-width: 100%;
 }
 
 /* Banner title and its description*/
@@ -56,8 +62,9 @@
     color: #555578;
     line-height: 1.6;
     margin: 0;
-    max-width: none;
-    white-space: nowrap;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
 }
 
 /*Styling for the banner icon*/
