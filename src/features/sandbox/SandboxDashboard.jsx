@@ -71,7 +71,7 @@ function SandboxDashboard({ onSelectTemplate }) {
                 >
                     <div className="template-header">
                         <h2>Template</h2>
-                        <span className="user-status">Status: Open to Try</span>
+                        <span className="user-status user-status--locked">Status: Locked</span>
                     </div>
 
                     <h4 className="template-name">Open Notes</h4>
@@ -80,12 +80,14 @@ function SandboxDashboard({ onSelectTemplate }) {
                         /*Exam button leads professors to lockdown settings to see what is locked/unlocked for students*/
                         className="template-content"
                     >
-                        <button
+                         <button
                             type="button"
-                            className="create-template-button"
-                            onClick={() => onSelectTemplate("Open Notes")}
+                            className="create-template-button create-template-button--locked"
+                            disabled
+                            aria-disabled="true"
+                            title="This template is locked"
                         >
-                            Open Template
+                            🔒 Locked
                         </button>
                         
                         <div 
@@ -112,7 +114,7 @@ function SandboxDashboard({ onSelectTemplate }) {
                 >
                     <div className="template-header">
                         <h2>Template</h2>
-                        <span className="user-status">Status: Open to Try</span>
+                     <span className="user-status user-status--locked">Status: Locked</span>
                     </div>
 
                     <h4 className="template-name">Group Quiz</h4>
@@ -121,12 +123,14 @@ function SandboxDashboard({ onSelectTemplate }) {
                         /*Exam button leads professors to lockdown settings to see what is locked/unlocked for students*/
                         className="template-content"
                     >
-                        <button
+                         <button
                             type="button"
-                            className="create-template-button"
-                            onClick={() => onSelectTemplate("Quiz")}
+                            className="create-template-button create-template-button--locked"
+                            disabled
+                            aria-disabled="true"
+                            title="This template is locked"
                         >
-                            Quiz
+                            🔒 Locked
                         </button>
 
                         <div 

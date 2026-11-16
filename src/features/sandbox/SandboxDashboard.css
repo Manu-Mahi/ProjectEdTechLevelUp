@@ -95,15 +95,22 @@
 
 /* Styling the status that shows progress or if not started*/
 .user-status {
-    color: #A84451;
-    background: #EADCE8;
+    color: #414582;
+    background: #E5E2F8;
     display: inline-flex;
     border-radius: 15px;
-    border-left: 4px solid #A84451;
+    border-left: 4px solid #5559A6;
     font-size: 12px;
     font-weight: 600;
     align-items: center;
     padding: 8px 16px;
+}
+
+/* Grey pill for locked templates. */
+.user-status--locked {
+    color: #62627D;
+    background: #F0EDF9;
+    border-left-color: #62627D;
 }
 
 /* styling the template name area*/
@@ -188,4 +195,11 @@
 .template-info-section:hover > p[role="tooltip"],
 .template-info-section >:focus-within > p[role="tooltip"] {
     visibility: visible;
+}
+.create-template-button--locked,
+.create-template-button--locked:hover {
+    background-color: #E5E2F8;
+    color: #62627D;
+    cursor: not-allowed;
+    opacity: 0.8;
 }
