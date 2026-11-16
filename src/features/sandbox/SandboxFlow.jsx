@@ -1,8 +1,9 @@
-// Adding imports
+
 import { useState } from "react";
 import SandboxDashboard from "./SandboxDashboard";
 import SandboxSetup from "./SandboxSetup";
 import SandboxGroups from "./SandboxGroups";
+import SandboxRubric from "./SandboxRubric";
 import SandboxSuccess from "./SandboxSuccess";
 
 export default function SandboxFlow() {
@@ -45,32 +46,31 @@ export default function SandboxFlow() {
         />
       )}
 
-      {/* Temporary Rubric page */}
+      {/* Rubric - Configure grading criteria */}
       {screen === "rubric" && (
-        <div>
-          <h2>Sandbox Rubric - Coming Soon</h2>
-
-          <button
-            type="button"
-            onClick={() => setScreen("groups")}
-          >
-            Back to Groups
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setScreen("success")}
-          >
-            Finish Exploration
-          </button>
-        </div>
+        <SandboxRubric
+          rubric={setupData.rubric}
+          dueDate={setupData.dueDate}
+          onPrevious={() => setScreen("groups")}
+          onNext={(updatedRubric) => {
+            setSetupData((previous) => ({
+              ...previous,
+              rubric: updatedRubric,
+            }));
+            setScreen("success");
+          }}
+        />
       )}
 
-      {/* Success page to confrim actions*/}
+      {/* Success - Complete template exploration */}
       {screen === "success" && (
         <SandboxSuccess
           templateType="Group Projects"
-          onReturnToDash={() => setScreen("dashboard")}
+          onReturnToDash={() => {
+            setSetupData({});
+            setGroups(null);
+            setScreen("dashboard");
+          }}
         />
       )}
     </>
