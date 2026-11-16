@@ -1,3 +1,17 @@
+/*overall styling for lockdown success*/
+.lockdown-success {
+    color: #25253A;
+    background-color: #FAF9FD;
+    min-height: 100vh;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    padding: 3rem 1rem;
+}
+
 /*header style*/
 .lockdown-success_header {
     background-color: #ffffff;
@@ -5,93 +19,172 @@
     padding:0% 1%;
 }
 
+/*lockdown box size styling*/
+.lockdown-success *, .lockdown-success *::before{
+    box-sizing: border-box;
+}
+
 .lockdown-success_header h1 {
-    font-size: 24px;
-    font-weight: bold;
+    color: #5559A6;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0 0 1.5rem;
 }
 
 /*main body style*/
 .lockdown-success_content {
     background-color: #eeeeee;
+    flex-direction: column;
     margin : 0% 0%;
     padding: 1% 1%;
     text-align: center;
+    align-items: center;
+    width: min(100%, 36rem);
+    display: flex;
+}
+
+/* header styles, transforms, etc.*/
+.lockdown-success_content > h2::before {
+    background-color: #E8F4ED;
+    margin: 0 auto 1.5rem;
+    content: "";
+    display: block;
+    box-shadow: 0 0 0 8px #F3F9F5;
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+}
+
+.lockdown-success_content > h2::after {
+    content: "";
+    width: 16px;
+    height: 27px;
+    border: solid #347A55;
+    border-width: 16px;
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.lockdown-success_content > h2 {
+    color: #202344;
+    position: relative;
+    font-size: 700;
+    font-weight: 700;
+    margin: 0 0 0.75rem;
+
+}
+
+/*button styling*/
+.lockdown-success button {
+    font-weight: 600;
+    cursor: pointer;
+    font: inherit;
+    transition: background-color 0.15s ease;
+}
+
+/*accessibility, focus visibile styling to button*/
+.lockdown-success button:focus-visible {
+    outline-offset: 2px;
+    outline: 3px solid #5559A6;
 }
 
 /*footer style*/
 .lockdown-success_footer {
-    border-top: #a9a9a9 1px solid;
-    padding: 1% 1%;
-    text-align: right;
-    background-color: #ffffff;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
 }
 
 /*footer button style*/
 .lockdown-success_footer button {
+    color: #5559A6;
+    background: transparent;
     cursor: pointer;
-    padding: 1% 2%;
-    border-radius: 10px;
-    border: none;
-    margin: 5px 2px 2px 2px;
-    font-size: 16px;
-    font-weight: bold;
+    padding: 0.75rem 1.25rem;
+    border-radius: 9px;
+    border: 1px solid #5559A6;
+    font-size: 0.95rem;
 }
 
 /*style for the segment that shows what the assignment is*/
 .lockdown-success_createdAssignment {
-    width: 95%;
-    background-color: #000000;
-    border-radius: 10px;
-    padding: 1% 2%;
-    margin:auto;
-    text-align: left;
-    display: grid;
-    grid-template-columns: 1.7fr 0.3fr;
-    
+    max-width: 100%;
+    background-color: #E5E2F8;
+    color: #5559A6;
+    overflow-wrap: anywhere;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 0.75rem;
+    padding: 0.35rem 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
 }
 
 /*text in the created assignment segment*/
 .lockdown-success_createdAssignment h2 {
-    color: #ffffff;
-    font-size: 16px;
-    vertical-align: middle;
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/*paragraph styling success message*/
+.lockdown-success_content > p {
+    max-width: 26.25rem;
+    overflow-wrap: anywhere;
+    margin: 0 0 1.75rem;
+    line-height: 1.6;
 }
 
 /*permissions section style*/
 .lockdown-success_permissions {
-    font-size: 16px;
-    color: #ffffff;
+    background-color: #ffffff;
     width: 100%;
-    background-color: #49418B;
-    border-radius: 10px;
-    padding: 1% 2% 2.5% 2%;
+    border-radius: 14px;
+    border: 1px solid #E5E2F1;
+    padding: 1.25rem;
     text-align: left;
 }
 
 /*permissions heading style*/
-.lockdown-success_permissions h2 {
-    color: #ffffff;
-    font-size: 20px;
+.lockdown-success_permissions > h2 {
+    color: #202344;
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
 }
 
 /*style for each reading*/
-.lockdown-success_permissions div {
-    background-color: #d9d9d9;
-    border-radius: 10px;
-    border: 1px solid #e0e5ed;
-    margin: 1% 1%;
-    padding: 1% 2%;
-    display: grid;
-    grid-template-columns: 1.7fr 0.3fr;
+.lockdown-success_permissions > div {
+    padding: 0.75rem 0;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
     align-items: center;
 }
 
 /*reading text style*/
-.lockdown-success_permissions div p {
-    color: #000000;
-    font-size: 16px;
-    font-weight: bold;
-    
+.lockdown-success_permissions p {
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+/*para styling*/
+.lockdown-success_permissions > div p {
+    font-weight: 600;
+    min-width: 0;
+    flex: 1 1 9rem;
+}
+
+/*styling of last in permissions*/
+.lockdown-success_permissions > div:last-child {
+    padding-bottom: 0;
 }
 
 /*locked/unlocked button style*/
@@ -107,19 +200,38 @@
     height:fit-content;
 }
 
+/*materials section styling*/
+.lockdown-success_lockedMat,
+.lockdown-success_unlockedMat {
+    border-radius: 999px;
+    border: 0;
+    padding: 0.25rem 0.65rem;
+    flex: none;
+}   
+
+.lockdown-success_lockedMat{
+    background-color: #EEEAF8;
+    color: #4E4179;
+}
+
+.lockdown-success_unlockedMat{
+    background-color: #E8F4ED;
+    color: #285F43;
+}
+
 /*hover behavior for the locked/unlocked button*/
 .lockdown-success_permissions div button:hover {
-    background-color: #a3a3a3;
+    background-color: #E5E2F8;
 }
 
 /*finish button style*/
 .lockdown-success_finish {
-    background-color: #49418B;
+    background-color: #5559A6;
     color: #ffffff;
+    min-width: 6rem;
 }
 
 /*making sure the finish button darkens when hovered over*/
 .lockdown-success_finish:hover {
-    background-color: #393462;
-    color: #eeeeee;
+    background-color: #494D94;
 }
