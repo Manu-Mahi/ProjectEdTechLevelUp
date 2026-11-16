@@ -40,3 +40,19 @@
     color: #202344;
     font-weight: 600;
 }
+
+/* Profile Icon on botton left of navbar */
+.sidebar-profile {
+    margin-top: auto;
+    padding: 20px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.sidebar-profile-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}

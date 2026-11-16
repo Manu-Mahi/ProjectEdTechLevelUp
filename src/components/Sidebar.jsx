@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 //import './index.css';
 import './Sidebar.css';
+import profilePic from '../assets/profile.png';
 
 /*Sidebar component includes the different pages of the app, it allows for easy navigation between the different pages. It also highlights the active page.*/
 
@@ -48,6 +49,13 @@ function Sidebar({activeSection, onNavigate}) {
                 onClick={() => onNavigate("sandbox")}
             >
                 <Link to="/sandbox">Sandbox</Link>
+            </div>
+
+            <div className="sidebar-profile">
+                <img src={profilePic} 
+                alt="Profile" 
+                className="sidebar-profile-icon"
+                 />
             </div>
         </div>
     );    

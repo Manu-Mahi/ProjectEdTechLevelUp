@@ -1,6 +1,5 @@
 import './LockdownSetup';
 import './LockdownDashboard.css';
-import profilePic from '../../assets/profile.png';
 /*Lockdown Dashboard feature allows users to look through their course exams and other assessments.*/
 
 /*Lockdown Dashboard function uses OnSelectExam as a prop to make the selection of an exam work*/
@@ -14,7 +13,6 @@ function LockdownDashboard({ onSelectExam }) {
                 /*Header for Lockdown page*/
                 className="page-header"> 
                 <h1>Lockdown Setup</h1>  
-                <img src={profilePic} alt="Profile Icon" className="profile-icon" />
             </div>
 
             <div 

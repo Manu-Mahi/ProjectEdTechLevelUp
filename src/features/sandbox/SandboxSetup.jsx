@@ -240,7 +240,7 @@ export default function SandboxSetup({
     <div className="sandbox-setup-page">
       <div className="sandbox-setup-header">
         <div className="sandbox-heading-content">
-          <div className="sandbox-heading-icon">✦</div>
+          <div className="sandbox-heading-icon">👥</div>
 
           <div>
             <div className="sandbox-title-row">
