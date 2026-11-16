@@ -19,11 +19,14 @@ const SAMPLE_RUBRIC = [{
     points: 20
 }];
 
-function SandboxRubric({rubric, onPrevious, onNext}) {
+function SandboxRubric({rubric, dueDate, onPrevious, onNext}) {
     const [critList, setCritList] = useState(rubric || SAMPLE_RUBRIC);
     const [newDesc, setNewDesc] = useState('');
     const [nextId, setNextId] = useState(100);
     const [totalPoints, setTotalPoints] = useState(critList.reduce((sum, c) => sum + c.points, 0));
+    const [dueDateState, setDueDate] = useState(dueDate || new Date());
+
+    const dueDateFormatted = dueDateState.toISOString().split('T')[0];
 
     const handleAdd = () => {
         const description = newDesc.trim() || `New Criterion`;
@@ -62,7 +65,17 @@ function SandboxRubric({rubric, onPrevious, onNext}) {
                     <div className="sandbox-rubric-criteria-header">
                         <span className="sandbox-rubric-description-header">Description</span>
                         <span className="sandbox-rubric-points-header">Points</span>
-                        <span className="sandbox-rubric-filler-header"></span>
+                        <span className="sandbox-rubric-due-header">
+                            Due <input
+                                type="date"
+                                className="sandbox-rubric-due-date"
+                                value={dueDateFormatted}
+                                onChange={(e) => {
+                                    const newDueDate = new Date(e.target.value);
+                                    setDueDate(newDueDate);
+                                }}
+                            />
+                        </span>
                     </div>
                     {critList.length === 0 && (
                         <p className="sandbox-rubric-empty">No criteria yet.</p>

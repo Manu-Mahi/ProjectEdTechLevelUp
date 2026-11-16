@@ -3,6 +3,7 @@ import { useState } from "react";
 import SandboxDashboard from "./SandboxDashboard";
 import SandboxSetup from "./SandboxSetup";
 import SandboxGroups from "./SandboxGroups";
+import SandboxRubric from "./SandboxRubric";
 
 export default function SandboxFlow() {
   // Track the current screen and project details
@@ -46,12 +47,15 @@ export default function SandboxFlow() {
 
       {/* Temporary page that is being added until Rubric is integrated */}
       {screen === "rubric" && (
-        <div>
-          <h2>Sandbox Rubric - Coming Soon</h2>
-          <button onClick={() => setScreen("groups")}>
-            Back to Groups
-          </button>
-        </div>
+        <SandboxRubric
+          rubric={setupData.rubric}
+          dueDate={setupData.dueDate}
+          onPrevious={() => setScreen("groups")}
+          onNext={(updatedRubric) => {
+            setSetupData({...setupData, rubric: updatedRubric});
+            setScreen("dashboard");
+          }}
+        />
       )}
     </>
   );

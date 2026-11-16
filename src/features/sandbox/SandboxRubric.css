@@ -30,18 +30,18 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    /*gap: 1rem;*/
     margin-bottom: 0.75rem;
     padding: 0.85rem 1rem;
     border: 1px solid #e5e2f8;
     border-radius: 10px;
     background: #faf9fd;
+    gap: 1rem;
 }
 
 .sandbox-rubric-description{
     overflow: hidden;
     text-overflow: ellipsis;
-    margin: 0 0 0.2rem;
+    margin: 0 0;
     color: #5559a6;
     border:   1px solid #e5e2f8;
     background: #ffffff;
@@ -106,7 +106,7 @@
     max-width: 100px;
     margin: 0 0 0.2rem;
 }
-.sandbox-rubric-filler-header{
+.sandbox-rubric-due-header{
     padding: 0.4rem 0.9rem;
 }
 .sandbox-rubric-total{
@@ -181,4 +181,16 @@
 .sandbox-rubric-back:hover{
     background: #5559a6;
     color: #faf9fd;
+}
+
+.sandbox-rubric-due-date{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid #e5e2f8;
+    border-radius: 10px;
+    background: #faf9fd;
+    color:#5559a6;
 }
