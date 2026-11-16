@@ -7,9 +7,8 @@ function SandboxSuccess ( {onReturnToDash, templateType="Group Projects"} )
 {
     return (
         <div className = "sandbox-success">
-                <div className = "sandbox-success-confirm"
-                /*success indicated by check icon,success message*/
-                    aria-hidden = "true">
+                {/*success indicated by check icon,success message*/}
+                <div className="sandbox-success-confirm" aria-hidden="true">
                         ✓
                     </div>
 
@@ -24,7 +23,6 @@ function SandboxSuccess ( {onReturnToDash, templateType="Group Projects"} )
                     </p>
 
                     <button 
-                    /*allows users to go back to sandbox dashboard*/
                         type = "button"
                         className = "return-button"
                         onClick = {() => onReturnToDash && onReturnToDash()}

@@ -3,6 +3,7 @@ import { useState } from "react";
 import SandboxDashboard from "./SandboxDashboard";
 import SandboxSetup from "./SandboxSetup";
 import SandboxGroups from "./SandboxGroups";
+import SandboxSuccess from "./SandboxSuccess";
 
 export default function SandboxFlow() {
   // Track the current screen and project details
@@ -32,7 +33,7 @@ export default function SandboxFlow() {
         />
       )}
 
-      {/* Groups - Creating and managing groups */}
+      {/* Groups - Create and manage groups */}
       {screen === "groups" && (
         <SandboxGroups
           groups={groups}
@@ -44,14 +45,33 @@ export default function SandboxFlow() {
         />
       )}
 
-      {/* Temporary page that is being added until Rubric is integrated */}
+      {/* Temporary Rubric page */}
       {screen === "rubric" && (
         <div>
           <h2>Sandbox Rubric - Coming Soon</h2>
-          <button onClick={() => setScreen("groups")}>
+
+          <button
+            type="button"
+            onClick={() => setScreen("groups")}
+          >
             Back to Groups
           </button>
+
+          <button
+            type="button"
+            onClick={() => setScreen("success")}
+          >
+            Finish Exploration
+          </button>
         </div>
+      )}
+
+      {/* Success page to confrim actions*/}
+      {screen === "success" && (
+        <SandboxSuccess
+          templateType="Group Projects"
+          onReturnToDash={() => setScreen("dashboard")}
+        />
       )}
     </>
   );
