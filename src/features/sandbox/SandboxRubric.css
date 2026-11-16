@@ -1,0 +1,184 @@
+.sandbox-rubric{
+    width: 100%;
+    height: 100%;
+    background: #faf9fd;
+    padding: 1.5rem 2rem;
+    font-size: 1.1rem;
+    color: #25253a;
+}
+
+.sandbox-rubric-criteria{
+    flex: 1;
+    margin: 0 1rem;
+    background: #ffffff;
+    padding: 1rem 1.5rem;
+    border: 1px solid #e5e2f8;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(32, 35, 68, 0.08);
+    box-sizing: border-box;
+    border-left: 8px solid #e5e2f8;
+}
+
+.sandbox-rubric-empty{
+    padding: 1rem;
+    border-radius: 10px;
+    background: #faf9fd;
+    color: #7774c5;
+}
+
+.sandbox-rubric-criterion{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /*gap: 1rem;*/
+    margin-bottom: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid #e5e2f8;
+    border-radius: 10px;
+    background: #faf9fd;
+}
+
+.sandbox-rubric-description{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0 0 0.2rem;
+    color: #5559a6;
+    border:   1px solid #e5e2f8;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 0.5rem 1rem;
+    cursor: text;
+    width:75%;
+}
+
+.sandbox-rubric-description:hover{
+    background: #faf9fd;
+}
+
+.sandbox-rubric-points{
+    text-overflow: ellipsis;
+    margin: 0 0 0.2rem;
+    color: #5559a6;
+    border:   1px solid #e5e2f8;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 0.5rem 1rem;
+    cursor: text;
+    max-width: 100px;
+}
+
+.sandbox-rubric-points:hover{
+    background: #faf9fd;
+}
+
+.sandbox-rubric-criteria-header{
+    display: flex;
+    font-weight: 700;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    background: #5559a6;
+    color:#faf9fd;
+}
+
+.sandbox-rubric-remove{
+    padding: 0.4rem 0.9rem;
+    border: none;
+    border-radius: 8px;
+    background: #fdf4f4;
+    color: #a84451;
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sandbox-rubric-remove:hover{
+    background: #a84451;
+    color: #ffffff;
+}
+
+.sandbox-rubric-description-header{
+    width: 75%;
+}
+.sandbox-rubric-points-header{
+    max-width: 100px;
+    margin: 0 0 0.2rem;
+}
+.sandbox-rubric-filler-header{
+    padding: 0.4rem 0.9rem;
+}
+.sandbox-rubric-total{
+    text-align: center;
+    font-weight: 700;
+    color: #202344;
+    background: #faf9fd;
+    border: 1px solid #e5e2f8;
+    padding: 0.5rem 1rem;
+    border-radius: 14px;
+    max-width: 200px;
+}
+
+.sandbox-rubric-add{
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.4rem 0.9rem;
+    align-content: right;
+}
+
+.sandbox-rubric-add-criterion{
+    align-self: right;
+    padding: 0.4rem 0.9rem;
+    border: none;
+    border-radius: 8px;
+    background: #5559a6;
+    color: #faf9fd;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sandbox-rubric-add-criterion:hover{
+    background: #202344;
+    color: #ffffff;
+}
+
+.sandbox-rubric-navigation{
+    display: flex;
+    justify-content: flex-end; 
+    padding: 0.4rem 0.9rem;
+    gap:1rem;
+}
+
+.sandbox-rubric-next{
+    padding: 0.4rem 0.9rem;
+    border: none;
+    border-radius: 8px;
+    background: #5559a6;
+    color: #faf9fd;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sandbox-rubric-next:hover{
+    background: #202344;
+    color: #faf9fd;
+}
+
+.sandbox-rubric-back{
+    padding: 0.4rem 0.9rem;
+    border: 1px solid #5559a6;
+    border-radius: 8px;
+    background: #faf9fd;
+    color: #5559a6;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sandbox-rubric-back:hover{
+    background: #5559a6;
+    color: #faf9fd;
+}
