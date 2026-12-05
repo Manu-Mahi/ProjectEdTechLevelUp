@@ -60,11 +60,13 @@ const emptyQuestion = {
   explanation: "",
 };
 
-function QuestionEditor({
+
+function QuestionEditor({ //props for question editor
   onSaveDraft,
   onPreview,
+  onPublish,
   initialQuestions,
-  initialCourse ="BIO 4321.01",
+  initialCourse = "BIO 4321.01",
   dueDate = "10/16",
 }) {
   const [selectedCourse, setSelectedCourse] = useState(initialCourse);
@@ -217,12 +219,24 @@ function QuestionEditor({
     setTimeout(() => setSaveMessage(""), 3000);
   };
 
-  // Select a file for the upload flow.
+  //to publish the draft
+const handlePublish = () => {
+  const assessment = {
+    course: selectedCourse,
+    questions,
+    points,
+  };
+
+  if (onPublish) {
+    onPublish(assessment);
+  }
+};
+  //select a file for the upload flow.
   const handleFileUpload = (event) => {
     setSelectedFile(event.target.files?.[0] || null);
   };
 
-  // Filter questions into their difficulty columns.
+  //filter questions into their difficulty columns.
   const getQuestionsByDifficulty = (difficulty) => {
     return courseQuestions.filter(
       (question) => question.difficulty === difficulty
@@ -239,7 +253,8 @@ function QuestionEditor({
           <div>
             <div className="qe-title-row">
               <h1>Adaptive Learning</h1>
-
+              
+              <span className="qe-draft-status">Draft</span>
               <div className="qe-tooltip-wrapper">
                 <button
                   type="button"
@@ -262,23 +277,44 @@ function QuestionEditor({
           </div>
         </div>
 
-        <button
-  type="button"
-  className="qe-save-button"
-  onClick={() =>
-    onPreview({
-      course: selectedCourse,
-      questions,
-      points,
-    })
-  }
->
-  Preview Questions →
-</button>
+        <div className="qe-header-actions">
+          
+  <button
+    type="button"
+    className="qe-save-draft-button"
+    onClick={handleSaveDraft}
+  >
+    Save Draft
+  </button>
+
+  <button
+    type="button"
+    className="qe-preview-button"
+    onClick={() =>
+      onPreview({
+        course: selectedCourse,
+        questions,
+        points,
+      })
+    }
+  >
+    Preview →
+  </button>
+
+  <button
+    type="button"
+    className="qe-publish-button"
+    onClick={handlePublish}
+  >
+    Publish
+  </button>
+</div>
       </div>
 
       {saveMessage && (
-        <div className="qe-save-message">{saveMessage}</div>
+        <div className="qe-save-message" role="status" aria-live="polite">
+          {saveMessage}
+        </div>
       )}
 
       {/* Course selection */}

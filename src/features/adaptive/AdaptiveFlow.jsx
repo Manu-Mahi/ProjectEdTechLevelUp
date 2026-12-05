@@ -53,7 +53,8 @@ export default function AdaptiveFlow() {
       {/*Editor to manage questions & save drafts*/}
       {screen === "editor" && (
         <>
-          <QuestionEditor
+        // Allows users to edit, save draft, preview and pusbligh questions
+         <QuestionEditor
             key={exam}
             initialCourse={course}
             initialQuestions={draft?.questions}
@@ -61,6 +62,10 @@ export default function AdaptiveFlow() {
             onPreview={(data) => {
               setDraft(data);
               setScreen("preview");
+            }}
+            onPublish={(data) => {
+              setDraft(data);
+              setScreen("success");
             }}
           />
 

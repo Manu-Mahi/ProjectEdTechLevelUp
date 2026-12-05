@@ -624,9 +624,78 @@
 }
 
 /* Keep heading on the left and both buttons on the right */
+/* Keep the heading on the left and all three buttons on the right */
 .qe-header {
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    align-items: center;
-    column-gap: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Keeps all three action buttons together */
+.qe-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Draft status label */
+.qe-draft-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #FFF0D9;
+  color: #98500D;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Shared styling for header action buttons */
+.qe-header-actions button {
+  padding: 11px 18px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+/* Save Draft and Preview buttons */
+.qe-save-draft-button,
+.qe-preview-button {
+  border: 1px solid #5559A6;
+  background: #FFFFFF;
+  color: #5559A6;
+}
+
+.qe-save-draft-button:hover,
+.qe-preview-button:hover {
+  background: #E5E2F8;
+}
+
+/* Publish button */
+.qe-publish-button {
+  border: 1px solid #5559A6;
+  background: #5559A6;
+  color: #FFFFFF;
+}
+
+.qe-publish-button:hover {
+  background: #414582;
+}
+
+/* Responsive header buttons */
+@media (max-width: 600px) {
+  .qe-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .qe-header-actions button {
+    flex: 1;
+  }
 }
