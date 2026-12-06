@@ -64,7 +64,6 @@ const emptyQuestion = {
 function QuestionEditor({ //props for question editor
   onSaveDraft,
   onPreview,
-  onPublish,
   initialQuestions,
   initialCourse = "BIO 4321.01",
   dueDate = "10/16",
@@ -88,6 +87,7 @@ function QuestionEditor({ //props for question editor
   const [formData, setFormData] = useState(emptyQuestion);
   const [selectedFile, setSelectedFile] = useState(null);
   const [saveMessage, setSaveMessage] = useState("");
+  const [isDraftSaved, setIsDraftSaved] = useState(false);
 
   const courseQuestions = questions[selectedCourse] || [];
 
@@ -203,7 +203,7 @@ function QuestionEditor({ //props for question editor
     }));
   };
 
-  // Save the current draft.
+  //save current draft
   const handleSaveDraft = () => {
     const draft = {
       course: selectedCourse,
@@ -214,29 +214,17 @@ function QuestionEditor({ //props for question editor
     if (onSaveDraft) {
       onSaveDraft(draft);
     }
-
+    setIsDraftSaved(true);
     setSaveMessage("Draft saved successfully!");
     setTimeout(() => setSaveMessage(""), 3000);
   };
 
-  //to publish the draft
-const handlePublish = () => {
-  const assessment = {
-    course: selectedCourse,
-    questions,
-    points,
-  };
-
-  if (onPublish) {
-    onPublish(assessment);
-  }
-};
   //select a file for the upload flow.
   const handleFileUpload = (event) => {
     setSelectedFile(event.target.files?.[0] || null);
   };
 
-  //filter questions into their difficulty columns.
+
   const getQuestionsByDifficulty = (difficulty) => {
     return courseQuestions.filter(
       (question) => question.difficulty === difficulty
@@ -253,8 +241,11 @@ const handlePublish = () => {
           <div>
             <div className="qe-title-row">
               <h1>Adaptive Learning</h1>
-              
-              <span className="qe-draft-status">Draft</span>
+
+              {isDraftSaved && (
+                <span className="qe-draft-status">Draft</span>
+              )}
+
               <div className="qe-tooltip-wrapper">
                 <button
                   type="button"
@@ -278,7 +269,6 @@ const handlePublish = () => {
         </div>
 
         <div className="qe-header-actions">
-          
   <button
     type="button"
     className="qe-save-draft-button"
@@ -298,24 +288,36 @@ const handlePublish = () => {
       })
     }
   >
-    Preview →
-  </button>
-
-  <button
-    type="button"
-    className="qe-publish-button"
-    onClick={handlePublish}
-  >
-    Publish
+    Preview Before Publishing →
   </button>
 </div>
       </div>
 
-      {saveMessage && (
-        <div className="qe-save-message" role="status" aria-live="polite">
-          {saveMessage}
-        </div>
-      )}
+     {saveMessage && (
+  <div
+    className="qe-toast"
+    role="status"
+    aria-live="polite"
+  >
+    <span className="qe-toast-icon">
+      <span>✓</span>
+    </span>
+
+    <div className="qe-toast-content">
+      <strong>Draft saved successfully!</strong>
+      <small>Your changes have been saved.</small>
+    </div>
+
+    <button
+  type="button"
+  className="qe-toast-close"
+  aria-label="Close notification"
+  onClick={() => setSaveMessage(false)}
+>
+  ×
+</button>
+  </div>
+)}
 
       {/* Course selection */}
       <div className="qe-course-row">
