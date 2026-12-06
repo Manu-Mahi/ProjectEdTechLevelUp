@@ -223,3 +223,134 @@
   padding: 0.5rem 1rem;
   font-size: 1rem;
 }
+
+.sandbox-groups-dialog-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  background: rgba(32, 35, 68, 0.38);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.sandbox-groups-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 27px;
+  border: 1px solid #D6D1EE;
+  border-radius: 13px;
+  background: #FFFFFF;
+  box-shadow: 0 12px 35px rgba(41, 39, 71, 0.18);
+}
+
+.sandbox-groups-dialog-heading {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #202344;
+}
+
+.sandbox-groups-dialog-subtitle {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: #414582;
+}
+
+.sandbox-groups-dialog-subtitle p {
+  margin: 10 px;
+}
+
+.sandbox-groups-dialog-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.sandbox-groups-dialog-item button {
+  display: flex;
+  align-items: left;
+  gap: 0.35rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.8rem;
+  border-radius: 20px;
+  background: #e5e2f8;
+  color: #414582;
+  font-size: 1rem;
+  border: none;
+  font-weight: 600;
+  margin: 0.25rem;
+}
+
+.sandbox-groups-dialog-item button:hover {
+  background: #5559a6;
+  color: #ffffff;
+}
+
+.sandbox-groups-dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #a84451;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #a84451;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sandbox-groups-dialog-close:hover {
+  background: #a84451;
+  color: #ffffff;
+}
+
+.sandbox-groups-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.sandbox-groups-dialog-button {
+  padding: 0.8rem 1.6rem;
+  border: 2px solid #5559a6;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #5559a6;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sandbox-groups-dialog-button:hover {
+  background: #e5e2f8;
+}
+
+.sandbox-groups-remove-button {
+  border: 2px solid #a84451;
+  background: #ffffff;
+  color: #a84451;
+}
+
+.sandbox-groups-remove-button:hover {
+  background: #a84451;
+  color: #ffffff;
+}
+
+.sandbox-groups-warning {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #a84451;
+  border-radius: 10px;
+  background: #fff4e5;
+  color: #a84451;
+}

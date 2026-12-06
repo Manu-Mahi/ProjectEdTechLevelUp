@@ -3,18 +3,42 @@ import { useState } from 'react';
 import './SandboxGroups.css';
 
 //sample data
-const SAMPLE_GROUPS = [
-  { id: 1, name: 'Group 1', members: ['Alex', 'Priya', 'Jordan'] },
-  { id: 2, name: 'Group 2', members: ['Sam', 'Riya', 'Daniel'] },
-  { id: 3, name: 'Group 3', members: ['Mia', 'Ethan', 'Noah'] },
+const STUDENTS = [
+  { id: 1, name: 'Alex', group: 1 },
+  { id: 2, name: 'Priya', group: 1 },
+  { id: 3, name: 'Jordan', group: 1 },
+  { id: 4, name: 'Sam', group: 2 },
+  { id: 5, name: 'Riya', group: 2 },
+  { id: 6, name: 'Daniel', group: 2 },
+  { id: 7, name: 'Mia', group: 3 },
+  { id: 8, name: 'Ethan', group: 3 },
+  { id: 9, name: 'Noah', group: 3 },
+  { id: 10, name: 'Olivia', group: 0 },
+  { id: 11, name: 'Liam', group: 0 },
+  { id: 12, name: 'Ava', group: 0 },
+  { id: 13, name: 'Sophia', group: 0 },
+  { id: 14, name: 'Jackson', group: 0 },
+  { id: 15, name: 'Isabella', group: 0 },
 ];
 
+const SAMPLE_GROUPS = [
+  { id: 1, name: 'Group 1', members: STUDENTS.filter((s) => s.group === 1).map((s) => s) },
+  { id: 2, name: 'Group 2', members: STUDENTS.filter((s) => s.group === 2).map((s) => s) },
+  { id: 3, name: 'Group 3', members: STUDENTS.filter((s) => s.group === 3).map((s) => s) },
+];
+
+ let selectedGroup = SAMPLE_GROUPS[0];
+
 function SandboxGroups({ groups, onPrevious, onNext }) {
-  //groups for Add and Remvoe
   const [list, setList] = useState(groups || SAMPLE_GROUPS);
   const [newName, setNewName] = useState('');
   const [nextId, setNextId] = useState(100);
-  const [memberInputs, setMemberInputs] = useState({});
+  //const [memberInputs, setMemberInputs] = useState({});
+  const [showAddMemberModal, setShowAddMemberModal] = useState(false);
+  const [showDeletionConfirmation, setShowDeletionConfirmation] = useState(false);
+  const [lastRemovedGroup, setLastRemovedGroup] = useState(null);
+  const [showUndoNotification, setShowUndoNotification] = useState(false);
+ 
 
   const handleAdd = () => {
     const name = newName.trim() || `Group ${list.length + 1}`;
@@ -24,10 +48,16 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
   };
 
   const handleRemove = (id) => {
+    let group = list.find((g) => g.id === id);
+    group.members.forEach((member) => {
+      handleRemoveMember(id, member);
+    });
+    setLastRemovedGroup(group);
     setList(list.filter((g) => g.id !== id));
   };
-  const handleAddMember = (groupId) => {
-    const name = (memberInputs[groupId] || '').trim();
+
+  const handleAddMember = (groupId, member) => {
+    /*const name = (memberInputs[groupId] || '').trim();
     if (!name) return;
     setList(
       list.map((g) =>
@@ -36,18 +66,59 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
           : g
       )
     );
-    setMemberInputs({ ...memberInputs, [groupId]: '' });
-  };
-
-  const handleRemoveMember = (groupId, memberName) => {
+    setMemberInputs({ ...memberInputs, [groupId]: '' });*/
+    member.group = groupId;
     setList(
       list.map((g) =>
         g.id === groupId
-          ? { ...g, members: g.members.filter((m) => m !== memberName) }
+          ? { ...g, members: [...g.members, member] }
           : g
       )
     );
   };
+
+  const handleRemoveMember = (groupId, member) => {
+    member.group = 0; // Reset the group of the removed member
+    setList(
+      list.map((g) =>
+        g.id === groupId
+          ? { ...g, members: g.members.filter((m) => m !== member) }
+          : g
+      )
+    );
+  };
+ 
+  const handleShowAddMemberModal = (groupId) => {
+    setShowAddMemberModal(true);
+  };
+
+  const handleCloseAddMemberModal = () => {
+    setShowAddMemberModal(false);
+  };
+
+  const handleShowDeletionConfirmation = (groupId) => {
+    setShowDeletionConfirmation(true);
+  };
+
+  const handleCloseDeletionConfirmation = () => {
+    setShowDeletionConfirmation(false);
+  };
+
+  const handleUndo = () => {
+    if (lastRemovedGroup) {
+      setList([...list, lastRemovedGroup]);
+      setLastRemovedGroup(null);
+    }
+  };
+
+  const handleCloseUndoNotification = () => {
+    setShowUndoNotification(false);
+  };
+
+  const handleShowUndoNotification = (group) => {
+    setShowUndoNotification(true);
+  };
+
   return (
     <div className="sandbox-groups">
       <h1 className="sandbox-groups-title">Create and Manage Groups</h1>
@@ -55,6 +126,9 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
          Set up the student groups for this group project. You can add or
         remove groups, and add or remove the participants in each group.
       </p>
+      <div className="sandbox-groups-warning">
+        <strong>Note:</strong> This is a sandbox environment. Changes made here will not be saved or affect the actual project. This is for testing and demonstration purposes only.
+      </div>
 
       <div className="sandbox-groups-columns">
         <section className="sandbox-groups-card">
@@ -66,7 +140,7 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
             </p>
           )}
 
-                    {list.map((group) => (
+          {list.map((group) => (
             <div key={group.id} className="sandbox-groups-row">
               <div className="sandbox-groups-info">
                 <p className="sandbox-groups-name">{group.name}</p>
@@ -76,12 +150,12 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
                 ) : (
                   <ul className="sandbox-groups-chips">
                     {group.members.map((member) => (
-                      <li key={member} className="sandbox-groups-chip">
-                        {member}
+                      <li key={member.id} className="sandbox-groups-chip">
+                        {member.name}
                         <button
                           type="button"
                           className="sandbox-groups-chip-remove"
-                          aria-label={`Remove ${member} from ${group.name}`}
+                          aria-label={`Remove ${member.name} from ${group.name}`}
                           onClick={() => handleRemoveMember(group.id, member)}
                         >
                           ×
@@ -92,29 +166,18 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
                 )}
 
                 <div className="sandbox-groups-member-add">
-                  <input
-                    className="sandbox-groups-member-input"
-                    type="text"
-                    placeholder="Add a participant"
-                    aria-label={`Add a participant to ${group.name}`}
-                    value={memberInputs[group.id] || ''}
-                    onChange={(e) =>
-                      setMemberInputs({
-                        ...memberInputs,
-                        [group.id]: e.target.value,
-                      })
-                    }
-                    onKeyDown={(e) =>
-                      e.key === 'Enter' && handleAddMember(group.id)
-                    }
-                  />
                   <button
                     type="button"
                     className="sandbox-groups-button sandbox-groups-member-button"
-                    onClick={() => handleAddMember(group.id)}
-                  >
-                    Add
-                  </button>
+                    aria-label={`Add participant to ${group.name}`}
+                    onClick={() => {
+                      selectedGroup = group;
+                      handleShowAddMemberModal(selectedGroup.id);
+                      println("Selected group: " + selectedGroup.name);
+                    }
+                  }>
+                    Add Participant
+                    </button>
                 </div>
               </div>
 
@@ -122,7 +185,10 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
                 type="button"
                 className="sandbox-groups-remove"
                 aria-label={`Remove ${group.name}`}
-                onClick={() => handleRemove(group.id)}
+                onClick={() => {
+                  selectedGroup = group;
+                  handleShowDeletionConfirmation(group.id);
+                }}
               >
                 Remove
               </button>
@@ -172,8 +238,99 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
           Next
         </button>
       </div>
+
+      {showAddMemberModal && (
+        <div className="sandbox-groups-dialog-overlay" onClick={handleCloseAddMemberModal}>
+          <div className="sandbox-groups-dialog" onClick={(e) => e.stopPropagation()}>
+              <h2 className="sandbox-groups-dialog-heading">Add Participant to {selectedGroup.name}</h2>
+              <div className="sandbox-groups-dialog-subtitle">
+                <p>Select a participant from the list below to add to {selectedGroup.name}. Only participants not already in a group are shown.</p>
+                <ul className="sandbox-groups-dialog-list">
+                  {STUDENTS.filter((s) => s.group === 0).map((student) => (
+                    <li key={student.id} className="sandbox-groups-dialog-item">
+                      <button
+                        type="button"
+                        className="sandbox-groups-dialog-button"
+                        onClick={() => {
+                          handleAddMember(selectedGroup.id, student);
+                          setShowAddMemberModal(false);
+                        }}
+                      >
+                        {student.name}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <button
+                type="button"
+                className="sandbox-groups-dialog-close"
+                onClick={() => handleCloseAddMemberModal()}
+              >
+                Close
+              </button>
+          </div>
+        </div>
+      )}
+
+      {showDeletionConfirmation && (
+      <div className="sandbox-groups-dialog-overlay" onClick={handleCloseDeletionConfirmation}>
+        <div className="sandbox-groups-dialog" onClick={(e) => e.stopPropagation()}>
+          <h2 className="sandbox-groups-dialog-heading">Confirm Deletion</h2>
+          <div className="sandbox-groups-dialog-subtitle">
+            <p>Are you sure you want to delete {selectedGroup.name}?</p>
+          </div>
+          <div className="sandbox-groups-dialog-actions">
+            <button
+              type="button"
+              className="sandbox-groups-dialog-button"
+              onClick={() => setShowDeletionConfirmation(false)}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="sandbox-groups-dialog-button sandbox-groups-remove-button"
+              onClick={() => {
+                handleRemove(selectedGroup.id);
+                setShowDeletionConfirmation(false);
+                handleShowUndoNotification(selectedGroup);
+              }}
+            >
+              I want to delete {selectedGroup.name}
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {showUndoNotification && (
+      <div className="sandbox-groups-dialog-overlay" onClick={handleCloseUndoNotification}>
+        <div className="sandbox-groups-dialog">
+          <h2 className="sandbox-groups-dialog-heading">Group deleted.</h2>
+          <p className="sandbox-groups-dialog-subtitle">
+            {lastRemovedGroup.name} has been deleted. You can undo this action.
+          </p>
+          <div className="sandbox-groups-dialog-actions">
+            <button 
+              type="button"
+              className="sandbox-groups-dialog-button"
+              onClick={handleUndo}
+            >Undo</button>
+            <button 
+              type="button"
+              className="sandbox-groups-dialog-button sandbox-groups-remove-button"
+              onClick={handleCloseUndoNotification}
+            >Close</button>
+          </div>
+        </div>
+      </div>
+    )}
+
     </div>
-  );
+
+);
+
 }
 
 export default SandboxGroups;
