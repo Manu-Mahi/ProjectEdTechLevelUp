@@ -175,12 +175,13 @@
   
   /*buttons sit bottom right*/
   .question-preview-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-  }
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
   
   .question-preview-button {
     padding: 0.7rem 1.5rem;
@@ -202,10 +203,9 @@
   }
   
   /*main buttons*/
-  .question-preview-button--primary {
-    background: #5559a6;
-    color: #ffffff;
-  }
+  .question-preview-button--primary:hover {
+  background: #414582;
+}
   .question-preview-button--primary:hover {
     background: #7774c5;
   }

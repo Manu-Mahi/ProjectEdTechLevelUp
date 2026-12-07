@@ -39,7 +39,6 @@ const [materials, setMaterials] = useState(() => {
     ? saved.materials
     : initialMaterials;
 });
-  const [confirmed, setConfirmed] = useState(false);
   const [draft, setDraft] = useState(getSavedLockdownDraft);
   const [previewMaterials, setPreviewMaterials] = useState(initialMaterials);
   
@@ -84,6 +83,7 @@ const [materials, setMaterials] = useState(() => {
    <LockdownSetup
       initialCourse={draft?.course || course}
       initialDraft={draft}
+      onBack={() => setScreen("dashboard")}
       materials={materials}
       onToggleLock={toggleLock}
       onUploadMaterial={addMaterial}
@@ -105,45 +105,53 @@ const [materials, setMaterials] = useState(() => {
     setMaterials(data.materials);
   }
 }}
-              onPreview={(data) => {
-        setPreviewMaterials(data.materials);
-        setCourse(data.course);
-        setConfirmed(false);
-        setScreen("preview");
-      }}
+             onPreview={(data) => {
+                setPreviewMaterials(data.materials);
+                setCourse(data.course);
+                setScreen("preview");
+              }}
     />
   );
 }
 
 
-  // Preview 
- if (screen === "preview") {
-  return (
-   <LockdownPreview
-      materials={previewMaterials}
-      confirmed={confirmed}
-      onBack={() => {
-        setConfirmed(false);
-        setScreen("setup");
-      }}
-      onConfirm={() => setConfirmed(true)}
-      onPublish={() => setScreen("success")}
-    />
-  );
-}
-  // Success - show confirmation after publishing
+  // Preview
+
+  // Preview
+  if (screen === "preview") {
+    return (
+      <LockdownPreview
+        materials={previewMaterials}
+        onBack={() => setScreen("dashboard")}
+        onPublish={() => {
+          const shouldPublish = window.confirm(
+            "Are you sure you want to publish these Lockdown settings? Students will be affected by these permissions."
+          );
+
+          if (shouldPublish) {
+            setScreen("success");
+          }
+        }}
+      />
+    );
+  }
+
+  // Success page after publishing
   if (screen === "success") {
     return (
       <LockdownSuccess
-        materials={materials}
+        materials={previewMaterials}
         assignmentName={exam}
         courseName={course}
         dueDate={new Date("2026-11-16T23:59:00")}
-        onBack={() => setScreen("setup")}
+        onBack={() => setScreen("dashboard")}
         onFinish={() => setScreen("dashboard")}
       />
     );
   }
+
+  return null;
+
 
   return null;
 }

@@ -471,31 +471,26 @@ const handleContinue = () => {
           )}
         </div>
 
-        <div className="sandbox-card-footer">
-          <div className="sandbox-footer-note">
-            <InfoTooltip text="You can edit your project details before moving to group management." />
-            <span>You can edit these details before continuing.</span>
-          </div>
+       <div className="sandbox-card-footer">
+  <div className="sandbox-footer-actions">
+    <button
+      type="button"
+      className="sandbox-back-button"
+      onClick={handleBack}
+    >
+      Previous
+    </button>
 
-          <div className="sandbox-footer-actions">
-            <button
-              type="button"
-              className="sandbox-back-button"
-              onClick={handleBack}
-            >
-              Back
-            </button>
-
-            <button
-              type="button"
-              className="sandbox-continue-button"
-              onClick={handleContinue}
-            >
-              Continue to Groups
-              <ArrowIcon />
-            </button>
-          </div>
-        </div>
+    <button
+      type="button"
+      className="sandbox-continue-button"
+      onClick={handleContinue}
+    >
+      Continue to Groups
+      <ArrowIcon />
+    </button>
+  </div>
+</div>
 
         {statusMessage && (
           <p className="sandbox-status-message" role="status">

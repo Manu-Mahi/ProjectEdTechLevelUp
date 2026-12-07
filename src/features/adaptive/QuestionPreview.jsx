@@ -35,9 +35,6 @@ function QuestionPreview({
 
   return (
     <div className="question-preview">
-      <button type="button" className="question-preview-back" onClick={onBack}>
-        ← Adaptive Assessments
-      </button>
 
       <h1 className="question-preview-title">Review Questions</h1>
       <p className="question-preview-subtitle">
@@ -109,16 +106,25 @@ function QuestionPreview({
         </section>
       </div>
 
-      {/*action button placement right*/}
+            {/* Bottom navigation buttons */}
       <div className="question-preview-actions">
-        <button 
-          type="button" 
-          className="question-preview-button" 
+        <button
+          type="button"
+          className="question-preview-button"
+          onClick={onBack}
+        >
+          Previous
+        </button>
+
+        <button
+          type="button"
+          className="question-preview-button question-preview-button--primary"
           onClick={() => onPublish && onPublish(list)}
         >
           Publish Assessment
         </button>
       </div>
+
     </div>
   );
 }

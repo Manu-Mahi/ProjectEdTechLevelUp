@@ -81,13 +81,14 @@
   font-size: 17px;
 }
 
+/* Outlined Save Draft button, matching Adaptive and Lockdown */
 .sandbox-confirm-button {
   min-width: 155px;
   padding: 13px 25px;
-  border: none;
+  border: 1.5px solid var(--sandbox-primary);
   border-radius: 10px;
-  background: var(--sandbox-primary);
-  color: var(--sandbox-white);
+  background: var(--sandbox-white);
+  color: var(--sandbox-primary);
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
@@ -95,11 +96,7 @@
 }
 
 .sandbox-confirm-button:hover {
-  background: var(--sandbox-primary-hover);
-}
-
-.sandbox-confirm-button.confirmed {
-  background: #4F8060;
+  background: var(--sandbox-light-purple);
 }
 
 /* =========================================
@@ -423,7 +420,7 @@
   background: var(--sandbox-primary);
   color: white;
   font-family: inherit;
-  font-size: 16 px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s ease;
@@ -447,14 +444,17 @@
 .sandbox-footer-actions {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  width: 100%;
   gap: 12px;
 }
 
 /* Back button styling. */
+/* Previous button styling */
 .sandbox-back-button {
   min-height: 46px;
   padding: 11px 20px;
-  border: 1px solid var(--sandbox-border);
+  border: 1.5px solid var(--sandbox-primary);
   border-radius: 9px;
   background: var(--sandbox-white);
   color: var(--sandbox-primary);
@@ -465,7 +465,6 @@
   transition: background 0.2s ease;
 }
 
-/*Back button hover effect*/
 .sandbox-back-button:hover {
   background: var(--sandbox-light-purple);
 }

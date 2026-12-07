@@ -775,3 +775,46 @@ cursor: pointer;
     transform: translateY(0);
   }
 }
+
+/* Bottom navigation buttons - match Lockdown Setup */
+.qe-bottom-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.qe-previous-button {
+  padding: 11px 22px;
+  border: 1px solid #5559A6;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #5559A6;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.qe-previous-button:hover {
+  background: #E5E2F8;
+}
+
+.qe-preview-button {
+  padding: 11px 22px;
+  border: 1px solid #5559A6;
+  border-radius: 8px;
+  background: #5559A6;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.qe-preview-button:hover {
+  background: #414582;
+}

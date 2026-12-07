@@ -27,7 +27,7 @@ function EyeIcon() {
   );
 }
 
-function LockdownPreview({ materials, confirmed, onBack, onConfirm, onPublish }) {
+function LockdownPreview({ materials, onBack, onPublish }) {
   // Only the three materials this screen needs, in the order Figma shows them
   const items = (materials || []).map((material) => ({
   title: material.name,
@@ -63,32 +63,24 @@ function LockdownPreview({ materials, confirmed, onBack, onConfirm, onPublish })
         ))}
       </ul>
 
-      <div className="lockdown-preview__actions">
-        <button type="button" className="lockdown-preview__btn" onClick={onBack}>
-          Go Back
-        </button>
+     <div className="lockdown-preview__actions">
+  <button
+    type="button"
+    className="lockdown-preview__btn"
+    onClick={onBack}
+  >
+    Previous
+  </button>
 
-        {/* Same screen: the second button swaps after confirmation */}
-        {confirmed ? (
-          <button
-            type="button"
-            className="lockdown-preview__btn lockdown-preview__btn--primary"
-            onClick={onPublish}
-          >
-            Publish
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="lockdown-preview__btn lockdown-preview__btn--primary"
-            onClick={onConfirm}
-          >
-            Confirm
-          </button>
-        )}
-      </div>
+  <button
+    type="button"
+    className="lockdown-preview__btn lockdown-preview__btn--primary"
+    onClick={onPublish}
+  >
+    Publish
+  </button>
+</div>
     </div>
   );
 }
-
 export default LockdownPreview;

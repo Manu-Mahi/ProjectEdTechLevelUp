@@ -223,3 +223,154 @@
   padding: 0.5rem 1rem;
   font-size: 1rem;
 }
+
+/* =========================================
+   PAGE HEADER AND SAVE DRAFT
+========================================= */
+
+.sandbox-groups-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 25px;
+}
+
+.sandbox-groups-header > div {
+  flex: 1;
+}
+
+.sandbox-groups-save-button {
+  flex-shrink: 0;
+  min-width: 155px;
+  padding: 13px 25px;
+  border: 1.5px solid #5559a6;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #5559a6;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.sandbox-groups-save-button:hover {
+  background: #e5e2f8;
+}
+
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
+.sandbox-groups-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 27px;
+  padding-top: 19px;
+  border-top: 1px solid #d6d1ee;
+}
+
+.sandbox-groups-button {
+  min-height: 46px;
+  padding: 11px 20px;
+  border: 1.5px solid #5559a6;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #5559a6;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sandbox-groups-button:hover {
+  background: #e5e2f8;
+}
+
+.sandbox-groups-button--primary {
+  background: #5559a6;
+  color: #ffffff;
+}
+
+.sandbox-groups-button--primary:hover {
+  background: #414582;
+}
+
+/* =========================================
+   DRAFT SAVED NOTIFICATION
+========================================= */
+
+.sandbox-groups-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 360px;
+  padding: 18px 20px;
+  background: #f0eefc;
+  border: 1px solid #5559a6;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  color: #414582;
+}
+
+.sandbox-groups-toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 50%;
+  background: #267a4b;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.sandbox-groups-toast-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sandbox-groups-toast-content strong {
+  color: #414582;
+  font-size: 15px;
+}
+
+.sandbox-groups-toast-content small {
+  color: #414582;
+  font-size: 13px;
+}
+
+.sandbox-groups-toast-close {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #5559a6;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .sandbox-groups-header {
+    flex-direction: column;
+  }
+
+  .sandbox-groups-save-button {
+    align-self: flex-end;
+  }
+
+  .sandbox-groups-toast {
+    top: 16px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+}

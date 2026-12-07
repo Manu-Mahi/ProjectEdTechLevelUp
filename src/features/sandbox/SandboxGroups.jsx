@@ -9,12 +9,18 @@ const SAMPLE_GROUPS = [
   { id: 3, name: 'Group 3', members: ['Mia', 'Ethan', 'Noah'] },
 ];
 
-function SandboxGroups({ groups, onPrevious, onNext }) {
+function SandboxGroups({
+  groups,
+  onPrevious,
+  onNext,
+  onSaveDraft,
+}) {
   //groups for Add and Remvoe
   const [list, setList] = useState(groups || SAMPLE_GROUPS);
   const [newName, setNewName] = useState('');
   const [nextId, setNextId] = useState(100);
   const [memberInputs, setMemberInputs] = useState({});
+  const [saveMessage, setSaveMessage] = useState(false);
 
   const handleAdd = () => {
     const name = newName.trim() || `Group ${list.length + 1}`;
@@ -48,13 +54,63 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
       )
     );
   };
+  const handleSaveDraft = () => {
+  if (onSaveDraft) {
+    onSaveDraft(list);
+  }
+
+  setSaveMessage(true);
+
+  setTimeout(() => {
+    setSaveMessage(false);
+  }, 3000);
+};
+
   return (
     <div className="sandbox-groups">
-      <h1 className="sandbox-groups-title">Create and Manage Groups</h1>
-      <p className="sandbox-groups-subtitle">
-         Set up the student groups for this group project. You can add or
-        remove groups, and add or remove the participants in each group.
-      </p>
+
+      {/* Draft saved notification */}
+      {saveMessage && (
+        <div className="sandbox-groups-toast" role="status" aria-live="polite">
+          <span className="sandbox-groups-toast-icon">✓</span>
+
+          <div className="sandbox-groups-toast-content">
+            <strong>Draft saved successfully!</strong>
+            <small>Your group changes have been saved.</small>
+          </div>
+
+          <button
+            type="button"
+            className="sandbox-groups-toast-close"
+            aria-label="Close notification"
+            onClick={() => setSaveMessage(false)}
+          >
+            ×
+          </button>
+        </div>
+      )}
+
+      {/* Page header */}
+      <div className="sandbox-groups-header">
+        <div>
+          <h1 className="sandbox-groups-title">
+            Create and Manage Groups
+          </h1>
+
+          <p className="sandbox-groups-subtitle">
+            Set up the student groups for this group project. You can add or
+            remove groups, and add or remove the participants in each group.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          className="sandbox-groups-save-button"
+          onClick={handleSaveDraft}
+        >
+          Save Draft
+        </button>
+      </div>
 
       <div className="sandbox-groups-columns">
         <section className="sandbox-groups-card">
@@ -155,23 +211,24 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
         </section>
       </div>
 
-      {/*nav buttons*/}
-      <div className="sandbox-groups-actions">
-        <button
-          type="button"
-          className="sandbox-groups-button"
-          onClick={() => onPrevious && onPrevious()}
-        >
-          Previous
-        </button>
-        <button
-          type="button"
-          className="sandbox-groups-button sandbox-groups-button--primary"
-          onClick={() => onNext && onNext(list)}
-        >
-          Next
-        </button>
-      </div>
+      {/* Bottom navigation buttons */}
+    <div className="sandbox-groups-actions">
+      <button
+        type="button"
+        className="sandbox-groups-button"
+        onClick={() => onPrevious && onPrevious()}
+      >
+        Previous
+      </button>
+
+      <button
+        type="button"
+        className="sandbox-groups-button sandbox-groups-button--primary"
+        onClick={() => onNext && onNext(list)}
+      >
+        Continue to Rubric
+      </button>
+    </div>
     </div>
   );
 }
