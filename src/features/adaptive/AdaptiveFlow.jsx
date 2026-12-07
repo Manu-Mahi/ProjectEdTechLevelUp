@@ -23,6 +23,7 @@ export default function AdaptiveFlow() {
     ...q,
     text: q.question,
     difficulty: q.difficulty === "Difficult" ? "Hard" : q.difficulty,
+    points: draft?.points?.[course]?.[q.difficulty],  
   }));
 
   // Save changes made in the preview
