@@ -18,7 +18,7 @@ function LockdownDashboard({ onSelectExam }) {
             <div 
                 /*Content of Lockdown page with the course cards and associated exams*/
                 className="dashboard-content">
-                <h2>Dashboard</h2>
+                <h2>Lockdown Dashboard</h2>
                 <p>Adjust lock settings to control student access to materials during online exams.</p>
 
                 <hr />

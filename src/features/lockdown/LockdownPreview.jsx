@@ -1,6 +1,6 @@
 // LockdownPreview.jsx
 // Shows which course materials will be locked/visible for Exam 1.
-// Preview screen: Go Back + Confirm. After confirmed === true: Go Back + Publish.
+// Preview screen: Go Back + Publish Settings.
 
 import './LockdownPreview.css'; // styling is handled separately on the styling branch
 

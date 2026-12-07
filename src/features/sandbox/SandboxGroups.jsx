@@ -3,10 +3,28 @@ import { useState } from 'react';
 import './SandboxGroups.css';
 
 //sample data
+const STUDENTS = [
+  { id: 1, name: 'Alex', group: 1 },
+  { id: 2, name: 'Priya', group: 1 },
+  { id: 3, name: 'Jordan', group: 1 },
+  { id: 4, name: 'Sam', group: 2 },
+  { id: 5, name: 'Riya', group: 2 },
+  { id: 6, name: 'Daniel', group: 2 },
+  { id: 7, name: 'Mia', group: 3 },
+  { id: 8, name: 'Ethan', group: 3 },
+  { id: 9, name: 'Noah', group: 3 },
+  { id: 10, name: 'Olivia', group: 0 },
+  { id: 11, name: 'Liam', group: 0 },
+  { id: 12, name: 'Ava', group: 0 },
+  { id: 13, name: 'Sophia', group: 0 },
+  { id: 14, name: 'Jackson', group: 0 },
+  { id: 15, name: 'Isabella', group: 0 },
+];
+
 const SAMPLE_GROUPS = [
-  { id: 1, name: 'Group 1', members: ['Alex', 'Priya', 'Jordan'] },
-  { id: 2, name: 'Group 2', members: ['Sam', 'Riya', 'Daniel'] },
-  { id: 3, name: 'Group 3', members: ['Mia', 'Ethan', 'Noah'] },
+  { id: 1, name: 'Group 1', members: STUDENTS.filter((s) => s.group === 1).map((s) => s) },
+  { id: 2, name: 'Group 2', members: STUDENTS.filter((s) => s.group === 2).map((s) => s) },
+  { id: 3, name: 'Group 3', members: STUDENTS.filter((s) => s.group === 3).map((s) => s) },
 ];
 
 function SandboxGroups({
@@ -30,10 +48,16 @@ function SandboxGroups({
   };
 
   const handleRemove = (id) => {
+    let group = list.find((g) => g.id === id);
+    group.members.forEach((member) => {
+      handleRemoveMember(id, member);
+    });
+    setLastRemovedGroup(group);
     setList(list.filter((g) => g.id !== id));
   };
-  const handleAddMember = (groupId) => {
-    const name = (memberInputs[groupId] || '').trim();
+
+  const handleAddMember = (groupId, member) => {
+    /*const name = (memberInputs[groupId] || '').trim();
     if (!name) return;
     setList(
       list.map((g) =>
@@ -42,14 +66,23 @@ function SandboxGroups({
           : g
       )
     );
-    setMemberInputs({ ...memberInputs, [groupId]: '' });
-  };
-
-  const handleRemoveMember = (groupId, memberName) => {
+    setMemberInputs({ ...memberInputs, [groupId]: '' });*/
+    member.group = groupId;
     setList(
       list.map((g) =>
         g.id === groupId
-          ? { ...g, members: g.members.filter((m) => m !== memberName) }
+          ? { ...g, members: [...g.members, member] }
+          : g
+      )
+    );
+  };
+
+  const handleRemoveMember = (groupId, member) => {
+    member.group = 0; // Reset the group of the removed member
+    setList(
+      list.map((g) =>
+        g.id === groupId
+          ? { ...g, members: g.members.filter((m) => m !== member) }
           : g
       )
     );
@@ -122,7 +155,7 @@ function SandboxGroups({
             </p>
           )}
 
-                    {list.map((group) => (
+          {list.map((group) => (
             <div key={group.id} className="sandbox-groups-row">
               <div className="sandbox-groups-info">
                 <p className="sandbox-groups-name">{group.name}</p>
@@ -132,12 +165,12 @@ function SandboxGroups({
                 ) : (
                   <ul className="sandbox-groups-chips">
                     {group.members.map((member) => (
-                      <li key={member} className="sandbox-groups-chip">
-                        {member}
+                      <li key={member.id} className="sandbox-groups-chip">
+                        {member.name}
                         <button
                           type="button"
                           className="sandbox-groups-chip-remove"
-                          aria-label={`Remove ${member} from ${group.name}`}
+                          aria-label={`Remove ${member.name} from ${group.name}`}
                           onClick={() => handleRemoveMember(group.id, member)}
                         >
                           ×
@@ -148,29 +181,18 @@ function SandboxGroups({
                 )}
 
                 <div className="sandbox-groups-member-add">
-                  <input
-                    className="sandbox-groups-member-input"
-                    type="text"
-                    placeholder="Add a participant"
-                    aria-label={`Add a participant to ${group.name}`}
-                    value={memberInputs[group.id] || ''}
-                    onChange={(e) =>
-                      setMemberInputs({
-                        ...memberInputs,
-                        [group.id]: e.target.value,
-                      })
-                    }
-                    onKeyDown={(e) =>
-                      e.key === 'Enter' && handleAddMember(group.id)
-                    }
-                  />
                   <button
                     type="button"
                     className="sandbox-groups-button sandbox-groups-member-button"
-                    onClick={() => handleAddMember(group.id)}
-                  >
-                    Add
-                  </button>
+                    aria-label={`Add participant to ${group.name}`}
+                    onClick={() => {
+                      selectedGroup = group;
+                      handleShowAddMemberModal(selectedGroup.id);
+                      println("Selected group: " + selectedGroup.name);
+                    }
+                  }>
+                    Add Participant
+                    </button>
                 </div>
               </div>
 
@@ -178,7 +200,10 @@ function SandboxGroups({
                 type="button"
                 className="sandbox-groups-remove"
                 aria-label={`Remove ${group.name}`}
-                onClick={() => handleRemove(group.id)}
+                onClick={() => {
+                  selectedGroup = group;
+                  handleShowDeletionConfirmation(group.id);
+                }}
               >
                 Remove
               </button>
@@ -230,7 +255,9 @@ function SandboxGroups({
       </button>
     </div>
     </div>
-  );
+
+);
+
 }
 
 export default SandboxGroups;

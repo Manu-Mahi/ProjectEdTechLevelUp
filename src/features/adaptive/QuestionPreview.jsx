@@ -3,19 +3,33 @@
 import { useState } from 'react';
 import './QuestionPreview.css';
 
-// sample data
+//sample data
 const SAMPLE_QUESTIONS = [
-  { id: 1, text: 'What is Biology?', difficulty: 'Easy', source: 'Lecture 1' },
-  { id: 2, text: 'What is cellular respiration?', difficulty: 'Medium', source: 'Lecture 3' },
-  { id: 3, text: 'Explain genetic mutation.', difficulty: 'Hard', source: 'Reading 2' },
+  { id: 1, text: 'What is Biology?', difficulty: 'Easy', source: 'Lecture 1', points: 2 },
+  { id: 2, text: 'What is cellular respiration?', difficulty: 'Medium', source: 'Lecture 3', points: 4 },
+  { id: 3, text: 'Explain genetic mutation.', difficulty: 'Hard', source: 'Reading 2', points: 6 },
 ];
 
-// three problem paths
+const DEFAULT_POINTS = { Easy: 2, Medium: 4, Hard: 6 };
+
+//three problem paths
 const PATHS = [
   { name: 'High Performance Path', steps: ['Easy', 'Medium', 'Hard'] },
   { name: 'Average Performance Path', steps: ['Easy', 'Medium', 'Medium'] },
   { name: 'Support Path', steps: ['Easy', 'Easy', 'Medium'] },
 ];
+
+function getPoints(q) {
+  const value = Number(q.points ?? DEFAULT_POINTS[q.difficulty] ?? 0);
+  return Number.isNaN(value) ? 0 : value;
+}
+
+function getProblems(q) {
+  const problems = [];
+  if (!(q.text || '').trim()) problems.push('Missing question');
+  if (!(q.source || '').trim()) problems.push('Missing source');
+  return problems;
+}
 
 function QuestionPreview({
   course = 'BIO 4321.01',
@@ -26,11 +40,20 @@ function QuestionPreview({
   onSaveDraft,
   onPublish,
 }) {
-  // list for Delete
+  //list for Delete
   const [list, setList] = useState(questions || SAMPLE_QUESTIONS);
 
   const handleDelete = (id) => {
     setList(list.filter((q) => q.id !== id));
+  };
+
+  const totalPoints = list.reduce((sum, q) => sum + getPoints(q), 0);
+  const incomplete = list.filter((q) => getProblems(q).length > 0);
+  const canPublish = list.length > 0 && incomplete.length === 0;
+
+  const handlePublish = () => {
+    if (!canPublish) return;
+    onPublish && onPublish(list);
   };
 
   return (
@@ -71,38 +94,67 @@ function QuestionPreview({
           {list.length === 0 && (
             <p className="question-preview-empty">No questions left to review.</p>
           )}
-          {list.map((q) => (
-            <div key={q.id} className="question-preview-question">
-              <div>
-                <p className="question-preview-question-text">{q.text}</p>
-                <span
-                  className={`question-preview-pill question-preview-pill--${q.difficulty.toLowerCase()}`}
-                >
-                  {q.difficulty}
-                </span>
-                {/*previewing source of question*/}
-                <span className="question-preview-source">From: {q.source}</span>
+          {list.map((q) => {
+            const missingText = !(q.text || '').trim();
+            const missingSource = !(q.source || '').trim();
+            return (
+              <div
+                key={q.id}
+                className={`question-preview-question${
+                  getProblems(q).length > 0 ? ' question-preview-question--incomplete' : ''
+                }`}
+              >
+                <div>
+                  <p
+                    className={`question-preview-question-text${
+                      missingText ? ' question-preview-question-text--missing' : ''
+                    }`}
+                  >
+                    {missingText ? 'No question text' : q.text}
+                  </p>
+                  <span
+                    className={`question-preview-pill question-preview-pill--${q.difficulty.toLowerCase()}`}
+                  >
+                    {q.difficulty}
+                  </span>
+                  {/*previewing source of question*/}
+                  {missingSource ? (
+                    <span className="question-preview-source question-preview-source--missing">
+                      No source
+                    </span>
+                  ) : (
+                    <span className="question-preview-source">From: {q.source}</span>
+                  )}
+                  <span className="question-preview-points">{getPoints(q)} pts</span>
+                </div>
+                <div className="question-preview-icons">
+                  <button
+                    type="button"
+                    className="question-preview-icon-button"
+                    title="Edit question"
+                    aria-label={`Edit question: ${q.text}`}
+                    onClick={() => onEdit && onEdit(q)}
+                  >
+                    ✎
+                  </button>
+                  <button
+                    type="button"
+                    className="question-preview-icon-button question-preview-icon-button--delete"
+                    title="Delete question"
+                    aria-label={`Delete question: ${q.text}`}
+                    onClick={() => handleDelete(q.id)}
+                  >
+                    🗑
+                  </button>
+                </div>
               </div>
-              <div className="question-preview-icons">
-                <button
-                  type="button"
-                  className="question-preview-icon-button"
-                  aria-label={`Edit question: ${q.text}`}
-                  onClick={() => onEdit && onEdit(q)}
-                >
-                  ✎
-                </button>
-                <button
-                  type="button"
-                  className="question-preview-icon-button question-preview-icon-button--delete"
-                  aria-label={`Delete question: ${q.text}`}
-                  onClick={() => handleDelete(q.id)}
-                >
-                  🗑
-                </button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
+
+          <div className="question-preview-total">
+            <span>Total assessment points</span>
+            <strong>{totalPoints} pts</strong>
+          </div>
         </section>
       </div>
 

@@ -2,13 +2,15 @@
 .sidebar {
     width: 240px;
     min-width: 240px;
-    min-height:100vh;
-    height: auto;
+    height: 100vh;
     background-color: #202344;
     display: flex;
     flex-direction: column;
-    padding-top: 105px;
+    padding-top: 40px;
     flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
 }
 
 /* Individual sidebar item styling: padding for visual separation, cursor change on hover, transition effect */

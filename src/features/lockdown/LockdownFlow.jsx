@@ -81,8 +81,8 @@ const [materials, setMaterials] = useState(() => {
   if (screen === "setup") {
   return (
    <LockdownSetup
-      initialCourse={draft?.course || course}
-      initialDraft={draft}
+      initialCourse={course}
+      initialDraft={draft?.course === course ? draft : null}
       onBack={() => setScreen("dashboard")}
       materials={materials}
       onToggleLock={toggleLock}
@@ -122,7 +122,7 @@ const [materials, setMaterials] = useState(() => {
     return (
       <LockdownPreview
         materials={previewMaterials}
-        onBack={() => setScreen("dashboard")}
+        onBack={() => setScreen("setup")}
         onPublish={() => {
           const shouldPublish = window.confirm(
             "Are you sure you want to publish these Lockdown settings? Students will be affected by these permissions."
