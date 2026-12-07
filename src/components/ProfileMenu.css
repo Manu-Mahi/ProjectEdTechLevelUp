@@ -2,39 +2,49 @@
     PROFILE MENU COMPONENT STYLING
  ================================================== */
 
- /* Profile menu overall styles */
- .profile-menu {
+/* Profile menu overall styling */
+.profile-menu {
     background-color: #F8F8FC;
     color: #202344;
     box-sizing: border-box;
-    min-height: 100%;
-    padding: 40px 48px;
- }
+    min-height: 100vh;
+    padding: 32px 40px;
+}
 
- /* profile menu header styles */
- .profile-header {
+/* profile menu header styling */
+.profile-header {
     margin-bottom: 32px;
 }
 
 .profile-header h2 {
     color: #202344;
     margin: 0;
-    font-size: 32px;
+    font-size: 28px;
 }
 
 /* profile menu content styles */
 .profile-content {
-    padding: 32px;
-    border: 1px solid #E3E2EC;
-    box-shadow: 0 3px 10px rgba(32, 35, 68, 0.05);
-    border-radius: 16px;
-    background-color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 }
 
-/* profile menu professor details styles */
+/* profile menu professor details styling */
 .profile-details {
-    margin-bottom: 32px;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 28px;
+    text-align: left;
+    background-color: #FFFFFF;
+    border: 1px solid #E3E2EC;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(32, 35, 68, 0.05);
+}
+
+.profile-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 /* professor details header styling */
@@ -54,7 +64,7 @@
 /* professor details icon styling */
 .profile-symbol {
     background-color: #EDEBFA;
-    margin-bottom: 16px;
+    margin-bottom: 0;
     border-radius: 12px;
     justify-content: center;
     display: inline-flex;
@@ -62,79 +72,109 @@
     font-size: 32px;
     width: 60px;
     height: 60px;
+    flex-shrink: 0;
+}
+
+/* Side-by-side keyboard shortcuts and resources */
+.profile-sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
 }
 
 /* settings section styles styling */
-.settings-section {
+.profile-menu .settings-section {
     background-color: #FFFFFF;
-    margin-bottom: 28px;
+    margin-bottom: 0;
     padding: 28px;
-    border-radius: 12px;
+    border-radius: 16px;
     border: 1px solid #E3E2EC;
+    box-shadow: 0 3px 10px rgba(32, 35, 68, 0.05);
+    min-width: 0;
 }
 
 /* settings header styling */
-.settings-section h3 {
+.profile-menu .settings-section h3 {
     color: #202344;
     margin-top: 0;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
+    font-size: 20px;
 }
 
 /* app preference styling */
-.app-preference {
+.profile-menu .app-preference {
     align-items: center;
     border-bottom: 1px solid #E3E2EC;
     padding: 14px 0;
     display: flex;
     justify-content: space-between;
+    gap: 12px;
 }
 
-.app-preference:last-child {
+.profile-menu .app-preference:last-child {
     border-bottom: none;
 }
 
-/*app preference toggle styling */
-.toggle-switch input {
-    display: none;
+/* Keyboard shortcut description styling */
+.profile-menu .shortcut-description {
+    color: #666980;
+    font-size: 15px;
+    margin: 0 0 16px;
+    line-height: 1.5;
 }
 
-.toggle-switch {
-    cursor: pointer;
-    width: 50px;
-    position: relative;
-    height: 28px;
+/* Keyboard shortcut keys styling */
+.profile-menu .app-preference kbd {
+    background-color: #EDEBFA;
+    color: #5559A6;
+    border: 1px solid #E3E2EC;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
-/* toggle switch slider styling */
-.toggle-switch-slider {
-    inset: 0;
-    background-color: #D6D6E3;
-    border-radius: 20px;
-    position: absolute;
-    transition: 0.2s ease;
+/* Help and resources section styling */
+.profile-menu .resources-section {
+    display: flex;
+    flex-direction: column;
 }
 
-/* toggle switch slider before, circle styling */
-.toggle-switch-slider::before {
-    width: 22px;
-    height: 22px;
-    position: absolute;
-    content: "";
-    border-radius: 50%;
-    background-color: #FFFFFF;
-    left: 3px;
-    top: 3px;
-    transition: 0.2s ease;
+/* Individual resource information */
+.profile-menu .resource-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid #E3E2EC;
 }
 
-/* toggle switch on state styling */
-.toggle-switch input:checked + .toggle-switch-slider {
-    background-color: #5559A6;
+.profile-menu .resource-item > span {
+    background-color: #EDEBFA;
+    color: #5559A6;
+    font-size: 24px;
+    border-radius: 10px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
-/* toggle switch moving circle on state styling */
-.toggle-switch input:checked + .toggle-switch-slider::before {
-    transform: translateX(22px);
+.profile-menu .resource-item h4 {
+    color: #202344;
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.profile-menu .resource-item p {
+    color: #666980;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 /* footer section overall styling */
@@ -143,12 +183,17 @@
     display: flex;
 }
 
+.resources-section .profile-footer-section {
+    margin-top: auto;
+    padding-top: 24px;
+}
+
 /* help button styling */
-.help-button {
-    background-color: #FFFFFF;
-    color: #5559A6;
+.profile-menu .help-button {
+    background-color: #5559A6;
+    color: #FFFFFF;
     padding: 12px 24px;
-    border: 1px solid #E3E2EC;
+    border: 1px solid #5559A6;
     border-radius: 12px;
     cursor: pointer;
     transition: 0.2s ease;
@@ -157,35 +202,23 @@
 }
 
 /* help button hover styling */
-.help-button:hover {
-    color: #7774C5;
-    border-color: #7774C5;
-}
-
-/* logout button styling */
-.logout-button {
-    background-color: #A84451;
+.profile-menu .help-button:hover {
+    background-color: #414582;
+    border-color: #414582;
     color: #FFFFFF;
-    padding: 12px 24px;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: 0.2s ease;
-    font-weight: 600;
-    font-size: 15px;
-}
-
-/* logout button hover styling */
-.logout-button:hover {
-    background-color: #EADCE8;
-    color: #A84451;
 }
 
 /* accessibility focus styling for buttons */
-.help-button:focus-visible,
-.logout-button:focus-visible {
+.profile-menu .help-button:focus-visible {
     outline-offset: 3px;
-    outline: 3px solid #7774C5
+    outline: 3px solid #7774C5;
+}
+
+/* Stack sections on smaller screens */
+@media (max-width: 1100px) {
+    .profile-sections {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* styling for mobile screen view of profile menu page */
@@ -195,6 +228,12 @@
     }
 
     .profile-content {
+        gap: 16px;
+    }
+
+    .profile-details {
+        flex-direction: column;
+        text-align: center;
         padding: 24px;
     }
 
@@ -210,16 +249,15 @@
         flex-direction: column;
     }
 
-    .help-button,
-    .logout-button {
+    .profile-menu .help-button {
         width: 100%;
     }
 
-    .settings-section {
+    .profile-menu .settings-section {
         padding: 20px;
     }
 
-    .app-preference {
+    .profile-menu .app-preference {
         align-items: center;
         gap: 12px;
     }

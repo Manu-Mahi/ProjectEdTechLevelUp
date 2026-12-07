@@ -3,11 +3,11 @@
  ================================================== */
 import "./HelpPage.css";
 
-//Help center component provides basic instructions for professors to learn how to use the app features, look through FAQ, and contact tech support if needed. 
+//Help center component gives basic instructions for professors to learn how to use app features, look through FAQ, and contact tech support if needed. 
 function HelpPage() {
     return (
-        <div className="help-page">
-            <div className="help-page-header">
+        <div className="help-center">
+            <div className="help-center-header">
                 <h2>Help Center</h2>
 
                 <p>Welcome to the Help Center. We've provided some basic steps to help you get started with our features.</p>

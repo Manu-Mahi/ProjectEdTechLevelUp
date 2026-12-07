@@ -78,7 +78,7 @@ function AppLayout() {
           <Route path="/adaptiveAssessments" element={<AdaptiveFlow />} />
           <Route path="/sandbox" element={<SandboxFlow />} />
           <Route path="*" element={<Navigate to="/home" replace />} />
-          <Route path="/profile" element={<ProfileMenu onLogOut={() => alert("Logging out...")} />} />
+          <Route path="/profile" element={<ProfileMenu />} />
           <Route path="/help" element={<HelpPage />} />
         </Routes>
       </div>
