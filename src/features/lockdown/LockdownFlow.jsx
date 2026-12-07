@@ -14,15 +14,33 @@ const initialMaterials = [
   { id: 2, name: "Reading 2", locked: false, showInMaterials: true },
   { id: 3, name: "Module 1", locked: true, showInMaterials: true },
 ];
-
+const getSavedLockdownDraft = () => {
+  try {
+    return JSON.parse(localStorage.getItem("lockdownDraft")) || null;
+  } catch {
+    return null;
+  }
+};
 export default function LockdownFlow() {
   // Keeping track if the current screen and lockdown settings
   const [screen, setScreen] = useState("dashboard");
-  const [exam, setExam] = useState("Biology Exam 1");
-  const [course, setCourse] = useState("BIO 4321.01");
-  const [materials, setMaterials] = useState(initialMaterials);
+const [exam, setExam] = useState(
+  () => getSavedLockdownDraft()?.exam || "Biology Exam 1"
+);
+
+const [course, setCourse] = useState(
+  () => getSavedLockdownDraft()?.course || "BIO 4321.01"
+);
+
+const [materials, setMaterials] = useState(() => {
+  const saved = getSavedLockdownDraft();
+
+  return saved?.course === "BIO 4321.01"
+    ? saved.materials
+    : initialMaterials;
+});
   const [confirmed, setConfirmed] = useState(false);
-  const [draft, setDraft] = useState(null);
+  const [draft, setDraft] = useState(getSavedLockdownDraft);
   const [previewMaterials, setPreviewMaterials] = useState(initialMaterials);
   
   // Switching materials between locked and unlocked
@@ -63,18 +81,31 @@ export default function LockdownFlow() {
   // setup to Choose which materials to lock
   if (screen === "setup") {
   return (
-    <LockdownSetup
-      initialCourse={course}
+   <LockdownSetup
+      initialCourse={draft?.course || course}
+      initialDraft={draft}
       materials={materials}
       onToggleLock={toggleLock}
       onUploadMaterial={addMaterial}
       onAddExistingMaterial={addMaterial}
 
-      onSaveDraft={(data) => {
-        setDraft(data);
-      }}
+  onSaveDraft={(data) => {
+  const savedData = {
+    ...data,
+    exam,
+    draftSaved: true,
+  };
 
-      onPreview={(data) => {
+  localStorage.setItem("lockdownDraft", JSON.stringify(savedData));
+
+  setDraft(savedData);
+  setCourse(data.course);
+
+  if (data.course === "BIO 4321.01") {
+    setMaterials(data.materials);
+  }
+}}
+              onPreview={(data) => {
         setPreviewMaterials(data.materials);
         setCourse(data.course);
         setConfirmed(false);

@@ -11,7 +11,13 @@ export default function AdaptiveFlow() {
   // Tracking the current screen, selected exam and saved draft
   const [screen, setScreen] = useState("dashboard");
   const [exam, setExam] = useState("");
-  const [draft, setDraft] = useState(null);
+  const [draft, setDraft] = useState(() => {
+  try {
+    return JSON.parse(localStorage.getItem("adaptiveAssessmentDraft"));
+  } catch {
+    return null;
+  }
+});
 
   // Get the selected course
   const course = draft?.course || (
@@ -57,7 +63,19 @@ export default function AdaptiveFlow() {
             key={exam}
             initialCourse={course}
             initialQuestions={draft?.questions}
-            onSaveDraft={setDraft}
+           onSaveDraft={(data) => {
+              const savedDraft = {
+                ...data,
+                draftSaved: true,
+              };
+
+              localStorage.setItem(
+                "adaptiveAssessmentDraft",
+                JSON.stringify(savedDraft)
+              );
+
+              setDraft(savedDraft);
+            }}
             onPreview={(data) => {
               setDraft(data);
               setScreen("preview");

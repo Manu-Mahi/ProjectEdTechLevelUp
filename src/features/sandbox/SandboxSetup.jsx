@@ -287,9 +287,11 @@ const handleContinue = () => {
             <div className="sandbox-title-row">
   <h1>Sandbox Setup</h1>
 
-  <span className="sandbox-draft-status">
-    Draft
-  </span>
+    {initialData.draftSaved && (
+      <span className="sandbox-draft-status">
+        Draft
+      </span>
+    )}
 
   <InfoTooltip text="Set up your group project instructions and upload any resources students may need." />
 </div>
