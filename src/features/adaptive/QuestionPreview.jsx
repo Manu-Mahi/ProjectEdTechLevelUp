@@ -58,9 +58,6 @@ function QuestionPreview({
 
   return (
     <div className="question-preview">
-      <button type="button" className="question-preview-back" onClick={onBack}>
-        ← Adaptive Assessments
-      </button>
 
       <h1 className="question-preview-title">Review Questions</h1>
       <p className="question-preview-subtitle">
@@ -161,36 +158,25 @@ function QuestionPreview({
         </section>
       </div>
 
-      {!canPublish && (
-        <div className="question-preview-warning" role="alert">
-          <strong>Fix these before you publish</strong>
-          <ul>
-            {list.length === 0 && <li>Add at least one question.</li>}
-            {incomplete.map((q) => (
-              <li key={q.id}>
-                {(q.text || '').trim() || 'Untitled question'}:{' '}
-                {getProblems(q).join(', ').toLowerCase()}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {/*action button placement right*/}
+            {/* Bottom navigation buttons */}
       <div className="question-preview-actions">
-        <button type="button" className="question-preview-button" onClick={() => onSaveDraft && onSaveDraft(list)}>
-          Save Draft
+        <button
+          type="button"
+          className="question-preview-button"
+          onClick={onBack}
+        >
+          Previous
         </button>
+
         <button
           type="button"
           className="question-preview-button question-preview-button--primary"
-          disabled={!canPublish}
-          title={canPublish ? 'Publish this assessment' : 'Fix the questions listed above first'}
-          onClick={handlePublish}
+          onClick={() => onPublish && onPublish(list)}
         >
           Publish Assessment
         </button>
       </div>
+
     </div>
   );
 }

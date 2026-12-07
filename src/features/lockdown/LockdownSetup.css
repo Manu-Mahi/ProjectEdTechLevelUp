@@ -607,6 +607,14 @@
   align-items: center;
   gap: 12px;
 }
+/* Bottom-right Preview Before Publishing button */
+.lockdown-setup__bottom-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
 
 /* Save Draft - outlined purple */
 .lockdown-setup__save-draft {
@@ -724,4 +732,17 @@ cursor: pointer;
     opacity: 1;
     transform: translateY(0);
   }
+}
+.lockdown-setup__previous {
+  padding: 11px 22px;
+  border: 1px solid #5559A6;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #5559A6;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lockdown-setup__previous:hover {
+  background: #E5E2F8;
 }

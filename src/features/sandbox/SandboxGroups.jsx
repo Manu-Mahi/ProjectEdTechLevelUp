@@ -27,18 +27,18 @@ const SAMPLE_GROUPS = [
   { id: 3, name: 'Group 3', members: STUDENTS.filter((s) => s.group === 3).map((s) => s) },
 ];
 
- let selectedGroup = SAMPLE_GROUPS[0];
-
-function SandboxGroups({ groups, onPrevious, onNext }) {
+function SandboxGroups({
+  groups,
+  onPrevious,
+  onNext,
+  onSaveDraft,
+}) {
+  //groups for Add and Remvoe
   const [list, setList] = useState(groups || SAMPLE_GROUPS);
   const [newName, setNewName] = useState('');
   const [nextId, setNextId] = useState(100);
-  //const [memberInputs, setMemberInputs] = useState({});
-  const [showAddMemberModal, setShowAddMemberModal] = useState(false);
-  const [showDeletionConfirmation, setShowDeletionConfirmation] = useState(false);
-  const [lastRemovedGroup, setLastRemovedGroup] = useState(null);
-  const [showUndoNotification, setShowUndoNotification] = useState(false);
- 
+  const [memberInputs, setMemberInputs] = useState({});
+  const [saveMessage, setSaveMessage] = useState(false);
 
   const handleAdd = () => {
     const name = newName.trim() || `Group ${list.length + 1}`;
@@ -87,47 +87,62 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
       )
     );
   };
- 
-  const handleShowAddMemberModal = (groupId) => {
-    setShowAddMemberModal(true);
-  };
+  const handleSaveDraft = () => {
+  if (onSaveDraft) {
+    onSaveDraft(list);
+  }
 
-  const handleCloseAddMemberModal = () => {
-    setShowAddMemberModal(false);
-  };
+  setSaveMessage(true);
 
-  const handleShowDeletionConfirmation = (groupId) => {
-    setShowDeletionConfirmation(true);
-  };
-
-  const handleCloseDeletionConfirmation = () => {
-    setShowDeletionConfirmation(false);
-  };
-
-  const handleUndo = () => {
-    if (lastRemovedGroup) {
-      setList([...list, lastRemovedGroup]);
-      setLastRemovedGroup(null);
-    }
-  };
-
-  const handleCloseUndoNotification = () => {
-    setShowUndoNotification(false);
-  };
-
-  const handleShowUndoNotification = (group) => {
-    setShowUndoNotification(true);
-  };
+  setTimeout(() => {
+    setSaveMessage(false);
+  }, 3000);
+};
 
   return (
     <div className="sandbox-groups">
-      <h1 className="sandbox-groups-title">Create and Manage Groups</h1>
-      <p className="sandbox-groups-subtitle">
-         Set up the student groups for this group project. You can add or
-        remove groups, and add or remove the participants in each group.
-      </p>
-      <div className="sandbox-groups-warning">
-        <strong>Note:</strong> This is a sandbox environment. Changes made here will not be saved or affect the actual project. This is for testing and demonstration purposes only.
+
+      {/* Draft saved notification */}
+      {saveMessage && (
+        <div className="sandbox-groups-toast" role="status" aria-live="polite">
+          <span className="sandbox-groups-toast-icon">✓</span>
+
+          <div className="sandbox-groups-toast-content">
+            <strong>Draft saved successfully!</strong>
+            <small>Your group changes have been saved.</small>
+          </div>
+
+          <button
+            type="button"
+            className="sandbox-groups-toast-close"
+            aria-label="Close notification"
+            onClick={() => setSaveMessage(false)}
+          >
+            ×
+          </button>
+        </div>
+      )}
+
+      {/* Page header */}
+      <div className="sandbox-groups-header">
+        <div>
+          <h1 className="sandbox-groups-title">
+            Create and Manage Groups
+          </h1>
+
+          <p className="sandbox-groups-subtitle">
+            Set up the student groups for this group project. You can add or
+            remove groups, and add or remove the participants in each group.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          className="sandbox-groups-save-button"
+          onClick={handleSaveDraft}
+        >
+          Save Draft
+        </button>
       </div>
 
       <div className="sandbox-groups-columns">
@@ -221,112 +236,24 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
         </section>
       </div>
 
-      {/*nav buttons*/}
-      <div className="sandbox-groups-actions">
-        <button
-          type="button"
-          className="sandbox-groups-button"
-          onClick={() => onPrevious && onPrevious()}
-        >
-          Previous
-        </button>
-        <button
-          type="button"
-          className="sandbox-groups-button sandbox-groups-button--primary"
-          onClick={() => onNext && onNext(list)}
-        >
-          Next
-        </button>
-      </div>
+      {/* Bottom navigation buttons */}
+    <div className="sandbox-groups-actions">
+      <button
+        type="button"
+        className="sandbox-groups-button"
+        onClick={() => onPrevious && onPrevious()}
+      >
+        Previous
+      </button>
 
-      {showAddMemberModal && (
-        <div className="sandbox-groups-dialog-overlay" onClick={handleCloseAddMemberModal}>
-          <div className="sandbox-groups-dialog" onClick={(e) => e.stopPropagation()}>
-              <h2 className="sandbox-groups-dialog-heading">Add Participant to {selectedGroup.name}</h2>
-              <div className="sandbox-groups-dialog-subtitle">
-                <p>Select a participant from the list below to add to {selectedGroup.name}. Only participants not already in a group are shown.</p>
-                <ul className="sandbox-groups-dialog-list">
-                  {STUDENTS.filter((s) => s.group === 0).map((student) => (
-                    <li key={student.id} className="sandbox-groups-dialog-item">
-                      <button
-                        type="button"
-                        className="sandbox-groups-dialog-button"
-                        onClick={() => {
-                          handleAddMember(selectedGroup.id, student);
-                          setShowAddMemberModal(false);
-                        }}
-                      >
-                        {student.name}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <button
-                type="button"
-                className="sandbox-groups-dialog-close"
-                onClick={() => handleCloseAddMemberModal()}
-              >
-                Close
-              </button>
-          </div>
-        </div>
-      )}
-
-      {showDeletionConfirmation && (
-      <div className="sandbox-groups-dialog-overlay" onClick={handleCloseDeletionConfirmation}>
-        <div className="sandbox-groups-dialog" onClick={(e) => e.stopPropagation()}>
-          <h2 className="sandbox-groups-dialog-heading">Confirm Deletion</h2>
-          <div className="sandbox-groups-dialog-subtitle">
-            <p>Are you sure you want to delete {selectedGroup.name}?</p>
-          </div>
-          <div className="sandbox-groups-dialog-actions">
-            <button
-              type="button"
-              className="sandbox-groups-dialog-button"
-              onClick={() => setShowDeletionConfirmation(false)}
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              className="sandbox-groups-dialog-button sandbox-groups-remove-button"
-              onClick={() => {
-                handleRemove(selectedGroup.id);
-                setShowDeletionConfirmation(false);
-                handleShowUndoNotification(selectedGroup);
-              }}
-            >
-              I want to delete {selectedGroup.name}
-            </button>
-          </div>
-        </div>
-      </div>
-    )}
-
-    {showUndoNotification && (
-      <div className="sandbox-groups-dialog-overlay" onClick={handleCloseUndoNotification}>
-        <div className="sandbox-groups-dialog">
-          <h2 className="sandbox-groups-dialog-heading">Group deleted.</h2>
-          <p className="sandbox-groups-dialog-subtitle">
-            {lastRemovedGroup.name} has been deleted. You can undo this action.
-          </p>
-          <div className="sandbox-groups-dialog-actions">
-            <button 
-              type="button"
-              className="sandbox-groups-dialog-button"
-              onClick={handleUndo}
-            >Undo</button>
-            <button 
-              type="button"
-              className="sandbox-groups-dialog-button sandbox-groups-remove-button"
-              onClick={handleCloseUndoNotification}
-            >Close</button>
-          </div>
-        </div>
-      </div>
-    )}
-
+      <button
+        type="button"
+        className="sandbox-groups-button sandbox-groups-button--primary"
+        onClick={() => onNext && onNext(list)}
+      >
+        Continue to Rubric
+      </button>
+    </div>
     </div>
 
 );

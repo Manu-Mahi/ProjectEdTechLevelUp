@@ -9,7 +9,14 @@ import SandboxSuccess from "./SandboxSuccess";
 
 export default function SandboxFlow() {
   // Track the current screen and project details
-  const [screen, setScreen] = useState("dashboard");
+ const [screen, setScreenState] = useState(() => {
+  return localStorage.getItem("sandboxScreenDraft") || "dashboard";
+});
+
+const setScreen = (nextScreen) => {
+  localStorage.setItem("sandboxScreenDraft", nextScreen);
+  setScreenState(nextScreen);
+};
 
   const [setupData, setSetupData] = useState(() => {
     try {
@@ -19,7 +26,13 @@ export default function SandboxFlow() {
     }
   });
 
-  const [groups, setGroups] = useState(null);
+  const [groups, setGroups] = useState(() => {
+  try {
+    return JSON.parse(localStorage.getItem("sandboxGroupsDraft")) || null;
+  } catch {
+    return null;
+  }
+});
 
   return (
     <>
@@ -60,33 +73,63 @@ export default function SandboxFlow() {
       )}
 
       {/* Groups - Create and manage groups */}
-      {screen === "groups" && (
-        <SandboxGroups
-          groups={groups}
-          onPrevious={() => setScreen("setup")}
-          onNext={(updatedGroups) => {
-            setGroups(updatedGroups);
-            setScreen("rubric");
-          }}
-        />
-      )}
+{screen === "groups" && (
+  <SandboxGroups
+    groups={groups}
+    onPrevious={() => setScreen("setup")}
+    onSaveDraft={(updatedGroups) => {
+      setGroups(updatedGroups);
+      localStorage.setItem(
+        "sandboxGroupsDraft",
+        JSON.stringify(updatedGroups)
+      );
+    }}
+    onNext={(updatedGroups) => {
+      setGroups(updatedGroups);
+      localStorage.setItem(
+        "sandboxGroupsDraft",
+        JSON.stringify(updatedGroups)
+      );
+      setScreen("rubric");
+    }}
+  />
+)}
 
       {/* Rubric - Configure grading criteria */}
       {screen === "rubric" && (
-        <SandboxRubric
-          project={setupData}
-          groups={groups}
-          rubric={setupData.rubric}
-          dueDate={setupData.dueDate}
-          onPrevious={() => setScreen("groups")}
-          onNext={(updatedRubric) => {
-            setSetupData((previous) => ({
-              ...previous,
-              rubric: updatedRubric
-            }));
-            setScreen("success");
-          }}
-        />
+       <SandboxRubric
+    rubric={setupData.rubric}
+    dueDate={setupData.dueDate}
+    onPrevious={() => setScreen("groups")}
+    onSaveDraft={(data) => {
+    const updatedData = {
+        ...setupData,
+        rubric: data.rubric,
+        dueDate: data.dueDate,
+    };
+
+    setSetupData(updatedData);
+
+    localStorage.setItem(
+        "sandboxSetupDraft",
+        JSON.stringify(updatedData)
+    );
+}}
+    onNext={(data) => {
+        const updatedData = {
+            ...setupData,
+            rubric: data.rubric,
+            dueDate: data.dueDate,
+        };
+
+        setSetupData(updatedData);
+        localStorage.setItem(
+            "sandboxSetupDraft",
+            JSON.stringify(updatedData)
+        );
+        setScreen("success");
+    }}
+/>
       )}
 
       {/* Success - Complete template exploration */}
@@ -94,11 +137,16 @@ export default function SandboxFlow() {
         <SandboxSuccess
           templateType="Group Projects"
           onReturnToDash={() => {
-          setSetupData({});
-          localStorage.removeItem("sandboxSetupDraft");
-          setGroups(null);
-          setScreen("dashboard");
-        }}
+    setSetupData({});
+    localStorage.removeItem("sandboxSetupDraft");
+
+    setGroups(null);
+    localStorage.removeItem("sandboxGroupsDraft");
+
+    localStorage.removeItem("sandboxScreenDraft");
+
+    setScreen("dashboard");
+}}
         />
       )}
     </>

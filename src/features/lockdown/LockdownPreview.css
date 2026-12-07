@@ -102,9 +102,11 @@
 /*Buttons: Back, confirm & pusblish */
 .lockdown-preview__actions {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 12px;
+  margin-top: 28px;
 }
-
 .lockdown-preview__btn {
   padding: 12px 24px;
   font-size: 15px;
