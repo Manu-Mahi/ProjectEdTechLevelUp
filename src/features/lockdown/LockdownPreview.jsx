@@ -1,6 +1,6 @@
 // LockdownPreview.jsx
 // Shows which course materials will be locked/visible for Exam 1.
-// Preview screen: Go Back + Confirm. After confirmed === true: Go Back + Publish.
+// Preview screen: Go Back + Publish Settings.
 
 import './LockdownPreview.css'; // styling is handled separately on the styling branch
 
@@ -27,7 +27,7 @@ function EyeIcon() {
   );
 }
 
-function LockdownPreview({ materials, confirmed, onBack, onConfirm, onPublish }) {
+function LockdownPreview({ materials, onBack, onPublish }) {
   // Only the three materials this screen needs, in the order Figma shows them
   const items = (materials || []).map((material) => ({
   title: material.name,
@@ -68,24 +68,13 @@ function LockdownPreview({ materials, confirmed, onBack, onConfirm, onPublish })
           Go Back
         </button>
 
-        {/* Same screen: the second button swaps after confirmation */}
-        {confirmed ? (
-          <button
-            type="button"
-            className="lockdown-preview__btn lockdown-preview__btn--primary"
-            onClick={onPublish}
-          >
-            Publish
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="lockdown-preview__btn lockdown-preview__btn--primary"
-            onClick={onConfirm}
-          >
-            Confirm
-          </button>
-        )}
+        <button
+          type="button"
+          className="lockdown-preview__btn lockdown-preview__btn--primary"
+          onClick={onPublish}
+        >
+          Publish Settings
+        </button>
       </div>
     </div>
   );
