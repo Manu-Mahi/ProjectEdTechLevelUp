@@ -82,8 +82,8 @@ const [materials, setMaterials] = useState(() => {
   if (screen === "setup") {
   return (
    <LockdownSetup
-      initialCourse={draft?.course || course}
-      initialDraft={draft}
+      initialCourse={course}
+      initialDraft={draft?.course === course ? draft : null}
       materials={materials}
       onToggleLock={toggleLock}
       onUploadMaterial={addMaterial}
@@ -135,7 +135,7 @@ const [materials, setMaterials] = useState(() => {
   if (screen === "success") {
     return (
       <LockdownSuccess
-        materials={materials}
+        materials={previewMaterials}
         assignmentName={exam}
         courseName={course}
         dueDate={new Date("2026-11-16T23:59:00")}

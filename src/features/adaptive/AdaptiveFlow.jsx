@@ -20,9 +20,8 @@ export default function AdaptiveFlow() {
 });
 
   // Get the selected course
-  const course = draft?.course || (
-    exam === "Chemistry Exam 1" ? "CHEM 4321.01" : "BIO 4321.01"
-  );
+  const course =
+   exam === "Chemistry Exam 1" ? "CHEM 4321.01" : "BIO 4321.01";
 
   // Format editor questions for the preview
   const previewQuestions = (draft?.questions?.[course] || []).map((q) => ({
