@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import "./QuestionEditor.css";
 
 
@@ -89,11 +89,18 @@ function QuestionEditor({ //props for question editor
   const [saveMessage, setSaveMessage] = useState("");
   const [isDraftSaved, setIsDraftSaved] = useState(false);
 
+  // Which add-question choice is picked ("manual" or "upload").
+  const [addChoice, setAddChoice] = useState(null);
+  // Confirmation shown under a points box after it is saved.
+  const [pointsSaved, setPointsSaved] = useState({});
+  const pointsTimers = useRef({});
+
   const courseQuestions = questions[selectedCourse] || [];
 
   // Open the add-question choices for the selected difficulty.
   const handleAddClick = (difficulty) => {
     setSelectedDifficulty(difficulty);
+    setAddChoice(null);
     setShowAddOptions(true);
   };
 
@@ -103,6 +110,24 @@ function QuestionEditor({ //props for question editor
     setEditingId(null);
     setShowAddOptions(false);
     setShowQuestionEditor(true);
+  };
+
+  // Close the add-question choices and clear the selection.
+  const closeAddOptions = () => {
+    setShowAddOptions(false);
+    setAddChoice(null);
+  };
+
+  // Continue with whichever choice was picked.
+  const handleContinueAdd = () => {
+    if (addChoice === "manual") {
+      handleManualEntry();
+    }
+
+    if (addChoice === "upload") {
+      setShowAddOptions(false);
+      setShowUpload(true);
+    }
   };
 
   // Open an existing question for editing.
@@ -201,6 +226,22 @@ function QuestionEditor({ //props for question editor
         [difficulty]: value === "" ? "" : Math.max(0, Number(value)),
       },
     }));
+  };
+
+  // Confirm the point value under its box once the user leaves it.
+  const handlePointsBlur = (difficulty) => {
+    let value = points[selectedCourse][difficulty];
+
+    if (value === "") {
+      value = startingPoints[selectedCourse][difficulty];
+      handlePointsChange(difficulty, value);
+    }
+
+    setPointsSaved((previous) => ({ ...previous, [difficulty]: value }));
+    clearTimeout(pointsTimers.current[difficulty]);
+    pointsTimers.current[difficulty] = setTimeout(() => {
+      setPointsSaved((previous) => ({ ...previous, [difficulty]: null }));
+    }, 4500);
   };
 
   //save current draft
@@ -362,9 +403,19 @@ function QuestionEditor({ //props for question editor
                   onChange={(event) =>
                     handlePointsChange(difficulty, event.target.value)
                   }
+                  onBlur={() => handlePointsBlur(difficulty)}
                   aria-label={`${difficulty} points per question`}
                 />
               </div>
+
+              {/* Saved confirmation (space is always reserved so nothing jumps) */}
+              <p className="qe-points-status" role="status" aria-live="polite">
+                {typeof pointsSaved[difficulty] === "number" && (
+                  <span className="qe-points-status-pill">
+                    ✓ Points updated to {pointsSaved[difficulty]}
+                  </span>
+                )}
+              </p>
             </div>
 
             {/* Questions for this difficulty */}
@@ -422,7 +473,7 @@ function QuestionEditor({ //props for question editor
       {showAddOptions && (
         <div
           className="qe-modal-overlay"
-          onClick={() => setShowAddOptions(false)}
+          onClick={closeAddOptions}
         >
           <div
             className="qe-modal qe-options-modal"
@@ -431,7 +482,7 @@ function QuestionEditor({ //props for question editor
             <button
               type="button"
               className="qe-modal-close"
-              onClick={() => setShowAddOptions(false)}
+              onClick={closeAddOptions}
               aria-label="Close"
             >
               ×
@@ -442,8 +493,11 @@ function QuestionEditor({ //props for question editor
             <div className="qe-choice-grid">
               <button
                 type="button"
-                className="qe-choice-card"
-                onClick={handleManualEntry}
+                className={`qe-choice-card${
+                  addChoice === "manual" ? " qe-choice-card--selected" : ""
+                }`}
+                aria-pressed={addChoice === "manual"}
+                onClick={() => setAddChoice("manual")}
               >
                 <span className="qe-choice-icon">✎</span>
                 <span>
@@ -454,11 +508,11 @@ function QuestionEditor({ //props for question editor
 
               <button
                 type="button"
-                className="qe-choice-card"
-                onClick={() => {
-                  setShowAddOptions(false);
-                  setShowUpload(true);
-                }}
+                className={`qe-choice-card${
+                  addChoice === "upload" ? " qe-choice-card--selected" : ""
+                }`}
+                aria-pressed={addChoice === "upload"}
+                onClick={() => setAddChoice("upload")}
               >
                 <span className="qe-choice-icon">↑</span>
                 <span>
@@ -472,15 +526,16 @@ function QuestionEditor({ //props for question editor
               <button
                 type="button"
                 className="qe-back-button"
-                onClick={() => setShowAddOptions(false)}
+                onClick={closeAddOptions}
               >
-                Back to Options
+                Cancel
               </button>
 
               <button
                 type="button"
                 className="qe-primary-button"
-                onClick={handleManualEntry}
+                disabled={!addChoice}
+                onClick={handleContinueAdd}
               >
                 Continue
               </button>

@@ -774,4 +774,55 @@ cursor: pointer;
     opacity: 1;
     transform: translateY(0);
   }
+}/* Selected choice in the add-question popup */
+.qe-choice-card.qe-choice-card--selected,
+.qe-choice-card.qe-choice-card--selected:hover {
+  border-color: #5559A6;
+  background: #E5E2F8;
+  box-shadow: 0 0 0 2px #5559A6;
+}
+
+/* Disabled Continue should not darken on hover */
+.qe-primary-button:disabled:hover {
+  background: #5559A6;
+}
+
+/* Saved confirmation under each points box (space is always reserved so nothing jumps) */
+.qe-points-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  margin: -4px 0 0;
+}
+
+/* Fades in, stays, then fades out the same way (runs for the 4.5 seconds) */
+.qe-points-status-pill {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #E3F1E9;
+  color: #347A55;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  animation: qe-pill-life 4.5s ease-out forwards;
+}
+
+@keyframes qe-pill-life {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  5.5% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  94.5% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }
