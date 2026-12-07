@@ -19,12 +19,17 @@ const SAMPLE_RUBRIC = [{
     points: 20
 }];
 
-function SandboxRubric({rubric, dueDate, onPrevious, onNext}) {
+function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
     const [critList, setCritList] = useState(rubric || SAMPLE_RUBRIC);
     const [newDesc, setNewDesc] = useState('');
     const [nextId, setNextId] = useState(100);
     const [totalPoints, setTotalPoints] = useState(critList.reduce((sum, c) => sum + c.points, 0));
     const [dueDateState, setDueDate] = useState(dueDate || new Date());
+    const [showConfirmationModal, setShowConfirmationModal] = useState(false);
+    const projectTitle = project?.projectTitle || "Untitled Project";
+    const instructions = project?.instructions || "No instructions provided.";
+    const numResources = project?.resources?.length || 0;
+    const numGroups = groups?.length || 0;
 
     const dueDateFormatted = dueDateState.toISOString().split('T')[0];
 
@@ -55,6 +60,11 @@ function SandboxRubric({rubric, dueDate, onPrevious, onNext}) {
         const total = critList.reduce((sum, c) => sum + c.points, 0);
         setTotalPoints(total);
     }
+
+    const handleConfirm = () => {
+        setShowConfirmationModal(true);
+    }
+
 
     return (
         <div className="sandbox-rubric">
@@ -124,13 +134,60 @@ function SandboxRubric({rubric, dueDate, onPrevious, onNext}) {
                 
                 <div className="sandbox-rubric-navigation">
                     <button className="sandbox-rubric-back" onClick={() => onPrevious&&onPrevious()}>
-                        Back
+                        Return to Group Management
                     </button>
-                    <button className="sandbox-rubric-next" onClick={() => onNext&&onNext(critList)}>
-                        Next
+                    <button className="sandbox-rubric-next" onClick={() => setShowConfirmationModal(true)}>
+                        View Project Summary
                     </button>
                 </div>
             </div>
+        
+            {showConfirmationModal && (
+                <div className="sandbox-rubric-confirmation-modal-overlay" onClick={() => setShowConfirmationModal(false)}>
+                    <div className="sandbox-rubric-confirmation-modal" onClick={(e) => e.stopPropagation()}>
+                    <div className="sandbox-rubric-confirmation-content">
+                        <h2 className = "sandbox-rubric-confirmation-title">Your Group Project</h2>
+                        <div className="sandbox-rubric-confirmation-summary">
+                            <h3 className="sandbox-rubric-confirmation-label">Project Title:</h3>
+                            <p className="sandbox-rubric-confirmation-value">{projectTitle}</p>
+                        </div>
+                        <div className="sandbox-rubric-confirmation-summary">
+                            <h3 className="sandbox-rubric-confirmation-label">Due Date:</h3>
+                            <p className="sandbox-rubric-confirmation-value">{dueDateFormatted}</p>
+                        </div>
+                        <div className="sandbox-rubric-confirmation-summary">
+                            <h3 className="sandbox-rubric-confirmation-label">Instructions:</h3>
+                            <p className="sandbox-rubric-confirmation-value">{instructions}</p>
+                        </div>
+                        <div className="sandbox-rubric-confirmation-summary">
+                            <h3 className="sandbox-rubric-confirmation-label">Resources:</h3>
+                            <p className="sandbox-rubric-confirmation-value">{numResources} attached resources.</p>
+                        </div>
+                        <div className="sandbox-rubric-confirmation-summary">
+                            <h3 className="sandbox-rubric-confirmation-label">Groups:</h3>
+                            <p className="sandbox-rubric-confirmation-value">{numGroups} groups.</p>
+                        </div>
+                        <div className="sandbox-rubric-confirmation-summary">
+                            <h3 className="sandbox-rubric-confirmation-label">Rubric:</h3>
+                            <p className="sandbox-rubric-confirmation-value">{critList.length} criteria, worth {totalPoints} points.</p>
+                        </div>
+                        <div className="sandbox-rubric-confirmation-navigation">
+                            <button 
+                            className="sandbox-confirmation-navigation-button sandbox-rubric-confirmation-back"
+                            onClick={() => setShowConfirmationModal(false)}>
+                                Go Back to Edit
+                            </button>
+                            <button 
+                            className="sandbox-confirmation-navigation-button sandbox-rubric-confirmation-complete"
+                            onClick={() => {
+                                setShowConfirmationModal(false);
+                                onNext && onNext({rubric: critList, dueDate: dueDateState});
+                            }}>Complete Sandbox Experience</button>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

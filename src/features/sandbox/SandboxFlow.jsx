@@ -74,13 +74,15 @@ export default function SandboxFlow() {
       {/* Rubric - Configure grading criteria */}
       {screen === "rubric" && (
         <SandboxRubric
+          project={setupData}
+          groups={groups}
           rubric={setupData.rubric}
           dueDate={setupData.dueDate}
           onPrevious={() => setScreen("groups")}
           onNext={(updatedRubric) => {
             setSetupData((previous) => ({
               ...previous,
-              rubric: updatedRubric,
+              rubric: updatedRubric
             }));
             setScreen("success");
           }}

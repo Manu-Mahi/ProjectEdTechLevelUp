@@ -483,7 +483,7 @@ const handleContinue = () => {
               className="sandbox-back-button"
               onClick={handleBack}
             >
-              Back
+              Return to Sandbox Dashboard
             </button>
 
             <button
@@ -617,21 +617,21 @@ const handleContinue = () => {
                   {improvedInstructions}
                 </div>
 
-                <button
-                  type="button"
-                  className="sandbox-ai-primary-button"
-                  onClick={handleUseSuggestion}
-                >
-                  Use Improved Instructions
-                </button>
+                  <button
+                    type="button"
+                    className="sandbox-ai-primary-button"
+                    onClick={handleUseSuggestion}
+                  >
+                    Use Improved Instructions
+                  </button>
 
-                <button
-                  type="button"
-                  className="sandbox-ai-secondary-button"
-                  onClick={handleKeepOriginal}
-                >
-                  Keep Original Instructions
-                </button>
+                  <button
+                    type="button"
+                    className="sandbox-ai-secondary-button"
+                    onClick={handleKeepOriginal}
+                  >
+                    Keep Original Instructions
+                  </button>
               </div>
             )}
           </section>
