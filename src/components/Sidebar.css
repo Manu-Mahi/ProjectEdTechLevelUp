@@ -1,11 +1,14 @@
 /* Sidebar overall styling: white background, fixed width, full height */
 .sidebar {
     width: 240px;
-    height: 100vh;
+    min-width: 240px;
+    min-height:100vh;
+    height: auto;
     background-color: #202344;
     display: flex;
     flex-direction: column;
     padding-top: 105px;
+    flex-shrink: 0;
 }
 
 /* Individual sidebar item styling: padding for visual separation, cursor change on hover, transition effect */

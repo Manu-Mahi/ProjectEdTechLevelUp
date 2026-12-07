@@ -112,14 +112,13 @@ export default function SandboxSetup({
     initialData.groupName || groupOptions[0] //Example group name - Default
   );
 
-  const [projectTitle, setProjectTitle] = useState(
-    initialData.projectTitle || "Sustainable Campus Initiative" // Example project title - Default
-  );
+ const [projectTitle, setProjectTitle] = useState(
+  initialData.projectTitle || ""
+);
  // Example project instructions - Default
   const [instructions, setInstructions] = useState(
-    initialData.instructions ||
-      "Work in groups to propose a practical solution for a more sustainable campus. Include research, planning, and a final presentation."
-  );
+  initialData.instructions || ""
+);
 // Example resources - Default
   const [resources, setResources] = useState(
     initialData.resources || []
@@ -131,7 +130,9 @@ export default function SandboxSetup({
   const [improvedInstructions, setImprovedInstructions] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
 
-  const [isConfirmed, setIsConfirmed] = useState(false);
+ // Draft notification and required-field validation
+const [saveMessage, setSaveMessage] = useState(false);
+const [errors, setErrors] = useState({});
 
   //Different functions to handle data, upload, navigation and AI suggestions
   const getSetupData = () => ({
@@ -201,34 +202,46 @@ export default function SandboxSetup({
   };
 
   // Handles confirmation
-  const handleConfirm = () => {
-    const data = getSetupData();
+  // Saves the current setup as a draft without navigating away
+const handleSaveDraft = () => {
+  const data = getSetupData();
 
-    if (!projectTitle.trim() || !instructions.trim()) {
-      setStatusMessage("Please complete the project title and instructions.");
-      return;
-    }
+  if (onConfirm) {
+    onConfirm(data);
+  }
 
-    setIsConfirmed(true);
-    setStatusMessage("Your project setup details are confirmed.");
+  setSaveMessage(true);
 
-    if (onConfirm) {
-      onConfirm(data);
-    }
-  };
+  setTimeout(() => {
+    setSaveMessage(false);
+  }, 3000);
+};
 
-  const handleContinue = () => {
-    if (!projectTitle.trim() || !instructions.trim()) {
-      setStatusMessage("Please complete the project title and instructions.");
-      return;
-    }
+  // Validates required fields before moving to Groups
+const handleContinue = () => {
+  const newErrors = {};
 
-    if (onNext) {
-      onNext(getSetupData());
-    } else {
-      setStatusMessage("Your setup details are ready for the Groups page.");
-    }
-  };
+  if (!projectTitle.trim()) {
+    newErrors.projectTitle = "Project title is required.";
+  }
+
+  if (!instructions.trim()) {
+    newErrors.instructions = "Project instructions are required.";
+  }
+
+  setErrors(newErrors);
+
+  // Stop navigation if any required field is empty
+  if (Object.keys(newErrors).length > 0) {
+    return;
+  }
+
+  if (onNext) {
+    onNext(getSetupData());
+  } else {
+    setStatusMessage("Your setup details are ready for the Groups page.");
+  }
+};
 
     // Goes back to the previous page.
   const handleBack = () => {
@@ -237,32 +250,64 @@ export default function SandboxSetup({
 
   // JSX structure for the Sandbox Setup page, including form fields, buttons, and modals for AI Help.
   return (
-    <div className="sandbox-setup-page">
-      <div className="sandbox-setup-header">
+  <div className="sandbox-setup-page">
+
+    {/* Draft saved success notification */}
+    {saveMessage && (
+      <div
+        className="sandbox-toast"
+        role="status"
+        aria-live="polite"
+      >
+        <span className="sandbox-toast-icon">
+          <span>✓</span>
+        </span>
+
+        <div className="sandbox-toast-content">
+          <strong>Draft saved successfully!</strong>
+          <small>Your changes have been saved.</small>
+        </div>
+
+       <button
+  type="button"
+  className="sandbox-toast-close"
+  aria-label="Close notification"
+  onClick={() => setSaveMessage(false)}
+>
+  ×
+</button>
+      </div>
+    )}
+
+    <div className="sandbox-setup-header">
         <div className="sandbox-heading-content">
           <div className="sandbox-heading-icon">👥</div>
 
           <div>
             <div className="sandbox-title-row">
-              <h1>Sandbox Setup</h1>
-              <InfoTooltip text="Set up your group project instructions and upload any resources students may need." />
-            </div>
+  <h1>Sandbox Setup</h1>
+
+    {initialData.draftSaved && (
+      <span className="sandbox-draft-status">
+        Draft
+      </span>
+    )}
+
+  <InfoTooltip text="Set up your group project instructions and upload any resources students may need." />
+</div>
 
             <p>
               Set up instructions and resources for your group project.
             </p>
           </div>
         </div>
-
-        <button
-          className={`sandbox-confirm-button ${
-            isConfirmed ? "confirmed" : ""
-          }`}
-          onClick={handleConfirm}
-          type="button"
-        >
-          {isConfirmed ? "Saved ✓" : "Save Draft"}
-        </button>
+          <button
+            className="sandbox-confirm-button"
+            onClick={handleSaveDraft}
+            type="button"
+          >
+            Save Draft
+          </button>
       </div>
 
       <div className="sandbox-selection-row">
@@ -271,10 +316,9 @@ export default function SandboxSetup({
           <select
             id="sandbox-class"
             value={selectedClass}
-            onChange={(event) => {
-              setSelectedClass(event.target.value);
-              setIsConfirmed(false);
-            }}
+           onChange={(event) => {
+            setSelectedClass(event.target.value);
+          }}
           >
             {classOptions.map((className) => (
               <option key={className} value={className}>
@@ -291,7 +335,7 @@ export default function SandboxSetup({
             value={selectedGroup}
             onChange={(event) => {
               setSelectedGroup(event.target.value);
-              setIsConfirmed(false);
+      
             }}
           >
             {groupOptions.map((groupName) => (
@@ -311,38 +355,74 @@ export default function SandboxSetup({
 
         <div className="sandbox-form-field">
           <div className="sandbox-label-row">
-            <label htmlFor="sandbox-project-title">Project Title</label>
+           <label htmlFor="sandbox-project-title">
+  Project Title <span className="sandbox-required">*</span>
+</label>
             <InfoTooltip text="Give your group project a clear title that describes its topic." />
           </div>
 
-          <input
-            id="sandbox-project-title"
-            type="text"
-            value={projectTitle}
-            placeholder="Enter project title"
-            onChange={(event) => {
-              setProjectTitle(event.target.value);
-              setIsConfirmed(false);
-            }}
-          />
+         <input
+  id="sandbox-project-title"
+  type="text"
+  value={projectTitle}
+  placeholder="Enter project title"
+  required
+  aria-invalid={!!errors.projectTitle}
+  aria-describedby={
+    errors.projectTitle ? "sandbox-title-error" : undefined
+  }
+  onChange={(event) => {
+    setProjectTitle(event.target.value);
+
+    setErrors((previous) => ({
+      ...previous,
+      projectTitle: "",
+    }));
+  }}
+/>
+
+{errors.projectTitle && (
+  <p id="sandbox-title-error" className="sandbox-field-error">
+    {errors.projectTitle}
+  </p>
+)}
         </div>
 
         <div className="sandbox-form-field">
           <div className="sandbox-label-row">
-            <label htmlFor="sandbox-instructions">Instructions</label>
+           <label htmlFor="sandbox-instructions">
+              Instructions <span className="sandbox-required">*</span>
+            </label>
             <InfoTooltip text="Write the instructions students should follow to complete this group project. You can optionally use AI Help to improve your wording." />
           </div>
+<textarea
+  id="sandbox-instructions"
+  value={instructions}
+  placeholder="Enter the instructions for your group project..."
+  required
+  aria-invalid={!!errors.instructions}
+  aria-describedby={
+    errors.instructions ? "sandbox-instructions-error" : undefined
+  }
+  onChange={(event) => {
+    setInstructions(event.target.value);
 
-          <textarea
-            id="sandbox-instructions"
-            value={instructions}
-            placeholder="Enter the instructions for your group project..."
-            onChange={(event) => {
-              setInstructions(event.target.value);
-              setIsConfirmed(false);
-            }}
-            rows={5}
-          />
+    setErrors((previous) => ({
+      ...previous,
+      instructions: "",
+    }));
+  }}
+  rows={5}
+/>
+
+{errors.instructions && (
+  <p
+    id="sandbox-instructions-error"
+    className="sandbox-field-error"
+  >
+    {errors.instructions}
+  </p>
+)}
         </div>
 
         <div className="sandbox-resources-section">

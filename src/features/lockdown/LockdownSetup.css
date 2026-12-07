@@ -62,33 +62,6 @@
   color: #62627D;
 }
 
-
-/* Styling for the Preview button. */
-.lockdown-setup__preview {
-  border: none;
-  border-radius: 9px;
-  padding: 11px 20px;
-  background: #5559A6;
-  color: #FFFFFF;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-
-  /* Places the preview icon and text next to each other. */
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  /* Smoothly changes the background when hovered over. */
-  transition: background 0.2s ease;
-}
-
-/* Darkens Preview button to show hover effect */
-.lockdown-setup__preview:hover {
-  background: #414582;
-}
-
-
 /* =========================================
    CONTENT AND COURSE DROPDOWN
 ========================================= */
@@ -626,4 +599,129 @@
 .lockdown-setup__tooltip-text--below {
   bottom: auto;
   top: 135%;
+}
+
+/* Top page action buttons */
+.lockdown-setup__page-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Save Draft - outlined purple */
+.lockdown-setup__save-draft {
+  background: #FFFFFF;
+  color: #5559A6;
+  border: 1px solid #5559A6;
+  border-radius: 9px;
+  padding: 11px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lockdown-setup__save-draft:hover {
+  background: #E5E2F8;
+}
+
+/* Preview - filled purple */
+.lockdown-setup__preview {
+  background: #5559A6;
+  color: #FFFFFF;
+  border: 1px solid #5559A6;
+  border-radius: 9px;
+  padding: 11px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lockdown-setup__preview:hover {
+  background: #414582;
+}
+
+/* Draft badge */
+.lockdown-setup__draft-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #E5E2F8;
+  color: #5559A6;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Draft saved notification */
+.lockdown-setup__toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 360px;
+  padding: 18px 20px;
+  background: #F0EEFC;
+  border: 1px solid #5559A6;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  color: #414582;
+  animation: lockdown-toast-appear 0.25s ease-out;
+}
+
+.lockdown-setup__toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background: #267A4B;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.lockdown-setup__toast-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.lockdown-setup__toast-content strong {
+  color: #414582;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lockdown-setup__toast-content small {
+  color: #414582;
+  font-size: 13px;
+}
+
+.lockdown-setup__toast-close {
+  color: #5559A6;
+  font-size: 22px;
+  line-height: 1;
+  border: none;
+background: transparent;
+padding: 0;
+cursor: pointer;
+}
+
+@keyframes lockdown-toast-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

@@ -11,7 +11,13 @@ export default function AdaptiveFlow() {
   // Tracking the current screen, selected exam and saved draft
   const [screen, setScreen] = useState("dashboard");
   const [exam, setExam] = useState("");
-  const [draft, setDraft] = useState(null);
+  const [draft, setDraft] = useState(() => {
+  try {
+    return JSON.parse(localStorage.getItem("adaptiveAssessmentDraft"));
+  } catch {
+    return null;
+  }
+});
 
   // Get the selected course
   const course = draft?.course || (
@@ -23,6 +29,7 @@ export default function AdaptiveFlow() {
     ...q,
     text: q.question,
     difficulty: q.difficulty === "Difficult" ? "Hard" : q.difficulty,
+    points: draft?.points?.[course]?.[q.difficulty],  
   }));
 
   // Save changes made in the preview
@@ -49,19 +56,32 @@ export default function AdaptiveFlow() {
           }}
         />
       )}
-
-      {/*Editor to manage questions & save drafts*/}
-      {screen === "editor" && (
-        <>
-          <QuestionEditor
+{/*Editor to manage questions & save drafts*/}
+{screen === "editor" && (
+  <>
+    {/* Allows users to edit, save draft, preview and publish questions */}
+    <QuestionEditor
             key={exam}
             initialCourse={course}
             initialQuestions={draft?.questions}
-            onSaveDraft={setDraft}
+           onSaveDraft={(data) => {
+              const savedDraft = {
+                ...data,
+                draftSaved: true,
+              };
+
+              localStorage.setItem(
+                "adaptiveAssessmentDraft",
+                JSON.stringify(savedDraft)
+              );
+
+              setDraft(savedDraft);
+            }}
             onPreview={(data) => {
               setDraft(data);
               setScreen("preview");
             }}
+            
           />
 
           <button onClick={() => setScreen("dashboard")}>

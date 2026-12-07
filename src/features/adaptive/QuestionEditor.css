@@ -120,13 +120,6 @@
   background: #414582;
 }
 
-.qe-save-message {
-  margin: -12px 0 18px;
-  color: #347A55;
-  font-size: 14px;
-  font-weight: 600;
-}
-
 /* Course dropdown */
 .qe-course-row {
   margin-bottom: 25px;
@@ -624,9 +617,212 @@
 }
 
 /* Keep heading on the left and both buttons on the right */
+/* Keep the heading on the left and all three buttons on the right */
 .qe-header {
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    align-items: center;
-    column-gap: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Keeps all three action buttons together */
+.qe-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Draft status label */
+.qe-draft-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #E5E2F8;
+  color: #5559A6;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/*styling for header action buttons */
+.qe-header-actions button {
+  padding: 11px 18px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+/* Save Draft and Preview buttons */
+
+/* Save Draft button - outlined purple */
+.qe-save-draft-button {
+  background: #FFFFFF;
+  color: #5559A6;
+  border: 1px solid #5559A6;
+}
+
+.qe-save-draft-button:hover {
+  background: #E5E2F8;
+}
+
+/* Preview button - filled purple */
+.qe-preview-button {
+  background: #5559A6;
+  color: #FFFFFF;
+  border: 1px solid #5559A6;
+}
+
+.qe-preview-button:hover {
+  background: #414582;
+}
+
+/* Publish button */
+.qe-publish-button {
+  border: 1px solid #5559A6;
+  background: #5559A6;
+  color: #FFFFFF;
+}
+
+.qe-publish-button:hover {
+  background: #414582;
+}
+
+/* Responsive header buttons */
+@media (max-width: 600px) {
+  .qe-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .qe-header-actions button {
+    flex: 1;
+  }
+}
+
+/* Draft saved notification */
+.qe-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 360px;
+  padding: 18px 20px;
+  background: #F0EEFC;
+  border: 1px solid #5559A6;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  color: #414582;
+  animation: qe-toast-appear 0.25s ease-out;
+}
+
+.qe-toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background: #267A4B;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.qe-toast-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.qe-toast-content strong {
+  color: #414582;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.qe-toast-content small {
+  color: #414582;
+  font-size: 13px;
+}
+
+.qe-toast-close {
+  color: #5559A6;
+  font-size: 22px;
+  line-height: 1;
+  border: none;
+background: transparent;
+padding: 0;
+cursor: pointer;
+}
+
+@keyframes qe-toast-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}/* Selected choice in the add-question popup */
+.qe-choice-card.qe-choice-card--selected,
+.qe-choice-card.qe-choice-card--selected:hover {
+  border-color: #5559A6;
+  background: #E5E2F8;
+  box-shadow: 0 0 0 2px #5559A6;
+}
+
+/* Disabled Continue should not darken on hover */
+.qe-primary-button:disabled:hover {
+  background: #5559A6;
+}
+
+/* Saved confirmation under each points box (space is always reserved so nothing jumps) */
+.qe-points-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  margin: -4px 0 0;
+}
+
+/* Fades in, stays, then fades out the same way (runs for the 4.5 seconds) */
+.qe-points-status-pill {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #E3F1E9;
+  color: #347A55;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  animation: qe-pill-life 4.5s ease-out forwards;
+}
+
+@keyframes qe-pill-life {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  5.5% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  94.5% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }

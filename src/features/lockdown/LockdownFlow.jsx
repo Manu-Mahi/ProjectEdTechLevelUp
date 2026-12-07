@@ -8,19 +8,40 @@ import LockdownPreview from "./LockdownPreview";
 
 
 // Initial material and their lock settings
+// Initial material and their lock settings
 const initialMaterials = [
   { id: 1, name: "Reading 1", locked: true, showInMaterials: true },
   { id: 2, name: "Reading 2", locked: false, showInMaterials: true },
-  { id: 3, name: "Lecture 1", locked: true, showInMaterials: true },
+  { id: 3, name: "Module 1", locked: true, showInMaterials: true },
 ];
-
+const getSavedLockdownDraft = () => {
+  try {
+    return JSON.parse(localStorage.getItem("lockdownDraft")) || null;
+  } catch {
+    return null;
+  }
+};
 export default function LockdownFlow() {
   // Keeping track if the current screen and lockdown settings
   const [screen, setScreen] = useState("dashboard");
-  const [exam, setExam] = useState("Biology Exam 1");
-  const [course, setCourse] = useState("BIO 4321.01");
-  const [materials, setMaterials] = useState(initialMaterials);
+const [exam, setExam] = useState(
+  () => getSavedLockdownDraft()?.exam || "Biology Exam 1"
+);
+
+const [course, setCourse] = useState(
+  () => getSavedLockdownDraft()?.course || "BIO 4321.01"
+);
+
+const [materials, setMaterials] = useState(() => {
+  const saved = getSavedLockdownDraft();
+
+  return saved?.course === "BIO 4321.01"
+    ? saved.materials
+    : initialMaterials;
+});
   const [confirmed, setConfirmed] = useState(false);
+  const [draft, setDraft] = useState(getSavedLockdownDraft);
+  const [previewMaterials, setPreviewMaterials] = useState(initialMaterials);
   
   // Switching materials between locked and unlocked
   const toggleLock = (id) => {
@@ -57,29 +78,49 @@ export default function LockdownFlow() {
     );
   }
   
-  // Setup - Choose which materials to lock
+  // setup to Choose which materials to lock
   if (screen === "setup") {
-    return (
-      <LockdownSetup
-        initialCourse={course}
-        materials={materials}
-        onToggleLock={toggleLock}
-        onUploadMaterial={addMaterial}
-        onAddExistingMaterial={addMaterial}
-        onPreview={() => {
-          setConfirmed(false);
-          setScreen("preview");
-        }}
-      />
-    );
+  return (
+   <LockdownSetup
+      initialCourse={draft?.course || course}
+      initialDraft={draft}
+      materials={materials}
+      onToggleLock={toggleLock}
+      onUploadMaterial={addMaterial}
+      onAddExistingMaterial={addMaterial}
+
+  onSaveDraft={(data) => {
+  const savedData = {
+    ...data,
+    exam,
+    draftSaved: true,
+  };
+
+  localStorage.setItem("lockdownDraft", JSON.stringify(savedData));
+
+  setDraft(savedData);
+  setCourse(data.course);
+
+  if (data.course === "BIO 4321.01") {
+    setMaterials(data.materials);
   }
+}}
+              onPreview={(data) => {
+        setPreviewMaterials(data.materials);
+        setCourse(data.course);
+        setConfirmed(false);
+        setScreen("preview");
+      }}
+    />
+  );
+}
 
 
-  // Preview - Review and confirm selected settings
+  // Preview 
  if (screen === "preview") {
   return (
-    <LockdownPreview
-      materials={materials}
+   <LockdownPreview
+      materials={previewMaterials}
       confirmed={confirmed}
       onBack={() => {
         setConfirmed(false);

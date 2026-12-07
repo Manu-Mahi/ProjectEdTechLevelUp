@@ -209,3 +209,65 @@
   .question-preview-button--primary:hover {
     background: #7774c5;
   }
+
+    .question-preview-points {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.2rem 0.8rem;
+    border: 1px solid #e5e2f8;
+    border-radius: 999px;
+    background: #faf9fd;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #202344;
+  }
+
+  .question-preview-source--missing {
+    background: #f6e0e3;
+    color: #a84451;
+  }
+
+  .question-preview-question--incomplete {
+    border-color: #d6b5d0;
+    background: #fbf0f2;
+  }
+
+  .question-preview-question-text--missing {
+    font-style: italic;
+    color: #a84451;
+  }
+
+  .question-preview-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 2px solid #e5e2f8;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #202344;
+  }
+
+  .question-preview-warning {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #d6b5d0;
+    border-radius: 12px;
+    background: #eadce8;
+    font-size: 0.95rem;
+    color: #a84451;
+  }
+  .question-preview-warning ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+    color: #25253a;
+  }
+
+  .question-preview-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .question-preview-button--primary:disabled:hover {
+    background: #5559a6;
+  }

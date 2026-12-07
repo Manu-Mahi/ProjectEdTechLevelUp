@@ -51,9 +51,10 @@ function Sidebar({activeSection, onNavigate}) {
                 <Link to="/sandbox">Sandbox</Link>
             </div>
 
-            <div className="sidebar-profile">
+            <div className="sidebar-profile"
+                onClick={() => onNavigate("profile")}>
                 <img src={profilePic} 
-                alt="Profile" 
+                alt="Profile icon is a light purple circle with a dark purple silhouette of a person in the center" 
                 className="sidebar-profile-icon"
                  />
             </div>

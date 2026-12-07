@@ -4,15 +4,17 @@ import { useState } from "react";
 import "./LockdownSetup.css"; // CSS file imported for styling(colors, fonts, layout, etc.)
 const COURSES = ["BIO 4321.01", "CHEM 4321.01"];
 function LockdownSetup({
-   initialCourse = "BIO 4321.01",
-  materials = [],     //Materials in the selected course
+  initialCourse = "BIO 4321.01",
+  initialDraft = null,
+  materials = [],
  availableMaterials = [
   { id: "existing-reading-3", name: "Reading 3" }, //examples of exisitng materials that professors can choose from
   { id: "existing-lecture-4", name: "Lecture 4" },
   { id: "existing-reading-4", name: "Reading 4" },
 ],
-  onToggleLock,     //Func for locking/unlocking materials
-  onPreview,        //Func for previewing the lockdown setup
+    onToggleLock,
+  onSaveDraft,
+  onPreview,
   onUploadMaterial, //Func for uploading new materials
   onAddExistingMaterial, //Func for adding existing materials to the course
 }) 
@@ -20,17 +22,32 @@ function LockdownSetup({
 {
 
   const [selectedCourse, setSelectedCourse] = useState(
-  COURSES.includes(initialCourse) ? initialCourse : COURSES[0]
+  COURSES.includes(initialDraft?.course)
+    ? initialDraft.course
+    : COURSES.includes(initialCourse)
+      ? initialCourse
+      : COURSES[0]
 );
 
+// Tracks whether the professor has saved a draft.
+const [isDraftSaved, setIsDraftSaved] = useState(
+  Boolean(initialDraft?.draftSaved)
+);
+
+// Displays the save confirmation message.
+const [saveMessage, setSaveMessage] = useState("");
 
   // Stores the Chemistry course materials.
   // All three materials start as locked.
-  const [chemMaterials, setChemMaterials] = useState([
-    { id: "chem-lecture-1", name: "Lecture 1", isLocked: true },
-    { id: "chem-lecture-2", name: "Lecture 2", isLocked: true },
-    { id: "chem-formula-sheet", name: "Formula Sheet", isLocked: true },
-  ]);
+  const [chemMaterials, setChemMaterials] = useState(
+  initialDraft?.course === "CHEM 4321.01"
+    ? initialDraft.materials
+    : [
+        { id: "chem-lecture-1", name: "Lecture 1", isLocked: true },
+        { id: "chem-lecture-2", name: "Lecture 2", isLocked: true },
+        { id: "chem-formula-sheet", name: "Formula Sheet", isLocked: true },
+      ]
+);
 
   // Controls whether the Add Material section is visible.
 const [showAddMaterial, setShowAddMaterial] = useState(false);
@@ -73,6 +90,32 @@ const selectedMaterials = [
   ...additionalMaterials,
 ];
 
+// Collects the current course and material settings.
+const getSetupData = () => ({
+  course: selectedCourse,
+  materials: selectedMaterials.map((material) => ({
+    ...material,
+    file:
+      typeof File !== "undefined" && material.file instanceof File
+        ? {
+            name: material.file.name,
+            size: material.file.size,
+            type: material.file.type,
+            lastModified: material.file.lastModified,
+          }
+        : material.file,
+  })),
+});
+
+// Saves the current setup as a draft.
+const handleSaveDraft = () => {
+  onSaveDraft?.(getSetupData());
+
+  setIsDraftSaved(true);
+  setSaveMessage("Draft saved successfully!");
+
+  setTimeout(() => setSaveMessage(""), 3000);
+};
   // Creates a list containing only the locked materials.
   // This is used to calculate the locked materials count.
   const lockedMaterials = selectedMaterials.filter(isLocked);
@@ -204,6 +247,11 @@ const handleToggleLock = (material) => {
           <div>
       <div className="lockdown-setup__title-row lockdown-setup__title-row--page">
         <h1>Lockdown Setup</h1>
+        {isDraftSaved && (
+          <span className="lockdown-setup__draft-status">
+            Draft
+          </span>
+        )}
 
         <div className="lockdown-setup__tooltip">
           <span
@@ -228,17 +276,50 @@ const handleToggleLock = (material) => {
         </div>
 
         {/* Clicking this button calls the onPreview function */}
-        <button
-          type="button"
-          className="lockdown-setup__preview"
-          onClick={onPreview}
-        >
-          <span>◉</span>
-          Preview
-        </button>
+      <div className="lockdown-setup__page-actions">
+  <button
+    type="button"
+    className="lockdown-setup__save-draft"
+    onClick={handleSaveDraft}
+  >
+    Save Draft
+  </button>
+
+  <button
+    type="button"
+    className="lockdown-setup__preview"
+    onClick={() => onPreview?.(getSetupData())}
+  >
+  
+    Preview Before Publishing →
+  </button>
+</div>
 
       </header>
 
+{saveMessage && (
+  <div
+    className="lockdown-setup__toast"
+    role="status"
+    aria-live="polite"
+  >
+    <span className="lockdown-setup__toast-icon">✓</span>
+
+    <div className="lockdown-setup__toast-content">
+      <strong>Draft saved successfully!</strong>
+      <small>Your changes have been saved.</small>
+    </div>
+
+    <button
+      type="button"
+      className="lockdown-setup__toast-close"
+      aria-label="Close notification"
+      onClick={() => setSaveMessage("")}
+    >
+      ×
+    </button>
+  </div>
+)}
 
       {/* =====================================
           COURSE SELECTOR AND MATERIALS

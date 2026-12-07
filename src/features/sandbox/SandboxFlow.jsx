@@ -10,7 +10,15 @@ import SandboxSuccess from "./SandboxSuccess";
 export default function SandboxFlow() {
   // Track the current screen and project details
   const [screen, setScreen] = useState("dashboard");
-  const [setupData, setSetupData] = useState({});
+
+  const [setupData, setSetupData] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("sandboxSetupDraft")) || {};
+    } catch {
+      return {};
+    }
+  });
+
   const [groups, setGroups] = useState(null);
 
   return (
@@ -27,12 +35,28 @@ export default function SandboxFlow() {
         <SandboxSetup
           initialData={setupData}
           onBack={() => setScreen("dashboard")}
-          onConfirm={setSetupData}
-          onNext={(data) => {
-            setSetupData(data);
+        onConfirm={(data) => {
+            const savedData = {
+              ...data,
+              draftSaved: true,
+              resources: (data.resources || []).map((file) => ({
+                name: file.name,
+                size: file.size,
+                type: file.type,
+                lastModified: file.lastModified,
+              })),
+            };
+
+            localStorage.setItem("sandboxSetupDraft", JSON.stringify(savedData));
+            setSetupData(savedData);
+          }}onNext={(data) => {
+            setSetupData((previous) => ({
+              ...data,
+              draftSaved: previous.draftSaved || false,
+            }));
             setScreen("groups");
           }}
-        />
+                  />
       )}
 
       {/* Groups - Create and manage groups */}
@@ -70,10 +94,11 @@ export default function SandboxFlow() {
         <SandboxSuccess
           templateType="Group Projects"
           onReturnToDash={() => {
-            setSetupData({});
-            setGroups(null);
-            setScreen("dashboard");
-          }}
+          setSetupData({});
+          localStorage.removeItem("sandboxSetupDraft");
+          setGroups(null);
+          setScreen("dashboard");
+        }}
         />
       )}
     </>

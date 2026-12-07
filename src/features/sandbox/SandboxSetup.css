@@ -789,3 +789,128 @@
     transform: translate(0, 0);
   }
 }
+
+/* =========================================
+   REQUIRED FIELD VALIDATION
+========================================= */
+
+/* Red asterisk beside required field labels */
+.sandbox-required {
+  color: #D14343;
+  font-weight: 700;
+}
+
+/* Error message displayed below an empty required field */
+.sandbox-field-error {
+  margin: -3px 0 0;
+  color: #D14343;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Red border when a required field is empty */
+.sandbox-form-field input[aria-invalid="true"],
+.sandbox-form-field textarea[aria-invalid="true"] {
+  border-color: #D14343;
+  box-shadow: 0 0 0 2px rgba(209, 67, 67, 0.08);
+}
+
+/* =========================================
+   DRAFT SAVED NOTIFICATION
+========================================= */
+
+.sandbox-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 360px;
+  padding: 18px 20px;
+  background: #F0EEFC;
+  border: 1px solid #5559A6;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  color: #414582;
+  animation: sandbox-toast-appear 0.25s ease-out;
+}
+
+.sandbox-toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background: #267A4B;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.sandbox-toast-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.sandbox-toast-content strong {
+  color: #414582;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sandbox-toast-content small {
+  color: #414582;
+  font-size: 13px;
+}
+
+.sandbox-toast-close {
+  color: #5559A6;
+  font-size: 22px;
+  line-height: 1;
+  border: none;
+background: transparent;
+padding: 0;
+cursor: pointer;
+}
+
+@keyframes sandbox-toast-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile notification positioning */
+@media (max-width: 600px) {
+  .sandbox-toast {
+    top: 16px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+}
+
+/* Draft status badge */
+.sandbox-draft-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border: 1px solid #D6D1EE;
+  border-radius: 20px;
+  background: #F0EEFC;
+  color: #5559A6;
+  font-size: 13px;
+  font-weight: 600;
+}
+

@@ -68,3 +68,10 @@ h3 {
 a {
   color: inherit;
 }
+
+/* Zoom fix */
+@media (min-width: 769px) and (max-width: 1600px) {
+  #root {
+    zoom: 0.65;
+  }
+}
