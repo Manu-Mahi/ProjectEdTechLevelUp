@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 
-import "./lockdownSetup.css"; // CSS file imported for styling(colors, fonts, layout, etc.)
+import "./LockdownSetup.css"; // CSS file imported for styling(colors, fonts, layout, etc.)
 const COURSES = ["BIO 4321.01", "CHEM 4321.01"];
 function LockdownSetup({
    initialCourse = "BIO 4321.01",
