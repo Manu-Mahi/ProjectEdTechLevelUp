@@ -6,7 +6,6 @@ const COURSES = ["BIO 4321.01", "CHEM 4321.01"];
 function LockdownSetup({
   initialCourse = "BIO 4321.01",
   initialDraft = null,
-  onBack,
   materials = [],
  availableMaterials = [
   { id: "existing-reading-3", name: "Reading 3" }, //examples of exisitng materials that professors can choose from
@@ -277,7 +276,7 @@ const handleToggleLock = (material) => {
         </div>
 
         {/* Clicking this button calls the onPreview function */}
-     <div className="lockdown-setup__page-actions">
+      <div className="lockdown-setup__page-actions">
   <button
     type="button"
     className="lockdown-setup__save-draft"
@@ -285,7 +284,17 @@ const handleToggleLock = (material) => {
   >
     Save Draft
   </button>
+
+  <button
+    type="button"
+    className="lockdown-setup__preview"
+    onClick={() => onPreview?.(getSetupData())}
+  >
+  
+    Preview Before Publishing →
+  </button>
 </div>
+
       </header>
 
 {saveMessage && (
@@ -626,28 +635,7 @@ const handleToggleLock = (material) => {
 
           </div>
 
-              </section>
-
-       <div className="lockdown-setup__bottom-actions">
-
-  <button
-    type="button"
-    className="lockdown-setup__previous"
-    onClick={onBack}
-  >
-    Previous
-  </button>
-
-  <button
-    type="button"
-    className="lockdown-setup__preview"
-    onClick={() => onPreview?.(getSetupData())}
-  >
-    Preview Before Publishing →
-  </button>
-
-</div>
-
+        </section>
       </section>
 
     </main>

@@ -63,24 +63,21 @@ function LockdownPreview({ materials, onBack, onPublish }) {
         ))}
       </ul>
 
-     <div className="lockdown-preview__actions">
-  <button
-    type="button"
-    className="lockdown-preview__btn"
-    onClick={onBack}
-  >
-    Previous
-  </button>
+      <div className="lockdown-preview__actions">
+        <button type="button" className="lockdown-preview__btn" onClick={onBack}>
+          Go Back
+        </button>
 
-  <button
-    type="button"
-    className="lockdown-preview__btn lockdown-preview__btn--primary"
-    onClick={onPublish}
-  >
-    Publish
-  </button>
-</div>
+        <button
+          type="button"
+          className="lockdown-preview__btn lockdown-preview__btn--primary"
+          onClick={onPublish}
+        >
+          Publish Settings
+        </button>
+      </div>
     </div>
   );
 }
+
 export default LockdownPreview;

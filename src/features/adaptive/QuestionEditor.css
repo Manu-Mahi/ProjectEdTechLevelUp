@@ -808,45 +808,21 @@ cursor: pointer;
   animation: qe-pill-life 4.5s ease-out forwards;
 }
 
-/* Bottom navigation buttons - match Lockdown Setup */
-.qe-bottom-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: 22px;
-}
-
-.qe-previous-button {
-  padding: 11px 22px;
-  border: 1px solid #5559A6;
-  border-radius: 8px;
-  background: #FFFFFF;
-  color: #5559A6;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.qe-previous-button:hover {
-  background: #E5E2F8;
-}
-
-.qe-preview-button {
-  padding: 11px 22px;
-  border: 1px solid #5559A6;
-  border-radius: 8px;
-  background: #5559A6;
-  color: #FFFFFF;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.qe-preview-button:hover {
-  background: #414582;
+@keyframes qe-pill-life {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  5.5% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  94.5% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }

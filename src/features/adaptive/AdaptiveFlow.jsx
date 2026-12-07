@@ -60,31 +60,32 @@ export default function AdaptiveFlow() {
   <>
     {/* Allows users to edit, save draft, preview and publish questions */}
     <QuestionEditor
-          key={exam}
-          initialCourse={course}
-          initialQuestions={draft?.questions}
-          initialPoints={draft?.points}
-          onBack={() => setScreen("dashboard")}
-          onSaveDraft={(data) => {
-            const savedDraft = {
-              ...data,
-              draftSaved: true,
-            };
+            key={exam}
+            initialCourse={course}
+            initialQuestions={draft?.questions}
+           onSaveDraft={(data) => {
+              const savedDraft = {
+                ...data,
+                draftSaved: true,
+              };
 
-            localStorage.setItem(
-              "adaptiveAssessmentDraft",
-              JSON.stringify(savedDraft)
-            );
+              localStorage.setItem(
+                "adaptiveAssessmentDraft",
+                JSON.stringify(savedDraft)
+              );
 
-            setDraft(savedDraft);
-          }}
-          onPreview={(data) => {
-            setDraft(data);
-            setScreen("preview");
-          }}
-        />
+              setDraft(savedDraft);
+            }}
+            onPreview={(data) => {
+              setDraft(data);
+              setScreen("preview");
+            }}
+            
+          />
 
-          
+          <button onClick={() => setScreen("dashboard")}>
+            Back to Dashboard
+          </button>
         </>
       )}
 
@@ -98,15 +99,9 @@ export default function AdaptiveFlow() {
           onEdit={() => setScreen("editor")}
           onSaveDraft={savePreview}
           onPublish={(list) => {
-              const shouldPublish = window.confirm(
-                "Are you sure you want to publish this Adaptive Assessment? Students will be able to access the published assessment."
-              );
-
-              if (shouldPublish) {
-                savePreview(list);
-                setScreen("success");
-              }
-            }}
+            savePreview(list);
+            setScreen("success");
+          }}
         />
       )}
 

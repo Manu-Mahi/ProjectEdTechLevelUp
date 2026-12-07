@@ -61,12 +61,10 @@ const emptyQuestion = {
 };
 
 
-function QuestionEditor({
+function QuestionEditor({ //props for question editor
   onSaveDraft,
   onPreview,
-  onBack,
   initialQuestions,
-  initialPoints,
   initialCourse = "BIO 4321.01",
   dueDate = "10/16",
 }) {
@@ -77,10 +75,7 @@ function QuestionEditor({
     ...(initialQuestions || {}),
   }));
 
-  const [points, setPoints] = useState(() => ({
-    ...startingPoints,
-    ...(initialPoints || {}),
-  }));
+  const [points, setPoints] = useState(startingPoints);
 
   const [showAddOptions, setShowAddOptions] = useState(false);
   const [showQuestionEditor, setShowQuestionEditor] = useState(false);
@@ -314,13 +309,27 @@ function QuestionEditor({
           </div>
         </div>
 
-       <div className="qe-header-actions">
+        <div className="qe-header-actions">
   <button
     type="button"
     className="qe-save-draft-button"
     onClick={handleSaveDraft}
   >
     Save Draft
+  </button>
+
+  <button
+    type="button"
+    className="qe-preview-button"
+    onClick={() =>
+      onPreview({
+        course: selectedCourse,
+        questions,
+        points,
+      })
+    }
+  >
+    Preview Before Publishing →
   </button>
 </div>
       </div>
@@ -458,31 +467,6 @@ function QuestionEditor({
             </button>
           </section>
         ))}
-      </div>
-
-      {/* Bottom navigation buttons */}
-      <div className="qe-bottom-actions">
-        <button
-          type="button"
-          className="qe-previous-button"
-          onClick={onBack}
-        >
-          Previous
-        </button>
-
-        <button
-          type="button"
-          className="qe-preview-button"
-          onClick={() =>
-            onPreview({
-              course: selectedCourse,
-              questions,
-              points,
-            })
-          }
-        >
-          Preview Before Publishing →
-        </button>
       </div>
 
       {/* Choose manual entry or upload */}

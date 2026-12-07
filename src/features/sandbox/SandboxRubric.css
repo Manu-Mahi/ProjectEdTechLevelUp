@@ -195,99 +195,93 @@
     color:#5559a6;
 }
 
-.sandbox-rubric-header {
+.sandbox-rubric-confirmation-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(32, 35, 68, 0.38);
     display: flex;
+    justify-content: center;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 20px;
+    z-index: 1000;
 }
 
-.sandbox-rubric-save {
-    min-width: 155px;
-    padding: 13px 25px;
-    border: 1.5px solid #5559a6;
+.sandbox-rubric-confirmation-modal {
+    text-align: left;
+    background-color: #ffffff;
+    border-left: 8px solid #5559a6;
+    padding: 2rem;
     border-radius: 10px;
-    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(32, 35, 68, 0.08);
+    max-width: 800px;
+    width: 100%;
+}
+
+.sandbox-rubric-confirmation-summary {
+    border: 1px solid #e5e2f8;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: #202344;
+    align-items: center;
+}
+
+.sandbox-rubric-confirmation-label {
+    max-width: 200px;
+    text-align: left;
+    font-weight: 700;
+    margin: 0.5rem;
+    justify-content: middle;
+    
+}
+
+.sandbox-rubric-confirmation-value {
     color: #5559a6;
-    font-size: 16px;
+    max-width: 550px;
+    text-align: left;
+    margin: 0.5rem;
+}
+
+.sandbox-confirmation-navigation-button {
+    padding: 0.4rem 0.9rem;
+    margin: 0.5rem;
+    border: none;
+    border-radius: 20px;
+    font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
 }
 
-.sandbox-rubric-save:hover {
-    background: #e5e2f8;
+.sandbox-rubric-confirmation-back {
+    border: 1px solid #5559a6;
+    color: #5559a6;
+    background: #faf9fd;
 }
 
-.sandbox-rubric-navigation {
+.sandbox-rubric-confirmation-back:hover {
+    background: #5559a6;
+    color: #faf9fd;
+}
+
+.sandbox-rubric-confirmation-complete {
+    background: #5559a6;
+    color: #faf9fd;
+}
+
+.sandbox-rubric-confirmation-complete:hover {
+    background: #202344;
+    color: #faf9fd;
+}
+
+.sandbox-rubric-confirmation-navigation {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: flex-end;
     padding: 0.4rem 0.9rem;
     gap: 1rem;
-    margin-top: 20px;
-}
-
-.sandbox-rubric-back,
-.sandbox-rubric-next {
-    padding: 11px 20px;
-    border-radius: 9px;
-    font-size: 16px;
-    font-weight: 600;
-}
-
-.sandbox-rubric-next {
-    background: #5559a6;
-    color: #ffffff;
-    border: 1px solid #5559a6;
-}
-
-.sandbox-rubric-next:hover {
-    background: #414582;
-}
-
-.sandbox-rubric-toast {
-    position: fixed;
-    top: 24px;
-    right: 24px;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    width: 360px;
-    padding: 18px 20px;
-    background: #f0eefc;
-    border: 1px solid #5559a6;
-    border-radius: 12px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
-    color: #414582;
-}
-
-.sandbox-rubric-toast-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    border-radius: 50%;
-    background: #267a4b;
-    color: white;
-    font-size: 23px;
-    font-weight: 700;
-}
-
-.sandbox-rubric-toast-content {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.sandbox-rubric-toast-close {
-    border: none;
-    background: transparent;
-    color: #5559a6;
-    font-size: 22px;
-    cursor: pointer;
 }
