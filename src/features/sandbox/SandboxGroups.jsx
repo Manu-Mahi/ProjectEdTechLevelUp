@@ -38,6 +38,10 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
   const [showDeletionConfirmation, setShowDeletionConfirmation] = useState(false);
   const [lastRemovedGroup, setLastRemovedGroup] = useState(null);
   const [showUndoNotification, setShowUndoNotification] = useState(false);
+
+  //next stays off until there is a group and every group has someone in it
+  const emptyGroups = list.filter((g) => g.members.length === 0);
+  const canContinue = list.length > 0 && emptyGroups.length === 0;
  
 
   const handleAdd = () => {
@@ -88,7 +92,7 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
     );
   };
  
-  const handleShowAddMemberModal = (groupId) => {
+  const handleShowAddMemberModal = () => {
     setShowAddMemberModal(true);
   };
 
@@ -96,7 +100,7 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
     setShowAddMemberModal(false);
   };
 
-  const handleShowDeletionConfirmation = (groupId) => {
+  const handleShowDeletionConfirmation = () => {
     setShowDeletionConfirmation(true);
   };
 
@@ -115,7 +119,7 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
     setShowUndoNotification(false);
   };
 
-  const handleShowUndoNotification = (group) => {
+  const handleShowUndoNotification = () => {
     setShowUndoNotification(true);
   };
 
@@ -141,7 +145,12 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
           )}
 
           {list.map((group) => (
-            <div key={group.id} className="sandbox-groups-row">
+            <div
+              key={group.id}
+              className={`sandbox-groups-row${
+                group.members.length === 0 ? ' sandbox-groups-row--empty' : ''
+              }`}
+            >
               <div className="sandbox-groups-info">
                 <p className="sandbox-groups-name">{group.name}</p>
 
@@ -173,7 +182,6 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
                     onClick={() => {
                       selectedGroup = group;
                       handleShowAddMemberModal(selectedGroup.id);
-                      println("Selected group: " + selectedGroup.name);
                     }
                   }>
                     Add Participant
@@ -221,6 +229,21 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
         </section>
       </div>
 
+      {/*tells the user why next is off*/}
+      {!canContinue && (
+        <div className="sandbox-groups-validation" role="alert">
+          <strong>Before you continue</strong>
+          <ul>
+            {list.length === 0 && <li>Add at least one group.</li>}
+            {emptyGroups.map((g) => (
+              <li key={g.id}>
+                {g.name} has no participants. Add someone or delete the group.
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {/*nav buttons*/}
       <div className="sandbox-groups-actions">
         <button
@@ -233,7 +256,8 @@ function SandboxGroups({ groups, onPrevious, onNext }) {
         <button
           type="button"
           className="sandbox-groups-button sandbox-groups-button--primary"
-          onClick={() => onNext && onNext(list)}
+          disabled={!canContinue}
+          onClick={() => canContinue && onNext && onNext(list)}
         >
           Next
         </button>
