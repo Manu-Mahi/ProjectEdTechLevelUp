@@ -261,7 +261,7 @@ export default function SandboxSetup({
           onClick={handleConfirm}
           type="button"
         >
-          {isConfirmed ? "Confirmed ✓" : "Confirm"}
+          {isConfirmed ? "Saved ✓" : "Save Draft"}
         </button>
       </div>
 
@@ -403,7 +403,7 @@ export default function SandboxSetup({
               className="sandbox-back-button"
               onClick={handleBack}
             >
-              Back
+              Return to Sandbox Dashboard
             </button>
 
             <button
@@ -537,21 +537,21 @@ export default function SandboxSetup({
                   {improvedInstructions}
                 </div>
 
-                <button
-                  type="button"
-                  className="sandbox-ai-primary-button"
-                  onClick={handleUseSuggestion}
-                >
-                  Use Improved Instructions
-                </button>
+                  <button
+                    type="button"
+                    className="sandbox-ai-primary-button"
+                    onClick={handleUseSuggestion}
+                  >
+                    Use Improved Instructions
+                  </button>
 
-                <button
-                  type="button"
-                  className="sandbox-ai-secondary-button"
-                  onClick={handleKeepOriginal}
-                >
-                  Keep Original Instructions
-                </button>
+                  <button
+                    type="button"
+                    className="sandbox-ai-secondary-button"
+                    onClick={handleKeepOriginal}
+                  >
+                    Keep Original Instructions
+                  </button>
               </div>
             )}
           </section>
