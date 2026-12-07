@@ -1,0 +1,226 @@
+/* ================================================
+    PROFILE MENU COMPONENT STYLING
+ ================================================== */
+
+ /* Profile menu overall styles */
+ .profile-menu {
+    background-color: #F8F8FC;
+    color: #202344;
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 40px 48px;
+ }
+
+ /* profile menu header styles */
+ .profile-header {
+    margin-bottom: 32px;
+}
+
+.profile-header h2 {
+    color: #202344;
+    margin: 0;
+    font-size: 32px;
+}
+
+/* profile menu content styles */
+.profile-content {
+    padding: 32px;
+    border: 1px solid #E3E2EC;
+    box-shadow: 0 3px 10px rgba(32, 35, 68, 0.05);
+    border-radius: 16px;
+    background-color: #FFFFFF;
+}
+
+/* profile menu professor details styles */
+.profile-details {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+/* professor details header styling */
+.profile-details h3 {
+    color: #202344;
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+/* professor details paragraph styling */
+.profile-details p {
+    color: #202344;
+    margin: 4px 0;
+    font-size: 15px;
+}
+
+/* professor details icon styling */
+.profile-symbol {
+    background-color: #EDEBFA;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    justify-content: center;
+    display: inline-flex;
+    align-items: center;
+    font-size: 32px;
+    width: 60px;
+    height: 60px;
+}
+
+/* settings section styles styling */
+.settings-section {
+    background-color: #FFFFFF;
+    margin-bottom: 28px;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #E3E2EC;
+}
+
+/* settings header styling */
+.settings-section h3 {
+    color: #202344;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+/* app preference styling */
+.app-preference {
+    align-items: center;
+    border-bottom: 1px solid #E3E2EC;
+    padding: 14px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.app-preference:last-child {
+    border-bottom: none;
+}
+
+/*app preference toggle styling */
+.toggle-switch input {
+    display: none;
+}
+
+.toggle-switch {
+    cursor: pointer;
+    width: 50px;
+    position: relative;
+    height: 28px;
+}
+
+/* toggle switch slider styling */
+.toggle-switch-slider {
+    inset: 0;
+    background-color: #D6D6E3;
+    border-radius: 20px;
+    position: absolute;
+    transition: 0.2s ease;
+}
+
+/* toggle switch slider before, circle styling */
+.toggle-switch-slider::before {
+    width: 22px;
+    height: 22px;
+    position: absolute;
+    content: "";
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    left: 3px;
+    top: 3px;
+    transition: 0.2s ease;
+}
+
+/* toggle switch on state styling */
+.toggle-switch input:checked + .toggle-switch-slider {
+    background-color: #5559A6;
+}
+
+/* toggle switch moving circle on state styling */
+.toggle-switch input:checked + .toggle-switch-slider::before {
+    transform: translateX(22px);
+}
+
+/* footer section overall styling */
+.profile-footer-section {
+    gap: 16px;
+    display: flex;
+}
+
+/* help button styling */
+.help-button {
+    background-color: #FFFFFF;
+    color: #5559A6;
+    padding: 12px 24px;
+    border: 1px solid #E3E2EC;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* help button hover styling */
+.help-button:hover {
+    color: #7774C5;
+    border-color: #7774C5;
+}
+
+/* logout button styling */
+.logout-button {
+    background-color: #A84451;
+    color: #FFFFFF;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* logout button hover styling */
+.logout-button:hover {
+    background-color: #EADCE8;
+    color: #A84451;
+}
+
+/* accessibility focus styling for buttons */
+.help-button:focus-visible,
+.logout-button:focus-visible {
+    outline-offset: 3px;
+    outline: 3px solid #7774C5
+}
+
+/* styling for mobile screen view of profile menu page */
+@media (max-width: 600px) {
+    .profile-menu {
+        padding: 24px 18px;
+    }
+
+    .profile-content {
+        padding: 24px;
+    }
+
+    .profile-details h3 {
+        font-size: 18px;
+    }
+
+    .profile-details p {
+        font-size: 14px;
+    }
+
+    .profile-footer-section {
+        flex-direction: column;
+    }
+
+    .help-button,
+    .logout-button {
+        width: 100%;
+    }
+
+    .settings-section {
+        padding: 20px;
+    }
+
+    .app-preference {
+        align-items: center;
+        gap: 12px;
+    }
+}
