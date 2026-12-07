@@ -354,3 +354,37 @@
   background: #fff4e5;
   color: #a84451;
 }
+
+/* Empty group is highlighted so it is easy to find */
+.sandbox-groups-row--empty {
+  border-color: #d6b5d0;
+  border-left-color: #a84451;
+  background: #fbf0f2;
+}
+
+/* Explains why Next is turned off */
+.sandbox-groups-validation {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #d6b5d0;
+  border-radius: 12px;
+  background: #eadce8;
+  font-size: 1rem;
+  color: #a84451;
+}
+.sandbox-groups-validation ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  color: #25253a;
+}
+
+/* Disabled buttons turn gray so they clearly can't be clicked */
+.sandbox-groups-button:disabled,
+.sandbox-groups-button.sandbox-groups-button--primary:disabled,
+.sandbox-groups-button.sandbox-groups-button--primary:disabled:hover {
+  border-color: #d6d5de;
+  background: #e8e7ed;
+  box-shadow: none;
+  color: #8d8d9c;
+  cursor: not-allowed;
+}

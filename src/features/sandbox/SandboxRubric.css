@@ -285,3 +285,34 @@
     padding: 0.4rem 0.9rem;
     gap: 1rem;
 }
+/* Blank description gets a red outline */
+.sandbox-rubric-description--missing {
+  border-color: #a84451;
+  outline-color: #a84451;
+}
+
+/* Explains why the summary button is off */
+.sandbox-rubric-validation {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #d6b5d0;
+  border-radius: 12px;
+  background: #eadce8;
+  font-size: 0.95rem;
+  color: #a84451;
+}
+.sandbox-rubric-validation ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  color: #25253a;
+}
+
+/* Disabled summary button turns gray so it clearly can't be clicked */
+button.sandbox-rubric-next:disabled,
+button.sandbox-rubric-next:disabled:hover {
+  border-color: #d6d5de;
+  background: #e8e7ed;
+  box-shadow: none;
+  color: #8d8d9c;
+  cursor: not-allowed;
+}
