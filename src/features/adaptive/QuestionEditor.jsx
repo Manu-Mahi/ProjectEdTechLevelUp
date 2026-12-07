@@ -60,11 +60,12 @@ const emptyQuestion = {
   explanation: "",
 };
 
-function QuestionEditor({
+
+function QuestionEditor({ //props for question editor
   onSaveDraft,
   onPreview,
   initialQuestions,
-  initialCourse ="BIO 4321.01",
+  initialCourse = "BIO 4321.01",
   dueDate = "10/16",
 }) {
   const [selectedCourse, setSelectedCourse] = useState(initialCourse);
@@ -86,6 +87,7 @@ function QuestionEditor({
   const [formData, setFormData] = useState(emptyQuestion);
   const [selectedFile, setSelectedFile] = useState(null);
   const [saveMessage, setSaveMessage] = useState("");
+  const [isDraftSaved, setIsDraftSaved] = useState(false);
 
   const courseQuestions = questions[selectedCourse] || [];
 
@@ -201,7 +203,7 @@ function QuestionEditor({
     }));
   };
 
-  // Save the current draft.
+  //save current draft
   const handleSaveDraft = () => {
     const draft = {
       course: selectedCourse,
@@ -212,17 +214,17 @@ function QuestionEditor({
     if (onSaveDraft) {
       onSaveDraft(draft);
     }
-
+    setIsDraftSaved(true);
     setSaveMessage("Draft saved successfully!");
     setTimeout(() => setSaveMessage(""), 3000);
   };
 
-  // Select a file for the upload flow.
+  //select a file for the upload flow.
   const handleFileUpload = (event) => {
     setSelectedFile(event.target.files?.[0] || null);
   };
 
-  // Filter questions into their difficulty columns.
+
   const getQuestionsByDifficulty = (difficulty) => {
     return courseQuestions.filter(
       (question) => question.difficulty === difficulty
@@ -239,6 +241,10 @@ function QuestionEditor({
           <div>
             <div className="qe-title-row">
               <h1>Adaptive Learning</h1>
+
+              {isDraftSaved && (
+                <span className="qe-draft-status">Draft</span>
+              )}
 
               <div className="qe-tooltip-wrapper">
                 <button
@@ -262,24 +268,56 @@ function QuestionEditor({
           </div>
         </div>
 
-        <button
-  type="button"
-  className="qe-save-button"
-  onClick={() =>
-    onPreview({
-      course: selectedCourse,
-      questions,
-      points,
-    })
-  }
->
-  Preview Questions →
-</button>
+        <div className="qe-header-actions">
+  <button
+    type="button"
+    className="qe-save-draft-button"
+    onClick={handleSaveDraft}
+  >
+    Save Draft
+  </button>
+
+  <button
+    type="button"
+    className="qe-preview-button"
+    onClick={() =>
+      onPreview({
+        course: selectedCourse,
+        questions,
+        points,
+      })
+    }
+  >
+    Preview Before Publishing →
+  </button>
+</div>
       </div>
 
-      {saveMessage && (
-        <div className="qe-save-message">{saveMessage}</div>
-      )}
+     {saveMessage && (
+  <div
+    className="qe-toast"
+    role="status"
+    aria-live="polite"
+  >
+    <span className="qe-toast-icon">
+      <span>✓</span>
+    </span>
+
+    <div className="qe-toast-content">
+      <strong>Draft saved successfully!</strong>
+      <small>Your changes have been saved.</small>
+    </div>
+
+    <button
+  type="button"
+  className="qe-toast-close"
+  aria-label="Close notification"
+  onClick={() => setSaveMessage(false)}
+>
+  ×
+</button>
+  </div>
+)}
 
       {/* Course selection */}
       <div className="qe-course-row">

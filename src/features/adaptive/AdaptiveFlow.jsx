@@ -49,11 +49,11 @@ export default function AdaptiveFlow() {
           }}
         />
       )}
-
-      {/*Editor to manage questions & save drafts*/}
-      {screen === "editor" && (
-        <>
-          <QuestionEditor
+{/*Editor to manage questions & save drafts*/}
+{screen === "editor" && (
+  <>
+    {/* Allows users to edit, save draft, preview and publish questions */}
+    <QuestionEditor
             key={exam}
             initialCourse={course}
             initialQuestions={draft?.questions}
@@ -62,6 +62,7 @@ export default function AdaptiveFlow() {
               setDraft(data);
               setScreen("preview");
             }}
+            
           />
 
           <button onClick={() => setScreen("dashboard")}>

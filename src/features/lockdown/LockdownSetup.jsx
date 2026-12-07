@@ -1,17 +1,20 @@
 
 import { useState } from "react";
 
-import "./lockdownSetup.css"; // CSS file imported for styling(colors, fonts, layout, etc.)
+import "./LockdownSetup.css"; // CSS file imported for styling(colors, fonts, layout, etc.)
 const COURSES = ["BIO 4321.01", "CHEM 4321.01"];
 function LockdownSetup({
    initialCourse = "BIO 4321.01",
   materials = [],     //Materials in the selected course
- availableMaterials = [
-  { id: "existing-reading-3", name: "Reading 3" }, //examples of exisitng materials that professors can choose from
-  { id: "existing-lecture-4", name: "Lecture 4" },
-  { id: "existing-reading-4", name: "Reading 4" },
-],
+    
+      availableMaterials = [
+      { id: "reading-1", name: "Reading 1" },
+      { id: "reading-2", name: "Reading 2" },
+      { id: "module-1", name: "Module 1" },
+    ],
+
   onToggleLock,     //Func for locking/unlocking materials
+  onSaveDraft, //Func for saving the current draft
   onPreview,        //Func for previewing the lockdown setup
   onUploadMaterial, //Func for uploading new materials
   onAddExistingMaterial, //Func for adding existing materials to the course
@@ -23,14 +26,20 @@ function LockdownSetup({
   COURSES.includes(initialCourse) ? initialCourse : COURSES[0]
 );
 
+// Tracks whether the professor has saved a draft.
+const [isDraftSaved, setIsDraftSaved] = useState(false);
+
+// Displays the save confirmation message.
+const [saveMessage, setSaveMessage] = useState("");
+
 
   // Stores the Chemistry course materials.
   // All three materials start as locked.
-  const [chemMaterials, setChemMaterials] = useState([
-    { id: "chem-lecture-1", name: "Lecture 1", isLocked: true },
-    { id: "chem-lecture-2", name: "Lecture 2", isLocked: true },
-    { id: "chem-formula-sheet", name: "Formula Sheet", isLocked: true },
-  ]);
+const [chemMaterials, setChemMaterials] = useState([
+  { id: "chem-module-1", name: "Module 1", isLocked: true },
+  { id: "chem-lecture-2", name: "Lecture 2", isLocked: true },
+  { id: "chem-formula-sheet", name: "Formula Sheet", isLocked: true },
+]);
 
   // Controls whether the Add Material section is visible.
 const [showAddMaterial, setShowAddMaterial] = useState(false);
@@ -73,6 +82,29 @@ const selectedMaterials = [
   ...additionalMaterials,
 ];
 
+// Collects the current course and material settings.
+const getSetupData = () => ({
+  course: selectedCourse,
+  materials: selectedMaterials.map((material) => ({ ...material })),
+});
+
+// Saves the current setup as a draft.
+const handleSaveDraft = () => {
+  const data = getSetupData();
+
+  onSaveDraft?.(data);
+
+  setIsDraftSaved(true);
+  setSaveMessage("Draft saved successfully!");
+
+  setTimeout(() => setSaveMessage(""), 3000);
+};
+
+// Opens the preview using the current setup.
+const handlePreview = () => {
+  onPreview?.(getSetupData());
+};
+
   // Creates a list containing only the locked materials.
   // This is used to calculate the locked materials count.
   const lockedMaterials = selectedMaterials.filter(isLocked);
@@ -89,6 +121,10 @@ const handleUploadMaterial = () => {
     alert("Please enter a material name and select a file.");
     return;
   }
+
+  // Creates an object containing the new material's information.
+   setIsDraftSaved(false);
+  setSaveMessage("");
 
   // Creates an object containing the new material's information.
   const newMaterial = {
@@ -126,7 +162,8 @@ const handleAddExistingMaterial = (materialId) => {
   );
 
   if (!existingMaterial) return;
-
+  setIsDraftSaved(false);
+  setSaveMessage("");
   // The new exam material starts as locked.
   const newMaterial = {
     ...existingMaterial,
@@ -148,6 +185,9 @@ const handleAddExistingMaterial = (materialId) => {
 };
   //Runs when profesors wants to enable or disable access to material by locking or unlocking it
 const handleToggleLock = (material) => {
+
+  setIsDraftSaved(false);
+  setSaveMessage("");
 
   // Checks whether the material was added locally.
   const isLocalMaterial = localAddedMaterials.some(
@@ -204,7 +244,11 @@ const handleToggleLock = (material) => {
           <div>
       <div className="lockdown-setup__title-row lockdown-setup__title-row--page">
         <h1>Lockdown Setup</h1>
-
+          {isDraftSaved && (
+            <span className="lockdown-setup__draft-status">
+              Draft
+            </span>
+          )}
         <div className="lockdown-setup__tooltip">
           <span
             className="lockdown-setup__info"
@@ -227,18 +271,54 @@ const handleToggleLock = (material) => {
 
         </div>
 
-        {/* Clicking this button calls the onPreview function */}
-        <button
-          type="button"
-          className="lockdown-setup__preview"
-          onClick={onPreview}
-        >
-          <span>◉</span>
-          Preview
-        </button>
+        {/* Save Draft and Preview actions */}
+<div className="lockdown-setup__page-actions">
+
+  <button
+    type="button"
+    className="lockdown-setup__save-draft"
+    onClick={handleSaveDraft}
+  >
+    Save Draft
+  </button>
+
+  <button
+    type="button"
+    className="lockdown-setup__preview"
+    onClick={handlePreview}
+  >
+    Preview Before Publishing →
+  </button>
+
+</div>
 
       </header>
 
+       {saveMessage && (
+  <div
+    className="lockdown-setup__toast"
+    role="status"
+    aria-live="polite"
+  >
+    <span className="lockdown-setup__toast-icon">
+      <span>✓</span>
+    </span>
+
+    <div className="lockdown-setup__toast-content">
+      <strong>Draft saved successfully!</strong>
+      <small>Your changes have been saved.</small>
+    </div>
+
+    <button
+  type="button"
+  className="lockdown-setup__toast-close"
+  aria-label="Close notification"
+  onClick={() => setSaveMessage(false)}
+>
+  ×
+</button>
+  </div>
+)}
 
       {/* =====================================
           COURSE SELECTOR AND MATERIALS
@@ -251,7 +331,11 @@ const handleToggleLock = (material) => {
         <select
           className="lockdown-setup__course"
           value={selectedCourse}
-          onChange={(event) => setSelectedCourse(event.target.value)}
+        onChange={(event) => {
+        setSelectedCourse(event.target.value);
+        setIsDraftSaved(false);
+        setSaveMessage("");
+}}
           aria-label="Select course"
         >
           <option value="BIO 4321.01">BIO 4321.01</option>

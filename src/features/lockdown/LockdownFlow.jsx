@@ -8,10 +8,11 @@ import LockdownPreview from "./LockdownPreview";
 
 
 // Initial material and their lock settings
+// Initial material and their lock settings
 const initialMaterials = [
   { id: 1, name: "Reading 1", locked: true, showInMaterials: true },
   { id: 2, name: "Reading 2", locked: false, showInMaterials: true },
-  { id: 3, name: "Lecture 1", locked: true, showInMaterials: true },
+  { id: 3, name: "Module 1", locked: true, showInMaterials: true },
 ];
 
 export default function LockdownFlow() {
@@ -21,6 +22,8 @@ export default function LockdownFlow() {
   const [course, setCourse] = useState("BIO 4321.01");
   const [materials, setMaterials] = useState(initialMaterials);
   const [confirmed, setConfirmed] = useState(false);
+  const [draft, setDraft] = useState(null);
+  const [previewMaterials, setPreviewMaterials] = useState(initialMaterials);
   
   // Switching materials between locked and unlocked
   const toggleLock = (id) => {
@@ -57,29 +60,36 @@ export default function LockdownFlow() {
     );
   }
   
-  // Setup - Choose which materials to lock
+  // setup to Choose which materials to lock
   if (screen === "setup") {
-    return (
-      <LockdownSetup
-        initialCourse={course}
-        materials={materials}
-        onToggleLock={toggleLock}
-        onUploadMaterial={addMaterial}
-        onAddExistingMaterial={addMaterial}
-        onPreview={() => {
-          setConfirmed(false);
-          setScreen("preview");
-        }}
-      />
-    );
-  }
+  return (
+    <LockdownSetup
+      initialCourse={course}
+      materials={materials}
+      onToggleLock={toggleLock}
+      onUploadMaterial={addMaterial}
+      onAddExistingMaterial={addMaterial}
+
+      onSaveDraft={(data) => {
+        setDraft(data);
+      }}
+
+      onPreview={(data) => {
+        setPreviewMaterials(data.materials);
+        setCourse(data.course);
+        setConfirmed(false);
+        setScreen("preview");
+      }}
+    />
+  );
+}
 
 
-  // Preview - Review and confirm selected settings
+  // Preview 
  if (screen === "preview") {
   return (
-    <LockdownPreview
-      materials={materials}
+   <LockdownPreview
+      materials={previewMaterials}
       confirmed={confirmed}
       onBack={() => {
         setConfirmed(false);
