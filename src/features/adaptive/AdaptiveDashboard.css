@@ -40,14 +40,13 @@
 
 /* Dashboard content styling */
 .adaptive-dashboard .dashboard-content {
-    background-color: #EEEEEE; 
-    padding: 20px;
+    background-color: #EEEEEE;
+    padding: 40px;
     width: 100%;
     max-width: 100%;
-    min-height: 650px;
-    border-radius: 18px;
-    margin-top: 10px;
-    margin-bottom: 200px;
+    flex: 1;
+    border-radius: 0;
+    margin: 0;
 }
 
 /* Dashboard h2 styling */
@@ -70,9 +69,8 @@
 
 /* Dashboard hr break styling */
 .adaptive-dashboard .dashboard-content hr {
-    border-top: 2px solid #00000000;
-    margin-bottom: 30px;
-    border-width: 2px;
+    border: none;
+    margin: 0 0 24px;
 }
 
 /* Assessment card styling */
