@@ -271,3 +271,92 @@
   .question-preview-button--primary:disabled:hover {
     background: #5559a6;
   }
+
+    /* Delete confirmation pop-up (matches the one in the editor) */
+  .question-preview-dialog-overlay {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(32, 35, 68, 0.38);
+  }
+
+  .question-preview-dialog {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 27px;
+    border: 1px solid #d6d1ee;
+    border-radius: 13px;
+    background: #ffffff;
+    box-shadow: 0 12px 35px rgba(41, 39, 71, 0.18);
+    box-sizing: border-box;
+  }
+
+  .question-preview-dialog-heading {
+    margin: 0 0 0.75rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #202344;
+  }
+
+  .question-preview-dialog-text {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    color: #414582;
+  }
+
+  .question-preview-dialog-question {
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+    border-left: 4px solid #a84451;
+    border-radius: 8px;
+    background: #fbf0f2;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #292747;
+    overflow-wrap: anywhere;
+  }
+
+  .question-preview-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e2f8;
+  }
+
+  .question-preview-dialog-cancel,
+  .question-preview-dialog-confirm {
+    padding: 0.7rem 1.3rem;
+    border-radius: 9px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .question-preview-dialog-cancel {
+    border: 2px solid #5559a6;
+    color: #5559a6;
+  }
+  .question-preview-dialog-cancel:hover {
+    background: #e5e2f8;
+  }
+
+  .question-preview-dialog-confirm {
+    border: 2px solid #a84451;
+    color: #a84451;
+  }
+  .question-preview-dialog-confirm:hover {
+    background: #a84451;
+    color: #ffffff;
+  }
