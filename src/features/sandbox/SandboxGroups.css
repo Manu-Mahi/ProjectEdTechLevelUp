@@ -8,6 +8,17 @@
     font-size: 1.1rem;
     color: #25253a;
   }
+  .sandbox-groups-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 0.4rem;
+}
+
+.sandbox-groups-header .sandbox-groups-title {
+  margin: 0;
+}
   
   .sandbox-groups-title {
     margin: 0 0 0.4rem;
@@ -127,17 +138,18 @@
   }
   
   /*buttons sit bottom right*/
-  .sandbox-groups-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 1rem;
-    margin-top: 1.5rem;
-  }
-  
+ .sandbox-groups-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 1.5rem;
+}
   .sandbox-groups-button {
     padding: 0.8rem 1.6rem;
-    border: 2px solid #5559a6;
+    border: 1px solid #5559a6;    
     border-radius: 10px;
     background: #ffffff;
     color: #5559a6;
@@ -263,7 +275,7 @@
 }
 
 .sandbox-groups-dialog-subtitle p {
-  margin: 10 px;
+  margin: 10px;
 }
 
 .sandbox-groups-dialog-list {
@@ -387,4 +399,16 @@
   box-shadow: none;
   color: #8d8d9c;
   cursor: not-allowed;
+}
+@media (max-width: 600px) {
+  .sandbox-groups-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.sandbox-groups-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }

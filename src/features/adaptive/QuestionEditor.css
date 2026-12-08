@@ -555,14 +555,27 @@
   border-top: 1px solid #E5E2F8;
 }
 
+/* Previous button */
 .qe-back-button {
-  padding: 11px 15px;
-  border: none;
-  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  min-width: 130px;
+  border: 1px solid #5559A6;
+  border-radius: 9px;
+  background: #FFFFFF;
   color: #5559A6;
-  font-size: 14px;
+  font-family: inherit;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.qe-back-button:hover {
+  background: #E5E2F8;
+  text-decoration: none;
 }
 
 .qe-back-button:hover {
@@ -616,14 +629,6 @@
   }
 }
 
-/* Keep heading on the left and both buttons on the right */
-/* Keep the heading on the left and all three buttons on the right */
-.qe-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
 
 /* Keeps all three action buttons together */
 .qe-header-actions {
@@ -901,26 +906,35 @@ cursor: pointer;
   color: #FFFFFF;
 }
 
-/* Points message fades out the same way it fades in */
-.qe-points-status-pill {
-  animation: qe-pill-life 4.5s ease-out forwards;
+
+
+.qe-bottom-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  padding-bottom: 24px;
+  width: 100%;
 }
 
-@keyframes qe-pill-life {
-  0% {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  5.5% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  94.5% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
+/* Bottom navigation buttons */
+.qe-bottom-actions .qe-preview-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  min-width: 190px;
+  border: 1px solid #5559A6;
+  border-radius: 9px;
+  background: #5559A6;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.qe-bottom-actions .qe-preview-button:hover {
+  background: #414582;
 }

@@ -19,7 +19,13 @@ export default function SandboxFlow() {
     }
   });
 
-  const [groups, setGroups] = useState(null);
+const [groups, setGroups] = useState(() => {
+  try {
+    return JSON.parse(localStorage.getItem("sandboxGroupsDraft")) || null;
+  } catch {
+    return null;
+  }
+});
 
   return (
     <>
@@ -49,7 +55,8 @@ export default function SandboxFlow() {
 
             localStorage.setItem("sandboxSetupDraft", JSON.stringify(savedData));
             setSetupData(savedData);
-          }}onNext={(data) => {
+                   }}
+            onNext={(data) => {
             setSetupData((previous) => ({
               ...data,
               draftSaved: previous.draftSaved || false,
@@ -60,16 +67,29 @@ export default function SandboxFlow() {
       )}
 
       {/* Groups - Create and manage groups */}
-      {screen === "groups" && (
-        <SandboxGroups
-          groups={groups}
-          onPrevious={() => setScreen("setup")}
-          onNext={(updatedGroups) => {
-            setGroups(updatedGroups);
-            setScreen("rubric");
-          }}
-        />
-      )}
+     {screen === "groups" && (
+  <SandboxGroups
+    groups={groups}
+    onPrevious={() => setScreen("setup")}
+    onSaveDraft={(updatedGroups) => {
+      const savedGroups = updatedGroups.map((group) => ({
+        ...group,
+        members: group.members.map((member) => ({ ...member })),
+      }));
+
+      localStorage.setItem(
+        "sandboxGroupsDraft",
+        JSON.stringify(savedGroups)
+      );
+
+      setGroups(savedGroups);
+    }}
+    onNext={(updatedGroups) => {
+      setGroups(updatedGroups);
+      setScreen("rubric");
+    }}
+  />
+)}
 
       {/* Rubric - Configure grading criteria */}
       {screen === "rubric" && (
@@ -96,6 +116,7 @@ export default function SandboxFlow() {
           onReturnToDash={() => {
           setSetupData({});
           localStorage.removeItem("sandboxSetupDraft");
+          localStorage.removeItem("sandboxGroupsDraft");
           setGroups(null);
           setScreen("dashboard");
         }}

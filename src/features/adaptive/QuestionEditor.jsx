@@ -105,9 +105,11 @@ const validateForm = (data) => {
 };
 
 
-function QuestionEditor({ //props for question editor
+function QuestionEditor({
   onSaveDraft,
   onPreview,
+  onPrevious,
+  draftSaved = false,
   initialQuestions,
   initialPoints,
   openEditId,
@@ -151,7 +153,7 @@ function QuestionEditor({ //props for question editor
   );
   const [selectedFile, setSelectedFile] = useState(null);
   const [saveMessage, setSaveMessage] = useState("");
-  const [isDraftSaved, setIsDraftSaved] = useState(false);
+  const [isDraftSaved, setIsDraftSaved] = useState(draftSaved);
 
   // Which add-question choice is picked ("manual" or "upload").
   const [addChoice, setAddChoice] = useState(null);
@@ -372,64 +374,50 @@ function QuestionEditor({ //props for question editor
   return (
     <div className="question-editor">
       {/* Page heading */}
-      <div className="qe-header">
-        <div className="qe-heading">
-          <div className="qe-heading-icon">🧠</div>
+     <div className="qe-header">
+  <div className="qe-heading">
+    <div className="qe-heading-icon">🧠</div>
 
-          <div>
-            <div className="qe-title-row">
-              <h1>Adaptive Learning</h1>
+    <div>
+      <div className="qe-title-row">
+        <h1>Adaptive Learning</h1>
 
-              {isDraftSaved && (
-                <span className="qe-draft-status">Draft</span>
-              )}
+        {isDraftSaved && (
+          <span className="qe-draft-status">Draft</span>
+        )}
 
-              <div className="qe-tooltip-wrapper">
-                <button
-                  type="button"
-                  className="qe-info-icon"
-                  aria-label="About Adaptive Learning"
-                >
-                  i
-                </button>
+        <div className="qe-tooltip-wrapper">
+          <button
+            type="button"
+            className="qe-info-icon"
+            aria-label="About Adaptive Learning"
+          >
+            i
+          </button>
 
-                <div className="qe-tooltip">
-                  Assign questions by difficulty, specify point values, and define source material.
-                </div>
-              </div>
-            </div>
-
-            <p>
-              Create and organize questions by difficulty for adaptive
-              assessments.
-            </p>
+          <div className="qe-tooltip">
+            Assign questions by difficulty, specify point values, and define source material.
           </div>
         </div>
-
-        <div className="qe-header-actions">
-  <button
-    type="button"
-    className="qe-save-draft-button"
-    onClick={handleSaveDraft}
-  >
-    Save Draft
-  </button>
-
-  <button
-    type="button"
-    className="qe-preview-button"
-    onClick={() =>
-      onPreview({
-        course: selectedCourse,
-        questions,
-        points,
-      })
-    }
-  >
-    Preview Before Publishing →
-  </button>
-</div>
       </div>
+
+      <p>
+        Create and organize questions by difficulty for adaptive
+        assessments.
+      </p>
+    </div>
+  </div>
+
+  <div className="qe-header-actions">
+    <button
+      type="button"
+      className="qe-save-draft-button"
+      onClick={handleSaveDraft}
+    >
+      Save Draft
+    </button>
+  </div>
+</div>
 
      {saveMessage && (
   <div
@@ -569,6 +557,30 @@ function QuestionEditor({ //props for question editor
         ))}
       </div>
 
+      {/* Bottom navigation */}
+      <div className="qe-bottom-actions">
+        <button
+          type="button"
+          className="qe-back-button"
+          onClick={onPrevious}
+        >
+          Previous
+        </button>
+
+        <button
+          type="button"
+          className="qe-preview-button"
+          onClick={() =>
+            onPreview({
+              course: selectedCourse,
+              questions,
+              points,
+            })
+          }
+        >
+          Preview Before Publishing →
+        </button>
+      </div>
       {/* Choose manual entry or upload */}
       {showAddOptions && (
         <div

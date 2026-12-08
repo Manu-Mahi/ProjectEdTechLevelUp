@@ -28,7 +28,38 @@
     outline-offset: 2px;
     border-radius: 4px;
   }
-  
+  .question-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.question-preview-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.question-preview-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.question-preview-draft-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #E5E2F8;
+  color: #5559A6;
+  font-size: 13px;
+  font-weight: 600;
+}
   .question-preview-title {
     margin: 0 0 0.4rem;
     font-size: 1.6rem;
@@ -37,7 +68,7 @@
   }
   
   .question-preview-subtitle {
-    margin: 0 0 1.75rem;
+    margin: 0;
     max-width: 700px;
     font-size: 0.9rem;
     line-height: 1.5;
@@ -174,15 +205,40 @@
   }
   
   /*buttons sit bottom right*/
-  .question-preview-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-  }
+ .question-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+
   
   .question-preview-button {
+  /* Previous button - matches Lockdown Setup */
+.question-preview-previous {
+  background: #FFFFFF;
+  color: #5559A6;
+  border: 1px solid #5559A6;
+  border-radius: 9px;
+  padding: 11px 22px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.question-preview-previous:hover {
+  background: #E5E2F8;
+}
+
+.question-preview-previous:focus-visible {
+  outline: 3px solid #e5e2f8;
+  outline-offset: 2px;
+}
     padding: 0.7rem 1.5rem;
     border: 1px solid #5559a6;
     border-radius: 8px;
@@ -360,3 +416,120 @@
     background: #a84451;
     color: #ffffff;
   }
+
+  /* Purple confirmation buttons for saving and publishing */
+.question-preview-dialog-confirm {
+  border: 1px solid #5559a6;
+  background: #5559a6;
+  color: #ffffff;
+}
+
+.question-preview-dialog-confirm:hover {
+  background: #414582;
+  color: #ffffff;
+}
+
+@media (max-width: 650px) {
+  .question-preview-header {
+    flex-direction: column;
+  }
+
+  .question-preview-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .question-preview-actions {
+    align-items: stretch;
+  }
+}
+
+/* Draft saved notification - matches Lockdown Setup */
+.question-preview-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 360px;
+  padding: 18px 20px;
+  background: #F0EEFC;
+  border: 1px solid #5559A6;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  color: #414582;
+  animation: question-preview-toast-appear 0.25s ease-out;
+}
+
+.question-preview-toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background: #267A4B;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.question-preview-toast-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.question-preview-toast-content strong {
+  color: #414582;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.question-preview-toast-content small {
+  color: #414582;
+  font-size: 13px;
+}
+
+.question-preview-toast-close {
+  color: #5559A6;
+  font-size: 22px;
+  line-height: 1;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+@keyframes question-preview-toast-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Previous button - matches the other workflow pages */
+.question-preview-previous {
+  background: #FFFFFF;
+  color: #5559A6;
+  border: 1px solid #5559A6;
+  border-radius: 9px;
+  padding: 11px 22px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.question-preview-previous:hover {
+  background: #E5E2F8;
+}

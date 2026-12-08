@@ -2,7 +2,8 @@
 // Shows which course materials will be locked/visible for Exam 1.
 // Preview screen: Go Back + Publish Settings.
 
-import './LockdownPreview.css'; // styling is handled separately on the styling branch
+import { useState } from 'react';
+import './LockdownPreview.css';
 
 // Small inline icons (kept in this file so no extra files are needed)
 function LockIcon() {
@@ -28,6 +29,7 @@ function EyeIcon() {
 }
 
 function LockdownPreview({ materials, onBack, onPublish }) {
+    const [showPublishConfirmation, setShowPublishConfirmation] = useState(false);
   // Only the three materials this screen needs, in the order Figma shows them
   const items = (materials || []).map((material) => ({
   title: material.name,
@@ -65,17 +67,50 @@ function LockdownPreview({ materials, onBack, onPublish }) {
 
       <div className="lockdown-preview__actions">
         <button type="button" className="lockdown-preview__btn" onClick={onBack}>
-          Go Back
+          Previous
         </button>
 
-        <button
-          type="button"
-          className="lockdown-preview__btn lockdown-preview__btn--primary"
-          onClick={onPublish}
-        >
-          Publish Settings
-        </button>
+       <button
+        type="button"
+        className="lockdown-preview__btn lockdown-preview__btn--primary"
+        onClick={() => setShowPublishConfirmation(true)}
+      >
+        Publish Settings
+      </button>
       </div>
+            {showPublishConfirmation && (
+        <div className="lockdown-preview__modal-overlay">
+          <div className="lockdown-preview__modal">
+            <h3>Publish Lockdown Settings?</h3>
+
+            <p>
+              Are you sure you want to publish these Lockdown Settings?
+              Once published, they will be applied to this exam.
+            </p>
+
+            <div className="lockdown-preview__modal-actions">
+              <button
+                type="button"
+                className="lockdown-preview__btn"
+                onClick={() => setShowPublishConfirmation(false)}
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                className="lockdown-preview__btn lockdown-preview__btn--primary"
+                onClick={() => {
+                  setShowPublishConfirmation(false);
+                  onPublish();
+                }}
+              >
+                Confirm Publish
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

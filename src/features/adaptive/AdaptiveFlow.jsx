@@ -24,34 +24,54 @@ export default function AdaptiveFlow() {
   const previewQuestions = (draft?.questions?.[course] || []).map((q) => ({
     ...q,
     text: q.question,
-    difficulty: q.difficulty === "Difficult" ? "Hard" : q.difficulty,
+    difficulty: q.difficulty === "Difficult" ? "Hard" : (q.difficulty || "Easy"),
     points: draft?.points?.[course]?.[q.difficulty],  
   }));
 
-  // Save changes made in the preview
+    // Save the latest review questions and point values
   const savePreview = (list) => {
-    setDraft((previous) => ({
-      ...previous,
+    const updatedDraft = {
+      ...draft,
+      course,
       questions: {
-        ...previous.questions,
-        [course]: previous.questions[course].filter((q) =>
-          list.some((item) => item.id === q.id)
-        ),
+        ...(draft?.questions || {}),
+        [course]: list.map((q) => ({
+          ...q,
+          question: q.text,
+        })),
       },
-    }));
-  };
+      points: {
+        ...(draft?.points || {}),
+        [course]: {
+          ...(draft?.points?.[course] || {}),
+        },
+      },
+    };
 
-  // Remove a question from the draft as soon as it is deleted in the preview
+    setDraft(updatedDraft);
+    localStorage.setItem(
+      `adaptiveDraft-${exam}`,
+      JSON.stringify(updatedDraft)
+    );
+  };
+    // Remove a question from the draft and save the deletion
   const deleteFromDraft = (id) => {
-    setDraft((previous) => ({
-      ...previous,
+    const updatedDraft = {
+      ...draft,
       questions: {
-        ...previous.questions,
-        [course]: (previous.questions?.[course] || []).filter(
+        ...draft?.questions,
+        [course]: (draft?.questions?.[course] || []).filter(
           (q) => q.id !== id
         ),
       },
-    }));
+    };
+
+    setDraft(updatedDraft);
+
+    localStorage.setItem(
+      `adaptiveDraft-${exam}`,
+      JSON.stringify(updatedDraft)
+    );
   };
 
   return (
@@ -60,7 +80,18 @@ export default function AdaptiveFlow() {
       {screen === "dashboard" && (
         <AdaptiveDashboard
           onSelectExam={(name) => {
+            let savedDraft = null;
+
+            try {
+              savedDraft = JSON.parse(
+                localStorage.getItem(`adaptiveDraft-${name}`)
+              );
+            } catch {
+              savedDraft = null;  
+            }
+
             setExam(name);
+            setDraft(savedDraft);
             setEditQuestionId(null);
             setScreen("editor");
           }}
@@ -76,7 +107,15 @@ export default function AdaptiveFlow() {
             initialQuestions={draft?.questions}
             initialPoints={draft?.points}
             openEditId={editQuestionId}
-            onSaveDraft={setDraft}
+            onSaveDraft={(data) => {
+              setDraft(data);
+              localStorage.setItem(
+                `adaptiveDraft-${exam}`,
+                JSON.stringify(data)
+              );
+            }}
+            onPrevious={() => setScreen("dashboard")}
+            draftSaved={Boolean(draft)}
             onPreview={(data) => {
               setDraft(data);
               setEditQuestionId(null);
@@ -84,10 +123,6 @@ export default function AdaptiveFlow() {
             }}
             
           />
-
-          <button onClick={() => setScreen("dashboard")}>
-            Back to Dashboard
-          </button>
         </>
       )}
 
@@ -105,8 +140,9 @@ export default function AdaptiveFlow() {
             setEditQuestionId(question.id);
             setScreen("editor");
           }}
-          onDelete={deleteFromDraft}
+                    onDelete={deleteFromDraft}
           onSaveDraft={savePreview}
+          draftSaved={Boolean(draft)}
           onPublish={(list) => {
             savePreview(list);
             setScreen("success");
