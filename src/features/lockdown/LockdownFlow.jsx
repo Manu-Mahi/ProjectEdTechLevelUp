@@ -88,6 +88,7 @@ const [materials, setMaterials] = useState(() => {
       onToggleLock={toggleLock}
       onUploadMaterial={addMaterial}
       onAddExistingMaterial={addMaterial}
+      onBack={() => setScreen("dashboard")}
 
   onSaveDraft={(data) => {
   const savedData = {
@@ -120,15 +121,18 @@ const [materials, setMaterials] = useState(() => {
  if (screen === "preview") {
   return (
    <LockdownPreview
-      materials={previewMaterials}
-      confirmed={confirmed}
-      onBack={() => {
-        setConfirmed(false);
-        setScreen("setup");
-      }}
-      onConfirm={() => setConfirmed(true)}
-      onPublish={() => setScreen("success")}
-    />
+  materials={previewMaterials}
+  confirmed={confirmed}
+  onBack={() => {
+    setConfirmed(false);
+    setScreen("setup");
+  }}
+  onConfirm={() => setConfirmed(true)}
+  onPublish={() => {
+    setConfirmed(false);
+    setScreen("success");
+  }}
+/>
   );
 }
   // Success - show confirmation after publishing

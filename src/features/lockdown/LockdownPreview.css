@@ -102,7 +102,10 @@
 /*Buttons: Back, confirm & pusblish */
 .lockdown-preview__actions {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 12px;
+  margin-top: 28px;
 }
 
 .lockdown-preview__btn {
@@ -139,4 +142,48 @@
 .lockdown-preview__btn:focus-visible {
   outline: 2px solid var(--lp-primary-hover);
   outline-offset: 2px;
+}
+
+/* Publish confirmation popup */
+.lockdown-preview__modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(32, 35, 68, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.lockdown-preview__modal {
+  width: 100%;
+  max-width: 460px;
+  padding: 30px;
+  background: #FFFFFF;
+  border: 1px solid var(--lp-selected);
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(32, 35, 68, 0.18);
+  text-align: center;
+}
+
+.lockdown-preview__modal h3 {
+  margin: 0 0 14px;
+  color: var(--lp-navy);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.lockdown-preview__modal p {
+  margin: 0 0 24px;
+  color: var(--lp-text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.lockdown-preview__modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
