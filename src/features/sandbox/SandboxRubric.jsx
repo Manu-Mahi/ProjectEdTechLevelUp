@@ -43,7 +43,7 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
 
     //the summary stays off until the rubric is complete
     const hasBlankDescription = critList.some((c) => !c.description.trim());
-    const canContinue = critList.length > 0 && !hasBlankDescription && (totalPoints > 0 && totalPoints !== null);
+    const canContinue = critList.length > 0 && !hasBlankDescription && (totalPoints > 0 && totalPoints !== null) && dueDateValid;
 
     const [dueDateFormatted, setDueDateFormatted]= useState(dueDateState.toLocaleString());
 
