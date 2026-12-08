@@ -107,8 +107,12 @@
     margin: 0 0 0.2rem;
 }
 .sandbox-rubric-due-header{
+    gap: 1rem;
+    display:inline;
     padding: 0.4rem 0.9rem;
+    margin:auto;
 }
+
 .sandbox-rubric-total{
     text-align: center;
     font-weight: 700;
@@ -184,10 +188,8 @@
 }
 
 .sandbox-rubric-due-date{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.75rem;
+    margin: 0.75rem;
+    max-height: auto;
     padding: 0.85rem 1rem;
     border: 1px solid #e5e2f8;
     border-radius: 10px;
@@ -244,7 +246,7 @@
 .sandbox-rubric-confirmation-value {
     color: #5559a6;
     max-width: 550px;
-    text-align: left;
+    text-align: right;
     margin: 0.5rem;
 }
 
@@ -315,4 +317,30 @@ button.sandbox-rubric-next:disabled:hover {
   box-shadow: none;
   color: #8d8d9c;
   cursor: not-allowed;
+}
+
+.sandbox-rubric-warning {
+    display: span;
+    background-color: #fdf4f4;
+    color:#a84451;
+    border-radius: 20px;
+    border: 1px solid #a84451;
+    margin: 2% 5% 2% 5%;
+    padding:0% 2% 0% 2%;
+    text-align: left;
+    font-style: italic;
+}
+
+.sandbox-rubric-warning-title{
+    background-color: none;
+}
+
+.sandbox-rubric-warning-msg{
+    list-style-type: "- ";
+    margin-left: 20px;
+
+}
+
+.sandbox-rubric-next:disabled {
+    background-color: gray;
 }
