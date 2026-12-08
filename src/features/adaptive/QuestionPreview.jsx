@@ -43,6 +43,8 @@ function QuestionPreview({
 }) {
   //list for Delete
   const [list, setList] = useState(questions || SAMPLE_QUESTIONS);
+  //question waiting for delete confirmation
+  const [deleteTarget, setDeleteTarget] = useState(null);
 
   const handleDelete = (id) => {
     setList(list.filter((q) => q.id !== id));
@@ -148,7 +150,7 @@ function QuestionPreview({
                     className="question-preview-icon-button question-preview-icon-button--delete"
                     title="Delete question"
                     aria-label={`Delete question: ${q.text}`}
-                    onClick={() => handleDelete(q.id)}
+                    onClick={() => setDeleteTarget(q)}
                   >
                     🗑
                   </button>
@@ -194,6 +196,50 @@ function QuestionPreview({
           Publish Assessment
         </button>
       </div>
+
+      {deleteTarget && (
+        <div
+          className="question-preview-dialog-overlay"
+          onClick={() => setDeleteTarget(null)}
+        >
+          <div
+            className="question-preview-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="question-preview-delete-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2 id="question-preview-delete-title" className="question-preview-dialog-heading">
+              Confirm Deletion
+            </h2>
+            <p className="question-preview-dialog-text">
+              Are you sure you want to delete this question?
+            </p>
+            <p className="question-preview-dialog-question">
+              {(deleteTarget.text || '').trim() || 'Untitled question'}
+            </p>
+            <div className="question-preview-dialog-actions">
+              <button
+                type="button"
+                className="question-preview-dialog-cancel"
+                onClick={() => setDeleteTarget(null)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="question-preview-dialog-confirm"
+                onClick={() => {
+                  handleDelete(deleteTarget.id);
+                  setDeleteTarget(null);
+                }}
+              >
+                I want to delete this question
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
