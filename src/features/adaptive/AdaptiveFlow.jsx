@@ -11,17 +11,14 @@ export default function AdaptiveFlow() {
   // Tracking the current screen, selected exam and saved draft
   const [screen, setScreen] = useState("dashboard");
   const [exam, setExam] = useState("");
-  const [draft, setDraft] = useState(() => {
-  try {
-    return JSON.parse(localStorage.getItem("adaptiveAssessmentDraft"));
-  } catch {
-    return null;
-  }
-});
+  const [draft, setDraft] = useState(null);
+  // The question whose edit menu should open when the editor appears
+  const [editQuestionId, setEditQuestionId] = useState(null);
 
   // Get the selected course
-  const course =
-   exam === "Chemistry Exam 1" ? "CHEM 4321.01" : "BIO 4321.01";
+  const course = draft?.course || (
+    exam === "Chemistry Exam 1" ? "CHEM 4321.01" : "BIO 4321.01"
+  );
 
   // Format editor questions for the preview
   const previewQuestions = (draft?.questions?.[course] || []).map((q) => ({
@@ -44,6 +41,19 @@ export default function AdaptiveFlow() {
     }));
   };
 
+  // Remove a question from the draft as soon as it is deleted in the preview
+  const deleteFromDraft = (id) => {
+    setDraft((previous) => ({
+      ...previous,
+      questions: {
+        ...previous.questions,
+        [course]: (previous.questions?.[course] || []).filter(
+          (q) => q.id !== id
+        ),
+      },
+    }));
+  };
+
   return (
     <>
       {/*Dashboard - Select an exam*/}
@@ -51,6 +61,7 @@ export default function AdaptiveFlow() {
         <AdaptiveDashboard
           onSelectExam={(name) => {
             setExam(name);
+            setEditQuestionId(null);
             setScreen("editor");
           }}
         />
@@ -63,21 +74,12 @@ export default function AdaptiveFlow() {
             key={exam}
             initialCourse={course}
             initialQuestions={draft?.questions}
-           onSaveDraft={(data) => {
-              const savedDraft = {
-                ...data,
-                draftSaved: true,
-              };
-
-              localStorage.setItem(
-                "adaptiveAssessmentDraft",
-                JSON.stringify(savedDraft)
-              );
-
-              setDraft(savedDraft);
-            }}
+            initialPoints={draft?.points}
+            openEditId={editQuestionId}
+            onSaveDraft={setDraft}
             onPreview={(data) => {
               setDraft(data);
+              setEditQuestionId(null);
               setScreen("preview");
             }}
             
@@ -95,8 +97,15 @@ export default function AdaptiveFlow() {
           course={course}
           examName={exam}
           questions={previewQuestions}
-          onBack={() => setScreen("editor")}
-          onEdit={() => setScreen("editor")}
+          onBack={() => {
+            setEditQuestionId(null);
+            setScreen("editor");
+          }}
+          onEdit={(question) => {
+            setEditQuestionId(question.id);
+            setScreen("editor");
+          }}
+          onDelete={deleteFromDraft}
           onSaveDraft={savePreview}
           onPublish={(list) => {
             savePreview(list);

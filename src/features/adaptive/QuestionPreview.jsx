@@ -37,6 +37,7 @@ function QuestionPreview({
   questions,
   onBack,
   onEdit,
+  onDelete,
   onSaveDraft,
   onPublish,
 }) {
@@ -45,6 +46,8 @@ function QuestionPreview({
 
   const handleDelete = (id) => {
     setList(list.filter((q) => q.id !== id));
+    //tell the parent so the editor loses the question too
+    onDelete && onDelete(id);
   };
 
   const totalPoints = list.reduce((sum, q) => sum + getPoints(q), 0);
