@@ -725,3 +725,37 @@ cursor: pointer;
     transform: translateY(0);
   }
 }
+
+/* Bottom navigation buttons */
+.lockdown-setup__bottom-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  gap: 16px;
+}
+
+/* Previous button - outlined purple */
+.lockdown-setup__previous {
+  background: #FFFFFF;
+  color: #5559A6;
+  border: 1px solid #5559A6;
+  border-radius: 9px;
+  padding: 11px 22px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lockdown-setup__previous:hover {
+  background: #E5E2F8;
+}
+
+/* Stack buttons on smaller screens */
+@media (max-width: 700px) {
+  .lockdown-setup__bottom-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

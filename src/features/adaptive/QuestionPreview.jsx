@@ -37,36 +37,99 @@ function QuestionPreview({
   questions,
   onBack,
   onEdit,
+  onDelete,
   onSaveDraft,
   onPublish,
+  draftSaved: initialDraftSaved = false,
 }) {
-  //list for Delete
+  // Current questions shown on the review page
   const [list, setList] = useState(questions || SAMPLE_QUESTIONS);
+
+const [confirmationType, setConfirmationType] = useState(null);
+const [draftSaved, setDraftSaved] = useState(initialDraftSaved);
+const [saveMessage, setSaveMessage] = useState("");
+const [deleteTarget, setDeleteTarget] = useState(null);
 
   const handleDelete = (id) => {
     setList(list.filter((q) => q.id !== id));
+    //tell the parent so the editor loses the question too
+    onDelete && onDelete(id);
   };
 
   const totalPoints = list.reduce((sum, q) => sum + getPoints(q), 0);
   const incomplete = list.filter((q) => getProblems(q).length > 0);
   const canPublish = list.length > 0 && incomplete.length === 0;
 
+  const handleSaveDraft = () => {
+  onSaveDraft && onSaveDraft(list);
+  setDraftSaved(true);
+  setSaveMessage("Draft saved successfully!");
+
+  setTimeout(() => setSaveMessage(""), 3000);
+};
+
   const handlePublish = () => {
     if (!canPublish) return;
+    setConfirmationType('publish');
+  };
+
+  const confirmPublish = () => {
     onPublish && onPublish(list);
+    setConfirmationType(null);
   };
 
   return (
     <div className="question-preview">
-      <button type="button" className="question-preview-back" onClick={onBack}>
-        ← Adaptive Assessments
-      </button>
+      <div className="question-preview-header">
+        <div>
+          <div className="question-preview-title-row">
+          <h1 className="question-preview-title">Review Questions</h1>
+          {draftSaved && (
+            <span className="question-preview-draft-status">Draft</span>
+          )}
+        </div>
 
-      <h1 className="question-preview-title">Review Questions</h1>
-      <p className="question-preview-subtitle">
-        {course} - {examName}. Review your questions and see how question
-        difficulty changes based on student performance before publishing.
-      </p>
+        {saveMessage && (
+  <div
+    className="question-preview-toast"
+    role="status"
+    aria-live="polite"
+  >
+    <span className="question-preview-toast-icon">✓</span>
+
+    <div className="question-preview-toast-content">
+      <strong>Draft saved successfully!</strong>
+      <small>Your changes have been saved.</small>
+    </div>
+
+    <button
+      type="button"
+      className="question-preview-toast-close"
+      aria-label="Close notification"
+      onClick={() => setSaveMessage("")}
+    >
+      ×
+    </button>
+  </div>
+)}
+          <p className="question-preview-subtitle">
+            {course} - {examName}. Review your questions and see how question
+            difficulty changes based on student performance before publishing.
+          </p>
+        </div>
+
+        <div className="question-preview-header-actions">
+         
+
+          <button
+            type="button"
+            className="question-preview-button"
+            onClick={handleSaveDraft}
+          >
+            Save Draft
+          </button>
+        </div>
+      </div>
 
       <div className="question-preview-columns">
         <section className="question-preview-card">
@@ -116,7 +179,7 @@ function QuestionPreview({
                     {missingText ? 'No question text' : q.text}
                   </p>
                   <span
-                    className={`question-preview-pill question-preview-pill--${q.difficulty.toLowerCase()}`}
+                  className={`question-preview-pill question-preview-pill--${(q.difficulty || 'Easy').toLowerCase()}`}
                   >
                     {q.difficulty}
                   </span>
@@ -145,7 +208,7 @@ function QuestionPreview({
                     className="question-preview-icon-button question-preview-icon-button--delete"
                     title="Delete question"
                     aria-label={`Delete question: ${q.text}`}
-                    onClick={() => handleDelete(q.id)}
+                    onClick={() => setDeleteTarget(q)}
                   >
                     🗑
                   </button>
@@ -176,11 +239,16 @@ function QuestionPreview({
         </div>
       )}
 
-      {/*action button placement right*/}
+         {/* Bottom navigation */}
       <div className="question-preview-actions">
-        <button type="button" className="question-preview-button" onClick={() => onSaveDraft && onSaveDraft(list)}>
-          Save Draft
+        <button
+          type="button"
+          className="question-preview-previous"
+          onClick={onBack}
+        >
+          Previous
         </button>
+
         <button
           type="button"
           className="question-preview-button question-preview-button--primary"
@@ -191,6 +259,100 @@ function QuestionPreview({
           Publish Assessment
         </button>
       </div>
+      {confirmationType && (
+        <div
+          className="question-preview-dialog-overlay"
+          onClick={() => setConfirmationType(null)}
+        >
+          <div
+            className="question-preview-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2 className="question-preview-dialog-heading">
+              {confirmationType === 'draft'
+                ? 'Draft Saved Successfully'
+                : 'Confirm Publication'}
+            </h2>
+
+            <p className="question-preview-dialog-text">
+              {confirmationType === 'draft'
+                ? 'Your assessment changes have been saved as a draft.'
+                : 'Are you sure you want to publish this adaptive assessment?'}
+            </p>
+
+            <div className="question-preview-dialog-actions">
+              {confirmationType === 'publish' && (
+                <button
+                  type="button"
+                  className="question-preview-dialog-cancel"
+                  onClick={() => setConfirmationType(null)}
+                >
+                  Cancel
+                </button>
+              )}
+
+              <button
+                type="button"
+                className="question-preview-dialog-confirm"
+                onClick={() => {
+                  if (confirmationType === 'publish') {
+                    confirmPublish();
+                  } else {
+                    setConfirmationType(null);
+                  }
+                }}
+              >
+                {confirmationType === 'draft' ? 'Got it' : 'Publish Assessment'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {deleteTarget && (
+        <div
+          className="question-preview-dialog-overlay"
+          onClick={() => setDeleteTarget(null)}
+        >
+          <div
+            className="question-preview-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="question-preview-delete-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2 id="question-preview-delete-title" className="question-preview-dialog-heading">
+              Confirm Deletion
+            </h2>
+            <p className="question-preview-dialog-text">
+              Are you sure you want to delete this question?
+            </p>
+            <p className="question-preview-dialog-question">
+              {(deleteTarget.text || '').trim() || 'Untitled question'}
+            </p>
+            <div className="question-preview-dialog-actions">
+              <button
+                type="button"
+                className="question-preview-dialog-cancel"
+                onClick={() => setDeleteTarget(null)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="question-preview-dialog-confirm"
+                onClick={() => {
+                  handleDelete(deleteTarget.id);
+                  setDeleteTarget(null);
+                }}
+              >
+                I want to delete this question
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

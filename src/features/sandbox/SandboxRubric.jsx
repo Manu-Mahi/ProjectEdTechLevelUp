@@ -19,6 +19,12 @@ const SAMPLE_RUBRIC = [{
     points: 20
 }];
 
+//keeps only the digits and drops leading zeros (025 becomes 25)
+const cleanPoints = (value) => {
+    const digits = String(value).replace(/\D/g, '');
+    return digits === '' ? '' : parseInt(digits, 10);
+};
+
 function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
     const [critList, setCritList] = useState(rubric || SAMPLE_RUBRIC);
     const [newDesc, setNewDesc] = useState('');
@@ -32,6 +38,13 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
     const numResources = project?.resources?.length || 0;
     const numGroups = groups?.length || 0;
     const [dueDateValid, setDueDateValid] = useState(dueDate>=currentDate);
+    //total is worked out from the list every time so it never falls behind
+    //const totalPoints = critList.reduce((sum, c) => sum + (Number(c.points) || 0), 0);
+
+    //the summary stays off until the rubric is complete
+    const hasBlankDescription = critList.some((c) => !c.description.trim());
+    const canContinue = critList.length > 0 && !hasBlankDescription && (totalPoints > 0 && totalPoints !== null);
+
     const [dueDateFormatted, setDueDateFormatted]= useState(dueDateState.toLocaleString());
 
     const handleAdd = () => {
@@ -39,17 +52,14 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
         setCritList([...critList, {id: nextId, description, points: 0}]);
         setNextId(nextId + 1);
         setNewDesc('');
-        handleTotalPointsChange();
     }
 
     const handleRemove = (id) => {
         setCritList(critList.filter((c) => c.id !== id));
-        handleTotalPointsChange();
     }
 
-    const handlePointsChange = (id, newPoints) => {
-        setCritList(critList.map((c) => c.id === id ? {...c, points: newPoints} : c));
-        handleTotalPointsChange();
+    const handlePointsChange = (id, value) => {
+        setCritList(critList.map((c) => c.id === id ? {...c, points: cleanPoints(value)} : c));
     }
 
     const handleDescriptionChange = (id, newDescription) => {
@@ -89,23 +99,6 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
             <div className="sandbox-rubric-content">
                 <div className="sandbox-rubric-criteria">
                     <h2 className="sandbox-rubric-criteria-title">Criteria</h2>
-                    {(!dueDateValid ||!allCritPtsValid()||critList.length<=0) &&
-                        <div className = "sandbox-rubric-warning">
-                            <p><strong>Warning:</strong> Cannot proceed because</p>
-                            <ul>
-                                {!dueDateValid &&
-                                    <li className="sandbox-rubric-warning-msg">Due date may not occur in the past</li>
-                                }
-                                {!allCritPtsValid() &&
-                                    <li className="sandbox-rubric-warning-msg">All point values must be greater than 0</li>
-                                }
-                                {critList.length<=0 &&
-                                    <li className="sandbox-rubric-warning-msg">Must have at least one criterion</li>
-                                }
-                            </ul>
-                        </div>
-
-                    }
                     <div className="sandbox-rubric-due-header">
                         <label>Due:  
                             <input
@@ -123,7 +116,7 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
                             />
                         </label>
                     </div>
-                    <p>{dueDateState.toLocaleString()}</p>
+                    <p>{/*dueDateState.toLocaleString()*/}</p>
                     <div className="sandbox-rubric-criteria-header">
                         <span className="sandbox-rubric-description-header">Description</span>
                         <span className="sandbox-rubric-points-header">Points</span>
@@ -136,31 +129,32 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
                         <div key={criterion.id} className="sandbox-rubric-criterion">
                             <input
                                 type="text"
-                                className="sandbox-rubric-description"
+                                className={`sandbox-rubric-description${
+                                    !criterion.description.trim() ? ' sandbox-rubric-description--missing' : ''
+                                }`}
                                 value={criterion.description}
-                                onChange={
-                                    (e) => {handleDescriptionChange(criterion.id, e.target.value)}
-                                }
+                                onChange={(e) => handleDescriptionChange(criterion.id, e.target.value)}
                             />
                             <input
                                 type="number"
+                                min="1"
                                 className="sandbox-rubric-points"
                                 value={criterion.points}
-                                min = {0}
-                                onChange={(e) => {handlePointsChange(criterion.id, parseInt(e.target.value) || null);}}
-                                onMouseMove= {(e)=>{handlePointsChange(criterion.id, parseInt(e.target.value) || null);}}
-                                onFocus= {(e)=>{handlePointsChange(criterion.id, parseInt(e.target.value) || null);}}
-                                onKeyDown={(e)=>{handlePointsChange(criterion.id, parseInt(e.target.value) || null);}}
-                                onKeyUp= {(e)=>{handlePointsChange(criterion.id, parseInt(e.target.value) || null);}}
-                                onClick= {(e)=>{handlePointsChange(criterion.id, parseInt(e.target.value) || null);}}
+                                onKeyDown={(e) => {
+                                    if (['e', 'E', '+', '-', '.'].includes(e.key)) e.preventDefault();
+                                }}
+                                onChange={(e) => {
+                                    //rewrite the box right away so 025 shows as 25
+                                    const cleaned = cleanPoints(e.target.value);
+                                    e.target.value = cleaned === '' ? '' : String(cleaned);
+                                    handlePointsChange(criterion.id, cleaned);
+                                }}
+                                aria-label={`Points for ${criterion.description}`}
                             />
-
                             <button
                                 className="sandbox-rubric-remove"
-                                onClick={() => {
-                                    handleRemove(criterion.id)
-                                    handleTotalPointsChange()
-                                }}
+                                onClick={() => handleRemove(criterion.id)}
+                                aria-label={`Remove ${criterion.description}`}
                             >
                                 🗑
                             </button>
@@ -176,17 +170,32 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
                     </button>
                     </div>
                 </div>
+
+                {/*tells the user why the summary button is off*/}
+                {!canContinue && (
+                    <div className="sandbox-rubric-validation" role="alert">
+                        <strong>Before you continue</strong>
+                        <ul>
+                            {critList.length === 0 && <li>Add at least one criterion.</li>}
+                            {hasBlankDescription && <li>Every criterion needs a description.</li>}
+                            {critList.length > 0 && (totalPoints == 0) && (
+                                <li>The total points must be more than 0.</li>
+                            )}
+                            {!dueDateValid && <li>Due date cannot be in the past.</li>}
+                        </ul>
+                    </div>
+                )}
                 
                 <div className="sandbox-rubric-navigation">
                     <button className="sandbox-rubric-back" onClick={() => onPrevious&&onPrevious()}>
                         Return to Group Management
                     </button>
-                    <button 
+                    <button
                         className="sandbox-rubric-next"
-                        disabled = {!dueDateValid || !allCritPtsValid() || critList.length<=0} 
-                        onClick={()=>setShowConfirmationModal(true)}
-                        >
-                            View Project Summary
+                        disabled={!canContinue}
+                        onClick={() => canContinue && setShowConfirmationModal(true)}
+                    >
+                        View Project Summary
                     </button>
                 </div>
             </div>
@@ -230,7 +239,10 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
                             className="sandbox-confirmation-navigation-button sandbox-rubric-confirmation-complete"
                             onClick={() => {
                                 setShowConfirmationModal(false);
-                                onNext && onNext({rubric: critList, dueDate: dueDateState});
+                                onNext && onNext({
+                                    rubric: critList.map((c) => ({...c, points: Number(c.points) || 0})),
+                                    dueDate: dueDateState
+                                });
                             }}>Complete Sandbox Experience</button>
                         </div>
                     </div>

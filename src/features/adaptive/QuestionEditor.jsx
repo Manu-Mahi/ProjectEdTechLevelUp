@@ -60,40 +60,110 @@ const emptyQuestion = {
   explanation: "",
 };
 
+// Turn a saved question into the values shown in the question form.
+const questionToForm = (question) => ({
+  question: question.question,
+  source: question.source,
+  // Older questions can have fewer than four choices, so pad with blanks.
+  options: [
+    ...question.options,
+    ...Array(Math.max(0, 4 - question.options.length)).fill(""),
+  ],
+  correctAnswer: question.correctAnswer,
+  explanation: question.explanation || "",
+});
 
-function QuestionEditor({ //props for question editor
+// Check the question form and return an error message for each problem.
+const validateForm = (data) => {
+  const found = {};
+  const filled = data.options.filter((option) => option.trim());
+
+  if (!data.question.trim()) {
+    found.question = "Enter the question text.";
+  }
+
+  if (filled.length < data.options.length) {
+    found.options = "Fill in all four answer choices.";
+    found.blankOptions = data.options
+      .map((option, index) => (option.trim() ? -1 : index))
+      .filter((index) => index !== -1);
+  } else {
+    const unique = new Set(filled.map((option) => option.trim().toLowerCase()));
+    if (unique.size !== filled.length) {
+      found.options = "Each answer choice must be different.";
+    }
+  }
+
+  if (!data.correctAnswer || !filled.includes(data.correctAnswer)) {
+    found.correctAnswer =
+      filled.length < data.options.length
+        ? "Fill in the answer choices, then pick the correct one."
+        : "Choose the correct answer.";
+  }
+
+  return found;
+};
+
+
+function QuestionEditor({
   onSaveDraft,
   onPreview,
+  onPrevious,
+  draftSaved = false,
   initialQuestions,
+  initialPoints,
+  openEditId,
   initialCourse = "BIO 4321.01",
   dueDate = "10/16",
 }) {
   const [selectedCourse, setSelectedCourse] = useState(initialCourse);
 
-  const [questions, setQuestions] = useState(() => ({
-    ...startingQuestions,
-    ...(initialQuestions || {}),
+  // The questions the editor starts with (saved ones replace the samples).
+  const startingState = { ...startingQuestions, ...(initialQuestions || {}) };
+
+  // If the preview asked to edit a question, find it so its form opens first.
+  const questionToOpen =
+    openEditId != null
+      ? (startingState[initialCourse] || []).find((q) => q.id === openEditId)
+      : undefined;
+
+  const [questions, setQuestions] = useState(() => startingState);
+
+  // Start from the saved points so they do not reset after the preview.
+  const [points, setPoints] = useState(() => ({
+    ...startingPoints,
+    ...(initialPoints || {}),
   }));
 
-  const [points, setPoints] = useState(startingPoints);
-
   const [showAddOptions, setShowAddOptions] = useState(false);
-  const [showQuestionEditor, setShowQuestionEditor] = useState(false);
+  const [showQuestionEditor, setShowQuestionEditor] = useState(
+    Boolean(questionToOpen)
+  );
   const [showUpload, setShowUpload] = useState(false);
 
-  const [selectedDifficulty, setSelectedDifficulty] = useState("Easy");
-  const [editingId, setEditingId] = useState(null);
+  const [selectedDifficulty, setSelectedDifficulty] = useState(
+    questionToOpen ? questionToOpen.difficulty : "Easy"
+  );
+  const [editingId, setEditingId] = useState(
+    questionToOpen ? questionToOpen.id : null
+  );
 
-  const [formData, setFormData] = useState(emptyQuestion);
+  const [formData, setFormData] = useState(
+    questionToOpen ? questionToForm(questionToOpen) : emptyQuestion
+  );
   const [selectedFile, setSelectedFile] = useState(null);
   const [saveMessage, setSaveMessage] = useState("");
-  const [isDraftSaved, setIsDraftSaved] = useState(false);
+  const [isDraftSaved, setIsDraftSaved] = useState(draftSaved);
 
   // Which add-question choice is picked ("manual" or "upload").
   const [addChoice, setAddChoice] = useState(null);
   // Confirmation shown under a points box after it is saved.
   const [pointsSaved, setPointsSaved] = useState({});
   const pointsTimers = useRef({});
+  // Error messages shown in the question form.
+  const [errors, setErrors] = useState({});
+  // The question waiting for delete confirmation.
+  const [deleteTarget, setDeleteTarget] = useState(null);
 
   const courseQuestions = questions[selectedCourse] || [];
 
@@ -108,6 +178,7 @@ function QuestionEditor({ //props for question editor
   const handleManualEntry = () => {
     setFormData(emptyQuestion);
     setEditingId(null);
+    setErrors({});
     setShowAddOptions(false);
     setShowQuestionEditor(true);
   };
@@ -116,6 +187,12 @@ function QuestionEditor({ //props for question editor
   const closeAddOptions = () => {
     setShowAddOptions(false);
     setAddChoice(null);
+  };
+
+  // Close the question form and clear its error messages.
+  const closeQuestionEditor = () => {
+    setShowQuestionEditor(false);
+    setErrors({});
   };
 
   // Continue with whichever choice was picked.
@@ -132,16 +209,11 @@ function QuestionEditor({ //props for question editor
 
   // Open an existing question for editing.
   const handleEdit = (question) => {
-    setFormData({
-      question: question.question,
-      source: question.source,
-      options: [...question.options],
-      correctAnswer: question.correctAnswer,
-      explanation: question.explanation || "",
-    });
+    setFormData(questionToForm(question));
 
     setSelectedDifficulty(question.difficulty);
     setEditingId(question.id);
+    setErrors({});
     setShowQuestionEditor(true);
   };
 
@@ -151,29 +223,47 @@ function QuestionEditor({ //props for question editor
       ...previous,
       [field]: value,
     }));
+    setErrors((previous) => ({ ...previous, [field]: undefined }));
   };
 
   // Update an individual answer choice.
   const handleOptionChange = (index, value) => {
     setFormData((previous) => {
       const updatedOptions = [...previous.options];
+
+      // If this was the correct answer, keep the correct answer in sync.
+      const wasCorrect =
+        previous.correctAnswer !== "" &&
+        previous.correctAnswer === previous.options[index];
+
       updatedOptions[index] = value;
 
       return {
         ...previous,
         options: updatedOptions,
+        correctAnswer: wasCorrect ? value : previous.correctAnswer,
       };
     });
+    setErrors((previous) => ({
+      ...previous,
+      options: undefined,
+      blankOptions: undefined,
+      correctAnswer: undefined,
+    }));
   };
 
   // Save a new question or update an existing one.
   const handleSaveQuestion = (event) => {
     event.preventDefault();
 
-    if (!formData.question.trim()) {
-      alert("Please enter a question.");
+    const found = validateForm(formData);
+
+    if (Object.values(found).some(Boolean)) {
+      setErrors(found);
       return;
     }
+
+    setErrors({});
 
     const newQuestion = {
       ...formData,
@@ -201,13 +291,16 @@ function QuestionEditor({ //props for question editor
     setFormData(emptyQuestion);
   };
 
-  // Delete a question.
-  const handleDelete = (id) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this question?"
-    );
+  // Ask before deleting a question.
+  const requestDelete = (question) => {
+    setDeleteTarget(question);
+  };
 
-    if (!confirmed) return;
+  // Delete the question once the user confirms.
+  const handleDelete = () => {
+    if (!deleteTarget) return;
+
+    const id = deleteTarget.id;
 
     setQuestions((previous) => ({
       ...previous,
@@ -215,6 +308,8 @@ function QuestionEditor({ //props for question editor
         (question) => question.id !== id
       ),
     }));
+
+    setDeleteTarget(null);
   };
 
   // Change the points assigned to a difficulty level.
@@ -237,7 +332,11 @@ function QuestionEditor({ //props for question editor
       handlePointsChange(difficulty, value);
     }
 
-    setPointsSaved((previous) => ({ ...previous, [difficulty]: value }));
+    // The id makes the message restart its fade animation each time.
+    setPointsSaved((previous) => ({
+      ...previous,
+      [difficulty]: { value, id: Date.now() },
+    }));
     clearTimeout(pointsTimers.current[difficulty]);
     pointsTimers.current[difficulty] = setTimeout(() => {
       setPointsSaved((previous) => ({ ...previous, [difficulty]: null }));
@@ -275,64 +374,50 @@ function QuestionEditor({ //props for question editor
   return (
     <div className="question-editor">
       {/* Page heading */}
-      <div className="qe-header">
-        <div className="qe-heading">
-          <div className="qe-heading-icon">🧠</div>
+     <div className="qe-header">
+  <div className="qe-heading">
+    <div className="qe-heading-icon">🧠</div>
 
-          <div>
-            <div className="qe-title-row">
-              <h1>Adaptive Learning</h1>
+    <div>
+      <div className="qe-title-row">
+        <h1>Adaptive Learning</h1>
 
-              {isDraftSaved && (
-                <span className="qe-draft-status">Draft</span>
-              )}
+        {isDraftSaved && (
+          <span className="qe-draft-status">Draft</span>
+        )}
 
-              <div className="qe-tooltip-wrapper">
-                <button
-                  type="button"
-                  className="qe-info-icon"
-                  aria-label="About Adaptive Learning"
-                >
-                  i
-                </button>
+        <div className="qe-tooltip-wrapper">
+          <button
+            type="button"
+            className="qe-info-icon"
+            aria-label="About Adaptive Learning"
+          >
+            i
+          </button>
 
-                <div className="qe-tooltip">
-                  Assign questions by difficulty, specify point values, and define source material.
-                </div>
-              </div>
-            </div>
-
-            <p>
-              Create and organize questions by difficulty for adaptive
-              assessments.
-            </p>
+          <div className="qe-tooltip">
+            Assign questions by difficulty, specify point values, and define source material.
           </div>
         </div>
-
-        <div className="qe-header-actions">
-  <button
-    type="button"
-    className="qe-save-draft-button"
-    onClick={handleSaveDraft}
-  >
-    Save Draft
-  </button>
-
-  <button
-    type="button"
-    className="qe-preview-button"
-    onClick={() =>
-      onPreview({
-        course: selectedCourse,
-        questions,
-        points,
-      })
-    }
-  >
-    Preview Before Publishing →
-  </button>
-</div>
       </div>
+
+      <p>
+        Create and organize questions by difficulty for adaptive
+        assessments.
+      </p>
+    </div>
+  </div>
+
+  <div className="qe-header-actions">
+    <button
+      type="button"
+      className="qe-save-draft-button"
+      onClick={handleSaveDraft}
+    >
+      Save Draft
+    </button>
+  </div>
+</div>
 
      {saveMessage && (
   <div
@@ -410,9 +495,12 @@ function QuestionEditor({ //props for question editor
 
               {/* Saved confirmation (space is always reserved so nothing jumps) */}
               <p className="qe-points-status" role="status" aria-live="polite">
-                {typeof pointsSaved[difficulty] === "number" && (
-                  <span className="qe-points-status-pill">
-                    ✓ Points updated to {pointsSaved[difficulty]}
+                {pointsSaved[difficulty] && (
+                  <span
+                    key={pointsSaved[difficulty].id}
+                    className="qe-points-status-pill"
+                  >
+                    ✓ Points updated to {pointsSaved[difficulty].value}
                   </span>
                 )}
               </p>
@@ -441,7 +529,7 @@ function QuestionEditor({ //props for question editor
                       <button
                         type="button"
                         className="qe-icon-button"
-                        onClick={() => handleDelete(question.id)}
+                        onClick={() => requestDelete(question)}
                         data-tooltip="Delete question"
                         aria-label="Delete question"
                       >
@@ -469,6 +557,30 @@ function QuestionEditor({ //props for question editor
         ))}
       </div>
 
+      {/* Bottom navigation */}
+      <div className="qe-bottom-actions">
+        <button
+          type="button"
+          className="qe-back-button"
+          onClick={onPrevious}
+        >
+          Previous
+        </button>
+
+        <button
+          type="button"
+          className="qe-preview-button"
+          onClick={() =>
+            onPreview({
+              course: selectedCourse,
+              questions,
+              points,
+            })
+          }
+        >
+          Preview Before Publishing →
+        </button>
+      </div>
       {/* Choose manual entry or upload */}
       {showAddOptions && (
         <div
@@ -548,17 +660,18 @@ function QuestionEditor({ //props for question editor
       {showQuestionEditor && (
         <div
           className="qe-modal-overlay"
-          onClick={() => setShowQuestionEditor(false)}
+          onClick={closeQuestionEditor}
         >
           <form
             className="qe-modal qe-editor-modal"
             onSubmit={handleSaveQuestion}
             onClick={(event) => event.stopPropagation()}
+            noValidate
           >
             <button
               type="button"
               className="qe-modal-close"
-              onClick={() => setShowQuestionEditor(false)}
+              onClick={closeQuestionEditor}
               aria-label="Close"
             >
               ×
@@ -567,41 +680,74 @@ function QuestionEditor({ //props for question editor
             <h2>{editingId ? "Edit Question" : "Create Question"}</h2>
 
             <p className="qe-modal-description">
-              Add the question details below.
+              Add the question details below. Fields marked with * are required.
             </p>
 
-            <label htmlFor="qe-question">Question</label>
+            <label htmlFor="qe-question">
+              Question <span className="qe-required" aria-hidden="true">*</span>
+            </label>
             <textarea
               id="qe-question"
+              className={errors.question ? "qe-field--error" : ""}
               value={formData.question}
               onChange={(event) =>
                 handleFormChange("question", event.target.value)
               }
               placeholder="Enter your question..."
-              required
+              aria-invalid={Boolean(errors.question)}
+              aria-describedby={errors.question ? "qe-question-error" : undefined}
             />
+            {errors.question && (
+              <p id="qe-question-error" className="qe-field-error" role="alert">
+                {errors.question}
+              </p>
+            )}
 
-            <label>Answer choices</label>
+            <label>
+              Answer choices (all four){" "}
+              <span className="qe-required" aria-hidden="true">*</span>
+            </label>
 
             {formData.options.map((option, index) => (
               <input
                 key={index}
                 type="text"
+                className={
+                  errors.blankOptions
+                    ? errors.blankOptions.includes(index)
+                      ? "qe-field--error"
+                      : ""
+                    : errors.options
+                    ? "qe-field--error"
+                    : ""
+                }
                 value={option}
                 onChange={(event) =>
                   handleOptionChange(index, event.target.value)
                 }
                 placeholder={`Option ${String.fromCharCode(65 + index)}`}
+                aria-invalid={Boolean(errors.options)}
+                aria-describedby={errors.options ? "qe-options-error" : undefined}
               />
             ))}
+            {errors.options && (
+              <p id="qe-options-error" className="qe-field-error" role="alert">
+                {errors.options}
+              </p>
+            )}
 
-            <label htmlFor="qe-correct-answer">Correct answer</label>
+            <label htmlFor="qe-correct-answer">
+              Correct answer <span className="qe-required" aria-hidden="true">*</span>
+            </label>
             <select
               id="qe-correct-answer"
+              className={errors.correctAnswer ? "qe-field--error" : ""}
               value={formData.correctAnswer}
               onChange={(event) =>
                 handleFormChange("correctAnswer", event.target.value)
               }
+              aria-invalid={Boolean(errors.correctAnswer)}
+              aria-describedby={errors.correctAnswer ? "qe-correct-error" : undefined}
             >
               <option value="">Select correct answer</option>
               {formData.options
@@ -612,6 +758,11 @@ function QuestionEditor({ //props for question editor
                   </option>
                 ))}
             </select>
+            {errors.correctAnswer && (
+              <p id="qe-correct-error" className="qe-field-error" role="alert">
+                {errors.correctAnswer}
+              </p>
+            )}
 
             <label htmlFor="qe-source">Source label</label>
             <input
@@ -640,7 +791,7 @@ function QuestionEditor({ //props for question editor
               <button
                 type="button"
                 className="qe-back-button"
-                onClick={() => setShowQuestionEditor(false)}
+                onClick={closeQuestionEditor}
               >
                 Cancel
               </button>
@@ -650,6 +801,48 @@ function QuestionEditor({ //props for question editor
               </button>
             </div>
           </form>
+        </div>
+      )}
+
+      {/* Confirm before deleting a question */}
+      {deleteTarget && (
+        <div
+          className="qe-modal-overlay"
+          onClick={() => setDeleteTarget(null)}
+        >
+          <div
+            className="qe-modal qe-delete-modal"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="qe-delete-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2 id="qe-delete-title">Confirm Deletion</h2>
+
+            <p className="qe-modal-description">
+              Are you sure you want to delete this question?
+            </p>
+
+            <p className="qe-delete-question">{deleteTarget.question}</p>
+
+            <div className="qe-modal-footer">
+              <button
+                type="button"
+                className="qe-delete-cancel-button"
+                onClick={() => setDeleteTarget(null)}
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                className="qe-delete-confirm-button"
+                onClick={handleDelete}
+              >
+                I want to delete this question
+              </button>
+            </div>
+          </div>
         </div>
       )}
 

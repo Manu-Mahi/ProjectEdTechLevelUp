@@ -108,6 +108,7 @@ export default function SandboxSetup({
     initialData.className || classOptions[0] //Example class name- Default
   );
 
+  const [isDraftSaved, setIsDraftSaved] = useState(false);
   const [selectedGroup, setSelectedGroup] = useState(
     initialData.groupName || groupOptions[0] //Example group name - Default
   );
@@ -204,8 +205,9 @@ const [errors, setErrors] = useState({});
   // Handles confirmation
   // Saves the current setup as a draft without navigating away
 const handleSaveDraft = () => {
-  const data = getSetupData();
 
+  const data = getSetupData();
+  setIsDraftSaved(true);
   if (onConfirm) {
     onConfirm(data);
   }
@@ -287,15 +289,14 @@ const handleContinue = () => {
             <div className="sandbox-title-row">
   <h1>Sandbox Setup</h1>
 
-    {initialData.draftSaved && (
-      <span className="sandbox-draft-status">
-        Draft
-      </span>
-    )}
+  {isDraftSaved && (
+    <span className="sandbox-draft-status">
+      Draft
+    </span>
+  )}
 
   <InfoTooltip text="Set up your group project instructions and upload any resources students may need." />
 </div>
-
             <p>
               Set up instructions and resources for your group project.
             </p>
@@ -472,19 +473,15 @@ const handleContinue = () => {
         </div>
 
         <div className="sandbox-card-footer">
-          <div className="sandbox-footer-note">
-            <InfoTooltip text="You can edit your project details before moving to group management." />
-            <span>You can edit these details before continuing.</span>
-          </div>
 
           <div className="sandbox-footer-actions">
             <button
-              type="button"
-              className="sandbox-back-button"
-              onClick={handleBack}
-            >
-              Return to Sandbox Dashboard
-            </button>
+            type="button"
+            className="sandbox-back-button"
+            onClick={handleBack}
+          >
+            Previous
+          </button>
 
             <button
               type="button"

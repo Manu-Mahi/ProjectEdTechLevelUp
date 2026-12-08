@@ -8,6 +8,17 @@
     font-size: 1.1rem;
     color: #25253a;
   }
+  .sandbox-groups-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 0.4rem;
+}
+
+.sandbox-groups-header .sandbox-groups-title {
+  margin: 0;
+}
   
   .sandbox-groups-title {
     margin: 0 0 0.4rem;
@@ -127,17 +138,18 @@
   }
   
   /*buttons sit bottom right*/
-  .sandbox-groups-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 1rem;
-    margin-top: 1.5rem;
-  }
-  
+ .sandbox-groups-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 1.5rem;
+}
   .sandbox-groups-button {
     padding: 0.8rem 1.6rem;
-    border: 2px solid #5559a6;
+    border: 1px solid #5559a6;    
     border-radius: 10px;
     background: #ffffff;
     color: #5559a6;
@@ -263,7 +275,7 @@
 }
 
 .sandbox-groups-dialog-subtitle p {
-  margin: 10 px;
+  margin: 10px;
 }
 
 .sandbox-groups-dialog-list {
@@ -353,4 +365,50 @@
   border-radius: 10px;
   background: #fff4e5;
   color: #a84451;
+}
+
+/* Empty group is highlighted so it is easy to find */
+.sandbox-groups-row--empty {
+  border-color: #d6b5d0;
+  border-left-color: #a84451;
+  background: #fbf0f2;
+}
+
+/* Explains why Next is turned off */
+.sandbox-groups-validation {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #d6b5d0;
+  border-radius: 12px;
+  background: #eadce8;
+  font-size: 1rem;
+  color: #a84451;
+}
+.sandbox-groups-validation ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  color: #25253a;
+}
+
+/* Disabled buttons turn gray so they clearly can't be clicked */
+.sandbox-groups-button:disabled,
+.sandbox-groups-button.sandbox-groups-button--primary:disabled,
+.sandbox-groups-button.sandbox-groups-button--primary:disabled:hover {
+  border-color: #d6d5de;
+  background: #e8e7ed;
+  box-shadow: none;
+  color: #8d8d9c;
+  cursor: not-allowed;
+}
+@media (max-width: 600px) {
+  .sandbox-groups-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.sandbox-groups-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
