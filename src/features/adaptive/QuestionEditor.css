@@ -826,3 +826,101 @@ cursor: pointer;
     transform: translateY(-10px);
   }
 }
+
+/* Required-field errors in the Create Question form */
+.qe-required {
+  color: #A84451;
+  font-weight: 700;
+}
+
+.qe-field-error {
+  margin: -2px 0 8px;
+  color: #A84451;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.qe-editor-modal input.qe-field--error,
+.qe-editor-modal textarea.qe-field--error,
+.qe-editor-modal select.qe-field--error {
+  border-color: #A84451;
+  background: #FBF0F2;
+}
+
+.qe-editor-modal input.qe-field--error:focus,
+.qe-editor-modal textarea.qe-field--error:focus,
+.qe-editor-modal select.qe-field--error:focus {
+  outline-color: #A84451;
+}
+
+/* Delete confirmation pop-up (matches the Sandbox one) */
+.qe-delete-modal {
+  max-width: 480px;
+}
+
+.qe-delete-question {
+  margin: 0 0 4px;
+  padding: 12px 14px;
+  border-left: 4px solid #A84451;
+  border-radius: 8px;
+  background: #FBF0F2;
+  color: #292747;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.qe-delete-cancel-button,
+.qe-delete-confirm-button {
+  padding: 11px 18px;
+  border-radius: 9px;
+  background: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.qe-delete-cancel-button {
+  border: 2px solid #5559A6;
+  color: #5559A6;
+}
+
+.qe-delete-cancel-button:hover {
+  background: #E5E2F8;
+}
+
+.qe-delete-confirm-button {
+  border: 2px solid #A84451;
+  color: #A84451;
+}
+
+.qe-delete-confirm-button:hover {
+  background: #A84451;
+  color: #FFFFFF;
+}
+
+/* Points message fades out the same way it fades in */
+.qe-points-status-pill {
+  animation: qe-pill-life 4.5s ease-out forwards;
+}
+
+@keyframes qe-pill-life {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  5.5% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  94.5% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
