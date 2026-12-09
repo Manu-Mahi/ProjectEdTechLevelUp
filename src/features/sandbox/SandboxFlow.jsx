@@ -27,6 +27,24 @@ const [groups, setGroups] = useState(() => {
   }
 });
 
+const [rubric, setRubric] = useState(() => {
+  try {
+    return JSON.parse(localStorage.getItem("sandboxRubricDraft")) || {};
+  }
+  catch {
+    return {};
+  }
+})
+
+const [dueDate, setDueDate] = useState (()=>{
+  try{
+    return JSON.parse(localStorage.getItem("sandboxDueDateDraft")) || new Date();
+  }
+  catch {
+    return new Date();
+  }
+})
+
   return (
     <>
       {/* Dashboard - Select a template */}
@@ -96,16 +114,38 @@ const [groups, setGroups] = useState(() => {
         <SandboxRubric
           project={setupData}
           groups={groups}
-          rubric={setupData.rubric}
-          dueDate={setupData.dueDate}
+          rubric={rubric}
+          dueDate={dueDate}
           onPrevious={() => setScreen("groups")}
-          onNext={(updatedRubric) => {
-            setSetupData((previous) => ({
-              ...previous,
-              rubric: updatedRubric
-            }));
+          onNext={(updatedRubric, updatedDueDate) => {
+            setRubric(updatedRubric);
+            setDueDate(updatedDueDate);
             setScreen("success");
           }}
+          onSaveDraft={(updatedRubric, updatedDueDate)=>{
+            const savedRubric = [...updatedRubric]/*.map((rubric) => ({
+            ...rubric //,*/
+            //description: rubric.description.map((description) => ({ ...description })),
+            //points: rubric.points.map((points)=> ({...points}))
+            /*}))*/;
+
+            localStorage.setItem(
+              "sandboxRubricDraft",
+              JSON.stringify(savedRubric)
+            );
+
+            setRubric(savedRubric);
+
+            const savedDueDate = updatedDueDate;
+
+            localStorage.setItem(
+            "sandboxDueDateDraft",
+            JSON.stringify(savedDueDate)
+            );
+
+            setDueDate(savedDueDate);
+          }}
+          onSetup={()=>setScreen("setup")}
         />
       )}
 

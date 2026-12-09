@@ -1,11 +1,48 @@
 .sandbox-rubric{
     width: 100%;
-    height: 100%;
+    min-height: 100%;
     background: #faf9fd;
     padding: 1.5rem 2rem;
     font-size: 1.1rem;
     color: #25253a;
+    }
+    .sandbox-rubric-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 0.4rem;
+    
+    .sandbox-rubric-title-row {
+        display: flex;
+        gap: 16px;
+    }
 }
+
+.sandbox-rubric-header .sandbox-rubric-title {
+  margin: 0;
+}
+  
+  .sandbox-rubric-title {
+    margin: 0 0 0.4rem;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #202344;
+  }
+
+  .sandbox-rubric-draft-button {
+    padding: 0.8rem 1.6rem;
+    border: 1px solid #5559a6;    
+    border-radius: 10px;
+    background: #ffffff;
+    color: #5559a6;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sandbox-rubric-draft-button:hover {
+    background: #e5e2f8;
+  }
 
 .sandbox-rubric-criteria{
     flex: 1;
@@ -103,8 +140,9 @@
     width: 75%;
 }
 .sandbox-rubric-points-header{
-    max-width: 100px;
-    margin: 0 0 0.2rem;
+    width: 25%;
+    margin: 0 0.2rem 0rem 0.4rem;
+    padding-left: 20px;
 }
 .sandbox-rubric-due-header{
     padding: 0.4rem 0.9rem;
@@ -305,6 +343,19 @@
   margin: 0.5rem 0 0;
   padding-left: 1.25rem;
   color: #25253a;
+}
+
+.sandbox-rubric-confirmation-edit{
+    background-color: #ffffff;
+    border-radius: 10px;
+    color: #5559a6;
+    border: 1px solid #5559a6;
+    margin-right: 10px;
+    font-weight: 500;
+}
+
+.sandbox-rubric-confirmation-edit:hover{
+    background-color: #e5e2f8;
 }
 
 /* Disabled summary button turns gray so it clearly can't be clicked */
