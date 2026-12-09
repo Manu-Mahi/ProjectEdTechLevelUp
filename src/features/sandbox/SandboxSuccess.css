@@ -19,7 +19,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 2.25 rem;
+    font-size: 2.25rem;
     font-weight: 700;
     margin-bottom: 1.5rem;
     border-radius: 18px;
@@ -79,4 +79,20 @@
 .return-button:focus-visible {
     outline-offset: 2px;
     outline: 3px solid #E5E2F8;
+}
+
+/*main sandbox success card styling*/
+.sandbox-success-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 560px;
+    padding: 3rem 2rem;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E2F8;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(32, 35, 68, 0.06);
+    box-sizing: border-box;
 }
