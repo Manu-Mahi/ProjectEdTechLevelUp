@@ -37,13 +37,15 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
     const instructions = project?.instructions || "No instructions provided.";
     const numResources = project?.resources?.length || 0;
     const numGroups = groups?.length || 0;
-    const [dueDateValid, setDueDateValid] = useState(dueDate>=currentDate);
+    const [dueDateValid, setDueDateValid] = useState(dueDateState>=currentDate);
+    const [critPtsValid, setCritPtsValid] = useState(true);
     //total is worked out from the list every time so it never falls behind
     //const totalPoints = critList.reduce((sum, c) => sum + (Number(c.points) || 0), 0);
+    const [test, setTest] = useState(null);
 
     //the summary stays off until the rubric is complete
     const hasBlankDescription = critList.some((c) => !c.description.trim());
-    const canContinue = critList.length > 0 && !hasBlankDescription && (totalPoints > 0 && totalPoints !== null) && dueDateValid;
+    const canContinue = critList.length > 0 && !hasBlankDescription && (totalPoints > 0 && totalPoints !== null) && dueDateValid && critPtsValid;
 
     const [dueDateFormatted, setDueDateFormatted]= useState(dueDateState.toLocaleString());
 
@@ -70,13 +72,13 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
     const handleTotalPointsChange = () => {
         const total = critList.reduce((sum, c)=>sum+c.points, 0);
         setTotalPoints(total);
-        allCritPtsValid();
+        setCritPtsValid(allCritPtsValid());
 
     }
 
-    const handleDueDateChange = (newDueDate = dueDateState) =>{
+    const handleDueDateChange = (newDueDate) =>{
         setDueDate(new Date (newDueDate));
-        setDueDateValid (dueDateState.toISOString() >= currentDate.toISOString());
+        setDueDateValid ((!isNaN(Date.parse(newDueDate))) && (dueDateState.toISOString() >= currentDate.toISOString()));
         setDueDateFormatted(dueDateState.toLocaleString());
     }
 
@@ -92,9 +94,17 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
     return (
         <div className="sandbox-rubric"
             onMouseMove = {()=>{
-                handleTotalPointsChange()
-                handleDueDateChange()
-            }}>
+                handleTotalPointsChange();
+                handleDueDateChange(dueDateState);
+            }}
+            onKeyDown = {()=>{
+                handleTotalPointsChange();
+                handleDueDateChange(dueDateState);
+            }}
+            onHover = {()=>{
+                handleTotalPointsChange();
+                handleDueDateChange(dueDateState);
+            }}> 
             <h1 className="sandbox-rubric-title">Project Rubric</h1>
             <div className="sandbox-rubric-content">
                 <div className="sandbox-rubric-criteria">
@@ -106,17 +116,23 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
                                 className="sandbox-rubric-due-date"
                                 placeholder={dueDateFormatted}
                                 //value={dueDateFormatted}
-                                onChange={(e) => {handleDueDateChange(e.target.value);}}
-                                onClick={(e) => {handleDueDateChange(e.target.value);}}
-                                onKeyDown={(e) => {handleDueDateChange(e.target.value);}}
-                                onKeyUp={(e) => {handleDueDateChange(e.target.value);}}
-                                onMouseMove={(e) => {handleDueDateChange(e.target.value);}}
-                                onFocus={(e) => {handleDueDateChange(e.target.value);}}
-                                onHover={(e) => {handleDueDateChange(e.target.value);}}
+                                onChange={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
+                                onClick={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
+                                onKeyDown={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
+                                onKeyUp={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
+                                onMouseMove={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
+                                onFocus={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
+                                onHover={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
                             />
                         </label>
                     </div>
-                    <p>{/*dueDateState.toLocaleString()*/}</p>
+                    {false && 
+                    <div>
+                        <p>Value of test: {Date.parse((test))}</p>
+                        <p>Date Value of Test: {new Date (test).toLocaleDateString()}</p>
+                        <p>dueDateState Value: {dueDateState.toLocaleString()}</p>
+                        <p>dueDateValid Value: {dueDateValid}</p>
+                    </div>}
                     <div className="sandbox-rubric-criteria-header">
                         <span className="sandbox-rubric-description-header">Description</span>
                         <span className="sandbox-rubric-points-header">Points</span>
@@ -158,6 +174,7 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
                             >
                                 🗑
                             </button>
+
                         </div>
                     ))}
                     <div className= "sandbox-rubric-total">Total Points: {totalPoints}</div>
@@ -181,7 +198,8 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
                             {critList.length > 0 && (totalPoints == 0) && (
                                 <li>The total points must be more than 0.</li>
                             )}
-                            {!dueDateValid && <li>Due date cannot be in the past.</li>}
+                            {!dueDateValid && <li>Due date must be a valid future date.</li>}
+                            {!critPtsValid && <li>One or more criteria do not have a valid point value. Points must be greater than 0.</li>}
                         </ul>
                     </div>
                 )}
