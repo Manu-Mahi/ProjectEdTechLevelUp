@@ -29,62 +29,116 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
     const [critList, setCritList] = useState(rubric || SAMPLE_RUBRIC);
     const [newDesc, setNewDesc] = useState('');
     const [nextId, setNextId] = useState(100);
-    const [dueDateState, setDueDate] = useState(dueDate || new Date());
+    const [totalPoints, setTotalPoints] = useState(critList.reduce((sum, c) => sum +  Number(c.points||0), 0));
+    const currentDate = new Date();
+    const [dueDateState, setDueDate] = useState(dueDate || currentDate);
     const [showConfirmationModal, setShowConfirmationModal] = useState(false);
     const projectTitle = project?.projectTitle || "Untitled Project";
     const instructions = project?.instructions || "No instructions provided.";
     const numResources = project?.resources?.length || 0;
     const numGroups = groups?.length || 0;
-
+    const [dueDateValid, setDueDateValid] = useState(dueDateState>=currentDate);
+    const [critPtsValid, setCritPtsValid] = useState(true);
     //total is worked out from the list every time so it never falls behind
-    const totalPoints = critList.reduce((sum, c) => sum + (Number(c.points) || 0), 0);
+    //const totalPoints = critList.reduce((sum, c) => sum + (Number(c.points) || 0), 0);
+    const [test, setTest] = useState(null);
 
     //the summary stays off until the rubric is complete
     const hasBlankDescription = critList.some((c) => !c.description.trim());
-    const canContinue = critList.length > 0 && !hasBlankDescription && totalPoints > 0;
+    const canContinue = critList.length > 0 && !hasBlankDescription && (totalPoints > 0 && totalPoints !== null) && dueDateValid && critPtsValid;
 
-    const dueDateFormatted = dueDateState.toISOString().split('T')[0];
+    const [dueDateFormatted, setDueDateFormatted]= useState(dueDateState.toLocaleString());
 
     const handleAdd = () => {
         const description = newDesc.trim() || `New Criterion`;
         setCritList([...critList, {id: nextId, description, points: 0}]);
         setNextId(nextId + 1);
         setNewDesc('');
+        handleTotalPointsChange();
     }
 
     const handleRemove = (id) => {
         setCritList(critList.filter((c) => c.id !== id));
+        handleTotalPointsChange();
     }
 
     const handlePointsChange = (id, value) => {
         setCritList(critList.map((c) => c.id === id ? {...c, points: cleanPoints(value)} : c));
+        handleTotalPointsChange();
     }
 
     const handleDescriptionChange = (id, newDescription) => {
         setCritList(critList.map((c) => c.id === id ? {...c, description: newDescription} : c));
+        handleTotalPointsChange();
     }
 
+    const handleTotalPointsChange = () => {
+        const total = critList.reduce((sum, c)=>sum + Number(c.points || 0), 0);
+        setTotalPoints(total);
+        setCritPtsValid(allCritPtsValid());
+
+    }
+
+    const handleDueDateChange = (newDueDate) =>{
+        setDueDate(new Date (newDueDate));
+        setDueDateValid ((!isNaN(Date.parse(newDueDate))) && (dueDateState.toISOString() >= currentDate.toISOString()));
+        setDueDateFormatted(dueDateState.toLocaleString());
+    }
+
+    const allCritPtsValid = () =>{
+        for (let i = 0; i<critList.length; i ++){
+            if (critList[i].points<=0 || critList[i].points == null){
+                return false;
+            }
+        }
+        return true;
+    }
 
     return (
-        <div className="sandbox-rubric">
+        <div className="sandbox-rubric"
+            onMouseMove = {()=>{
+                handleTotalPointsChange();
+                handleDueDateChange(dueDateState);
+            }}
+            onKeyDown = {()=>{
+                handleTotalPointsChange();
+                handleDueDateChange(dueDateState);
+            }}
+            onHover = {()=>{
+                handleTotalPointsChange();
+                handleDueDateChange(dueDateState);
+            }}>
             <h1 className="sandbox-rubric-title">Project Rubric</h1>
             <div className="sandbox-rubric-content">
                 <div className="sandbox-rubric-criteria">
                     <h2 className="sandbox-rubric-criteria-title">Criteria</h2>
+                    <div className="sandbox-rubric-due-header">
+                        <label>Due:  
+                            <input
+                                type="datetime-local"
+                                className="sandbox-rubric-due-date"
+                                placeholder={dueDateFormatted}
+                                //value={dueDateFormatted}
+                                onChange={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
+                                onClick={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
+                                onKeyDown={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
+                                onKeyUp={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
+                                onMouseMove={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
+                                onFocus={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
+                                onHover={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
+                            />
+                        </label>
+                    </div>
+                    {false && 
+                    <div>
+                        <p>Value of test: {Date.parse((test))}</p>
+                        <p>Date Value of Test: {new Date (test).toLocaleDateString()}</p>
+                        <p>dueDateState Value: {dueDateState.toLocaleString()}</p>
+                        <p>dueDateValid Value: {dueDateValid}</p>
+                    </div>}
                     <div className="sandbox-rubric-criteria-header">
                         <span className="sandbox-rubric-description-header">Description</span>
                         <span className="sandbox-rubric-points-header">Points</span>
-                        <span className="sandbox-rubric-due-header">
-                            Due <input
-                                type="date"
-                                className="sandbox-rubric-due-date"
-                                value={dueDateFormatted}
-                                onChange={(e) => {
-                                    const newDueDate = new Date(e.target.value);
-                                    setDueDate(newDueDate);
-                                }}
-                            />
-                        </span>
                     </div>
                     {critList.length === 0 && (
                         <p className="sandbox-rubric-empty">No criteria yet.</p>
@@ -123,6 +177,7 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
                             >
                                 🗑
                             </button>
+
                         </div>
                     ))}
                     <div className= "sandbox-rubric-total">Total Points: {totalPoints}</div>
@@ -146,6 +201,8 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext}) {
                             {critList.length > 0 && totalPoints === 0 && (
                                 <li>The total points must be more than 0.</li>
                             )}
+                            {!dueDateValid && <li>Due date must be a valid future date.</li>}
+                            {!critPtsValid && <li>One or more criteria do not have a valid point value. Points must be greater than 0.</li>}
                         </ul>
                     </div>
                 )}
