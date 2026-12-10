@@ -27,7 +27,9 @@ const cleanPoints = (value) => {
 };
 
 function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext, onSaveDraft, onSetup}) {
-    const [critList, setCritList] = useState(rubric || SAMPLE_RUBRIC);
+    const [critList, setCritList] = useState(
+        Array.isArray(rubric) ? rubric : SAMPLE_RUBRIC
+    );
     const [newDesc, setNewDesc] = useState('');
     const [nextId, setNextId] = useState(100);
     const [totalPoints, setTotalPoints] = useState(critList.reduce((sum, c) => sum +  Number(c.points||0), 0));
@@ -84,7 +86,7 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext, on
     }
 
     const handleDueDateChange = (newDueDate) =>{
-        setDueDate(new Date (newDueDate));
+        setDueDate(new Date (Date.parse(newDueDate)));
         setDueDateValid ((!isNaN(Date.parse(newDueDate))) && (dueDateState.toISOString() >= currentDate.toISOString()));
         setDueDateFormatted(dueDateState.toLocaleString());
     }
@@ -167,7 +169,7 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext, on
                                 type="datetime-local"
                                 className="sandbox-rubric-due-date"
                                 //placeholder={dueDateFormatted}
-                                value= {dueDateState.toISOString().slice(0,16)}
+                                value= { !isNaN(dueDateState)?dueDateState.toISOString().slice(0,16) : ""}
                                 onChange={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
                                 onClick={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}
                                 onKeyDown={(e) => {handleDueDateChange(e.target.value); setTest(e.target.value);}}

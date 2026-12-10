@@ -29,10 +29,10 @@ const [groups, setGroups] = useState(() => {
 
 const [rubric, setRubric] = useState(() => {
   try {
-    return JSON.parse(localStorage.getItem("sandboxRubricDraft")) || {};
+    return Array.isArray(JSON.parse(localStorage.getItem("sandboxRubricDraft"))) || null;
   }
   catch {
-    return {};
+    return null;
   }
 })
 
