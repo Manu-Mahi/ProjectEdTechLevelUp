@@ -336,7 +336,7 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext, on
                             <button 
                             className="sandbox-confirmation-navigation-button sandbox-rubric-confirmation-back"
                             onClick={() => setShowConfirmationModal(false)}>
-                                Cancel
+                                Close
                             </button>
                             <button 
                             className="sandbox-confirmation-navigation-button sandbox-rubric-confirmation-complete"
