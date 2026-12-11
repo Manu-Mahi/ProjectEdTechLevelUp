@@ -30,9 +30,7 @@ EdTech LevelUp is an educational assessment platform designed to help older prof
 ---
 ### How to access the website
 
-No login required to access prototype
-
-Viewing Note: For the best laptop layout view the website at 50% browser zoom if needed.
+No actual login or authentication is required to access the application. The prototype assumes that a dummy professor account is already logged in.
 
 Website URL:  https://project-ed-tech-level-up.vercel.app
 Github repo: Manu-Mahi/ProjectEdTechLevelUp 
@@ -105,7 +103,7 @@ Note for Windows users: If npm commands do not work in PowerShell, use npm.cmd i
 - Minor layout differences may occur on smaller screens Adjustjusting browser zoom (50%) is recommended for optimal viewing.
 
 ---
-### Walkthrough Video tasks 1 - 3
+### Walkthrough Video tasks 1 - 3 (Early Prototpe)
 
 Youtube URL: https://youtu.be/EeYwQ5unas4
 
