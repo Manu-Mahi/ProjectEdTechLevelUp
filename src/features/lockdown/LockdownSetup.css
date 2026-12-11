@@ -752,10 +752,47 @@ cursor: pointer;
   background: #E5E2F8;
 }
 
-/* Stack buttons on smaller screens */
+/* Stacking buttons on smaller screens */
 @media (max-width: 700px) {
   .lockdown-setup__bottom-actions {
     flex-direction: column;
     align-items: stretch;
   }
+}
+
+/* Overlay background */
+.lockdown-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(32, 35, 68, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+/* Popup box style*/
+.lockdown-modal {
+  position: relative;
+  width: 100%;
+  max-width: 750px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 14px;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+/* Close button for popup */
+.lockdown-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  border: none;
+  background: transparent;
+  color: #5559a6;
+  font-size: 26px;
+  cursor: pointer;
 }

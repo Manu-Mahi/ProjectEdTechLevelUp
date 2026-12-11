@@ -158,6 +158,7 @@ const handleUploadMaterial = () => {
   // Clears the form after adding the material.
   setMaterialName("");
   setSelectedFile(null);
+  setShowAddMaterial(false);
 };
 
 
@@ -189,6 +190,7 @@ const handleAddExistingMaterial = (materialId) => {
       newMaterial,
     ]);
   }
+   setShowAddMaterial(false);
 };
   //Runs when profesors wants to enable or disable access to material by locking or unlocking it
 const handleToggleLock = (material) => {
@@ -389,130 +391,6 @@ const handleToggleLock = (material) => {
 
 </div>
 
-{/* =====================================
-    ADD MATERIAL SECTION
-====================================== */}
-
-{showAddMaterial && (
-
-  <div className="lockdown-setup__add-panel">
-
-    <h3>Add Course Material</h3>
-
-    <p>
-      Upload a new file or select an existing course material.
-    </p>
-
-    <div className="lockdown-setup__add-options">
-
-      {/* OPTION 1: UPLOAD A NEW FILE */}
-      <div className="lockdown-setup__add-option">
-
-        <h4>
-          <span>↑</span> Upload New Material
-        </h4>
-
-        {/* Professor enters the material's name. */}
-        <label htmlFor="material-name">
-          Material Name
-        </label>
-
-        <input
-          id="material-name"
-          type="text"
-          className="lockdown-setup__input"
-          placeholder="Example: Lecture 3"
-          value={materialName}
-          onChange={(event) => setMaterialName(event.target.value)}
-        />
-
-        {/* Allows the professor to select a file. */}
-        <label htmlFor="material-file">
-          Select File
-        </label>
-
-        <input
-          id="material-file"
-          type="file"
-          className="lockdown-setup__file-input"
-          accept=".pdf,.ppt,.pptx,.doc,.docx"
-          onChange={(event) =>
-            setSelectedFile(event.target.files?.[0] ?? null)
-          }
-        />
-
-        {/* Adds the selected file to the materials list. */}
-        <button
-          type="button"
-          className="lockdown-setup__add-submit"
-          onClick={handleUploadMaterial}
-        >
-          Upload Material
-        </button>
-
-      </div>
-
-
-      {/* OPTION 2: ADD AN EXISTING COURSE FILE */}
-      <div className="lockdown-setup__add-option">
-
-        <h4>
-          <span>▤</span> Existing Course Materials
-        </h4>
-
-        <label htmlFor="existing-material">
-          Choose a material
-        </label>
-
-        {/* Displays materials that have not already been added. */}
-        <select
-          id="existing-material"
-          className="lockdown-setup__input"
-          defaultValue=""
-        >
-
-          <option value="" disabled>
-            Select a material
-          </option>
-
-          {availableMaterials
-            .filter(
-              (item) =>
-                !selectedMaterials.some(
-                  (selected) => selected.id === item.id
-                )
-            )
-            .map((item) => (
-              <option key={item.id} value={item.id}>
-                {getName(item)}
-              </option>
-            ))}
-
-        </select>
-
-        {/* Adds the selected existing material. */}
-        <button
-          type="button"
-          className="lockdown-setup__add-submit"
-          onClick={() => {
-            const select = document.getElementById("existing-material");
-
-            if (select.value) {
-              handleAddExistingMaterial(select.value);
-              select.value = "";
-            }
-          }}
-        >
-          Add Existing Material
-        </button>
-
-      </div>
-
-    </div>
-
-  </div>
-
-)}
 
           </div>
 
@@ -649,7 +527,148 @@ const handleToggleLock = (material) => {
         </div>
 
       </section>
+      {/* Add Material Popup */}
+{showAddMaterial && (
+  <div
+    className="lockdown-modal-overlay"
+    onClick={() => setShowAddMaterial(false)}
+  >
+    <div
+      className="lockdown-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lockdown-add-material-title"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <button
+        type="button"
+        className="lockdown-modal-close"
+        onClick={() => setShowAddMaterial(false)}
+        aria-label="Close Add Material popup"
+      >
+        ×
+      </button>
 
+      <div className="lockdown-setup__add-panel">
+        <h3 id="lockdown-add-material-title">Add Course Material</h3>
+
+        <p>
+          Upload a new file or select an existing course material.
+        </p>
+
+        <div className="lockdown-setup__add-options">
+
+      {/* OPTION 1: UPLOAD A NEW FILE */}
+      <div className="lockdown-setup__add-option">
+
+        <h4>
+          <span>↑</span> Upload New Material
+        </h4>
+
+        {/* Professor enters the material's name. */}
+        <label htmlFor="material-name">
+          Material Name
+        </label>
+
+        <input
+          id="material-name"
+          type="text"
+          className="lockdown-setup__input"
+          placeholder="Example: Lecture 3"
+          value={materialName}
+          onChange={(event) => setMaterialName(event.target.value)}
+        />
+
+        {/* Allows the professor to select a file. */}
+        <label htmlFor="material-file">
+          Select File
+        </label>
+
+        <input
+          id="material-file"
+          type="file"
+          className="lockdown-setup__file-input"
+          accept=".pdf,.ppt,.pptx,.doc,.docx"
+          onChange={(event) =>
+            setSelectedFile(event.target.files?.[0] ?? null)
+          }
+        />
+
+        {/* Adds the selected file to the materials list. */}
+        <button
+          type="button"
+          className="lockdown-setup__add-submit"
+          onClick={handleUploadMaterial}
+        >
+          Upload Material
+        </button>
+
+      </div>
+
+
+      {/* OPTION 2: ADD AN EXISTING COURSE FILE */}
+      <div className="lockdown-setup__add-option">
+
+        <h4>
+          <span>▤</span> Existing Course Materials
+        </h4>
+
+        <label htmlFor="existing-material">
+          Choose a material
+        </label>
+
+        {/* Displays materials that have not already been added. */}
+        <select
+          id="existing-material"
+          className="lockdown-setup__input"
+          defaultValue=""
+        >
+
+          <option value="" disabled>
+            Select a material
+          </option>
+
+          {availableMaterials
+            .filter(
+              (item) =>
+                !selectedMaterials.some(
+                  (selected) => selected.id === item.id
+                )
+            )
+            .map((item) => (
+              <option key={item.id} value={item.id}>
+                {getName(item)}
+              </option>
+            ))}
+
+        </select>
+
+        {/* Adds the selected existing material. */}
+        <button
+          type="button"
+          className="lockdown-setup__add-submit"
+          onClick={() => {
+            const select = document.getElementById("existing-material");
+
+            if (select.value) {
+              handleAddExistingMaterial(select.value);
+              select.value = "";
+            }
+          }}
+        >
+          Add Existing Material
+        </button>
+
+          </div> {/* End Existing Material option */}
+
+    </div> {/* End add-options */}
+
+  </div> {/* End add-panel */}
+
+</div> {/* End modal */}
+
+</div>
+)}
     </main>
   );
 }
