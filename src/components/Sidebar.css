@@ -49,15 +49,60 @@
 /* Profile Icon on botton left of navbar */
 .sidebar-profile {
     margin-top: auto;
+    margin-bottom: 12px;
     padding: 20px;
+    cursor: pointer;
     display: flex;
-    justify-content: flex-start;
+    margin-left: 8px;
+    margin-right: 8px;
+    gap: 12px;
+    cursor: pointer;
+    border-radius: 4px;
     align-items: center;
+    transition: 0.2s all ease-in-out;
+}
+
+/* profile hover state */
+.sidebar-profile:hover {
+    background-color: #E5E2F8;
+}
+
+/* active state for profile */
+.sidebar-profile.active-profile {
+    background-color: #E5E2F8;
+}
+
+/* styling "profile" text */
+.profile-text {
+    font-size: 16px;
+    color: #E5E2F8;
+    font-weight: 600;
+}
+
+/* styling profile icon in active state */
+.sidebar-profile.active-profile .sidebar-profile-icon {
+    filter: none;
+}
+
+/* styling "profile" text in active state */
+.sidebar-profile.active-profile .profile-text {
+    color: #202344;
+}
+
+/* styling profile icon for hover state */
+.sidebar-profile:hover .sidebar-profile-icon {
+    filter: none;
+}
+
+/* styling profile text for hover state */
+.sidebar-profile:hover .profile-text {
+    color: #202344;
 }
 
 .sidebar-profile-icon {
-    width: 48px;
-    height: 48px;
+    width: 36px;
+    height: 36px;
     object-fit: contain;
+    transition: 0.2s ease;
     filter: brightness(0) invert(1);
 }
