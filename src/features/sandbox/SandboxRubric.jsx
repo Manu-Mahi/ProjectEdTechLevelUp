@@ -261,14 +261,14 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext, on
                 
                 <div className="sandbox-rubric-navigation">
                     <button className="sandbox-rubric-back" onClick={() => onPrevious&&onPrevious()}>
-                        Return to Group Management
+                        Previous
                     </button>
                     <button
                         className="sandbox-rubric-next"
                         disabled={!canContinue}
                         onClick={() => canContinue && setShowConfirmationModal(true)}
                     >
-                        View Project Summary
+                        View Project Summary →
                     </button>
                 </div>
             </div>
@@ -336,7 +336,7 @@ function SandboxRubric({project, groups, rubric, dueDate, onPrevious, onNext, on
                             <button 
                             className="sandbox-confirmation-navigation-button sandbox-rubric-confirmation-back"
                             onClick={() => setShowConfirmationModal(false)}>
-                                Go Back to Edit
+                                Cancel
                             </button>
                             <button 
                             className="sandbox-confirmation-navigation-button sandbox-rubric-confirmation-complete"
