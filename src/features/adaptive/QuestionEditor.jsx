@@ -1,7 +1,5 @@
-
 import { useState, useRef } from "react";
 import "./QuestionEditor.css";
-
 
 const difficulties = ["Easy", "Medium", "Difficult"];
 
@@ -10,7 +8,8 @@ const startingQuestions = {
     {
       id: 1,
       difficulty: "Easy",
-      question: "Which neurotransmitter is primarily responsible for memory formation?",
+      question:
+        "Which neurotransmitter is primarily responsible for memory formation?",
       source: "Lecture 1",
       options: ["Acetylcholine", "Dopamine", "Serotonin", "GABA"],
       correctAnswer: "Acetylcholine",
@@ -37,7 +36,8 @@ const startingQuestions = {
     {
       id: 4,
       difficulty: "Difficult",
-      question: "Explain how neural plasticity contributes to long-term memory retention.",
+      question:
+        "Explain how neural plasticity contributes to long-term memory retention.",
       source: "Reading 2",
       options: ["Neural connections change with experience"],
       correctAnswer: "Neural connections change with experience",
@@ -78,8 +78,13 @@ const validateForm = (data) => {
   const found = {};
   const filled = data.options.filter((option) => option.trim());
 
+  // Requiring at least 3 words to prevent incomplete question entries.
+  const wordCount = data.question.trim().split(/\s+/).filter(Boolean).length;
+
   if (!data.question.trim()) {
     found.question = "Enter the question text.";
+  } else if (wordCount < 3) {
+    found.question = "Question must contain at least 3 words.";
   }
 
   if (filled.length < data.options.length) {
@@ -103,7 +108,6 @@ const validateForm = (data) => {
 
   return found;
 };
-
 
 function QuestionEditor({
   onSaveDraft,
@@ -137,19 +141,19 @@ function QuestionEditor({
 
   const [showAddOptions, setShowAddOptions] = useState(false);
   const [showQuestionEditor, setShowQuestionEditor] = useState(
-    Boolean(questionToOpen)
+    Boolean(questionToOpen),
   );
   const [showUpload, setShowUpload] = useState(false);
 
   const [selectedDifficulty, setSelectedDifficulty] = useState(
-    questionToOpen ? questionToOpen.difficulty : "Easy"
+    questionToOpen ? questionToOpen.difficulty : "Easy",
   );
   const [editingId, setEditingId] = useState(
-    questionToOpen ? questionToOpen.id : null
+    questionToOpen ? questionToOpen.id : null,
   );
 
   const [formData, setFormData] = useState(
-    questionToOpen ? questionToForm(questionToOpen) : emptyQuestion
+    questionToOpen ? questionToForm(questionToOpen) : emptyQuestion,
   );
   const [selectedFile, setSelectedFile] = useState(null);
   const [saveMessage, setSaveMessage] = useState("");
@@ -276,7 +280,7 @@ function QuestionEditor({
 
       const updatedQuestions = editingId
         ? currentQuestions.map((question) =>
-            question.id === editingId ? newQuestion : question
+            question.id === editingId ? newQuestion : question,
           )
         : [...currentQuestions, newQuestion];
 
@@ -305,7 +309,7 @@ function QuestionEditor({
     setQuestions((previous) => ({
       ...previous,
       [selectedCourse]: previous[selectedCourse].filter(
-        (question) => question.id !== id
+        (question) => question.id !== id,
       ),
     }));
 
@@ -364,86 +368,80 @@ function QuestionEditor({
     setSelectedFile(event.target.files?.[0] || null);
   };
 
-
   const getQuestionsByDifficulty = (difficulty) => {
     return courseQuestions.filter(
-      (question) => question.difficulty === difficulty
+      (question) => question.difficulty === difficulty,
     );
   };
 
   return (
     <div className="question-editor">
       {/* Page heading */}
-     <div className="qe-header">
-  <div className="qe-heading">
-    <div className="qe-heading-icon">🧠</div>
+      <div className="qe-header">
+        <div className="qe-heading">
+          <div className="qe-heading-icon">🧠</div>
 
-    <div>
-      <div className="qe-title-row">
-        <h1>Adaptive Learning</h1>
+          <div>
+            <div className="qe-title-row">
+              <h1>Adaptive Learning</h1>
 
-        {isDraftSaved && (
-          <span className="qe-draft-status">Draft</span>
-        )}
+              {isDraftSaved && <span className="qe-draft-status">Draft</span>}
 
-        <div className="qe-tooltip-wrapper">
+              <div className="qe-tooltip-wrapper">
+                <button
+                  type="button"
+                  className="qe-info-icon"
+                  aria-label="About Adaptive Learning"
+                >
+                  i
+                </button>
+
+                <div className="qe-tooltip">
+                  Assign questions by difficulty, specify point values, and
+                  define source material.
+                </div>
+              </div>
+            </div>
+
+            <p>
+              Create and organize questions by difficulty for adaptive
+              assessments.
+            </p>
+          </div>
+        </div>
+
+        <div className="qe-header-actions">
           <button
             type="button"
-            className="qe-info-icon"
-            aria-label="About Adaptive Learning"
+            className="qe-save-draft-button"
+            onClick={handleSaveDraft}
           >
-            i
+            Save Draft
           </button>
-
-          <div className="qe-tooltip">
-            Assign questions by difficulty, specify point values, and define source material.
-          </div>
         </div>
       </div>
 
-      <p>
-        Create and organize questions by difficulty for adaptive
-        assessments.
-      </p>
-    </div>
-  </div>
+      {saveMessage && (
+        <div className="qe-toast" role="status" aria-live="polite">
+          <span className="qe-toast-icon">
+            <span>✓</span>
+          </span>
 
-  <div className="qe-header-actions">
-    <button
-      type="button"
-      className="qe-save-draft-button"
-      onClick={handleSaveDraft}
-    >
-      Save Draft
-    </button>
-  </div>
-</div>
+          <div className="qe-toast-content">
+            <strong>Draft saved successfully!</strong>
+            <small>Your changes have been saved.</small>
+          </div>
 
-     {saveMessage && (
-  <div
-    className="qe-toast"
-    role="status"
-    aria-live="polite"
-  >
-    <span className="qe-toast-icon">
-      <span>✓</span>
-    </span>
-
-    <div className="qe-toast-content">
-      <strong>Draft saved successfully!</strong>
-      <small>Your changes have been saved.</small>
-    </div>
-
-    <button
-  type="button"
-  className="qe-toast-close"
-  aria-label="Close notification"
-  onClick={() => setSaveMessage(false)}
->
-  ×
-</button>
-  </div>
-)}
+          <button
+            type="button"
+            className="qe-toast-close"
+            aria-label="Close notification"
+            onClick={() => setSaveMessage(false)}
+          >
+            ×
+          </button>
+        </div>
+      )}
 
       {/* Course selection */}
       <div className="qe-course-row">
@@ -471,9 +469,7 @@ function QuestionEditor({
             key={difficulty}
           >
             <div className="qe-difficulty-heading">
-              <span className="qe-difficulty-label">
-                {difficulty}
-              </span>
+              <span className="qe-difficulty-label">{difficulty}</span>
 
               <div className="qe-points-row">
                 <label htmlFor={`points-${difficulty}`}>
@@ -538,9 +534,7 @@ function QuestionEditor({
                     </div>
                   </div>
 
-                  <p className="qe-question-text">
-                    {question.question}
-                  </p>
+                  <p className="qe-question-text">{question.question}</p>
                 </article>
               ))}
             </div>
@@ -559,11 +553,7 @@ function QuestionEditor({
 
       {/* Bottom navigation */}
       <div className="qe-bottom-actions">
-        <button
-          type="button"
-          className="qe-back-button"
-          onClick={onPrevious}
-        >
+        <button type="button" className="qe-back-button" onClick={onPrevious}>
           Previous
         </button>
 
@@ -583,10 +573,7 @@ function QuestionEditor({
       </div>
       {/* Choose manual entry or upload */}
       {showAddOptions && (
-        <div
-          className="qe-modal-overlay"
-          onClick={closeAddOptions}
-        >
+        <div className="qe-modal-overlay" onClick={closeAddOptions}>
           <div
             className="qe-modal qe-options-modal"
             onClick={(event) => event.stopPropagation()}
@@ -658,10 +645,7 @@ function QuestionEditor({
 
       {/* Manual question editor */}
       {showQuestionEditor && (
-        <div
-          className="qe-modal-overlay"
-          onClick={closeQuestionEditor}
-        >
+        <div className="qe-modal-overlay" onClick={closeQuestionEditor}>
           <form
             className="qe-modal qe-editor-modal"
             onSubmit={handleSaveQuestion}
@@ -684,7 +668,10 @@ function QuestionEditor({
             </p>
 
             <label htmlFor="qe-question">
-              Question <span className="qe-required" aria-hidden="true">*</span>
+              Question{" "}
+              <span className="qe-required" aria-hidden="true">
+                *
+              </span>
             </label>
             <textarea
               id="qe-question"
@@ -695,7 +682,9 @@ function QuestionEditor({
               }
               placeholder="Enter your question..."
               aria-invalid={Boolean(errors.question)}
-              aria-describedby={errors.question ? "qe-question-error" : undefined}
+              aria-describedby={
+                errors.question ? "qe-question-error" : undefined
+              }
             />
             {errors.question && (
               <p id="qe-question-error" className="qe-field-error" role="alert">
@@ -705,7 +694,9 @@ function QuestionEditor({
 
             <label>
               Answer choices (all four){" "}
-              <span className="qe-required" aria-hidden="true">*</span>
+              <span className="qe-required" aria-hidden="true">
+                *
+              </span>
             </label>
 
             {formData.options.map((option, index) => (
@@ -718,8 +709,8 @@ function QuestionEditor({
                       ? "qe-field--error"
                       : ""
                     : errors.options
-                    ? "qe-field--error"
-                    : ""
+                      ? "qe-field--error"
+                      : ""
                 }
                 value={option}
                 onChange={(event) =>
@@ -727,7 +718,9 @@ function QuestionEditor({
                 }
                 placeholder={`Option ${String.fromCharCode(65 + index)}`}
                 aria-invalid={Boolean(errors.options)}
-                aria-describedby={errors.options ? "qe-options-error" : undefined}
+                aria-describedby={
+                  errors.options ? "qe-options-error" : undefined
+                }
               />
             ))}
             {errors.options && (
@@ -737,7 +730,10 @@ function QuestionEditor({
             )}
 
             <label htmlFor="qe-correct-answer">
-              Correct answer <span className="qe-required" aria-hidden="true">*</span>
+              Correct answer{" "}
+              <span className="qe-required" aria-hidden="true">
+                *
+              </span>
             </label>
             <select
               id="qe-correct-answer"
@@ -747,7 +743,9 @@ function QuestionEditor({
                 handleFormChange("correctAnswer", event.target.value)
               }
               aria-invalid={Boolean(errors.correctAnswer)}
-              aria-describedby={errors.correctAnswer ? "qe-correct-error" : undefined}
+              aria-describedby={
+                errors.correctAnswer ? "qe-correct-error" : undefined
+              }
             >
               <option value="">Select correct answer</option>
               {formData.options
@@ -775,9 +773,7 @@ function QuestionEditor({
               placeholder="Example: Lecture 1 or Reading 2"
             />
 
-            <label htmlFor="qe-explanation">
-              Explanation (optional)
-            </label>
+            <label htmlFor="qe-explanation">Explanation (optional)</label>
             <textarea
               id="qe-explanation"
               value={formData.explanation}
@@ -806,10 +802,7 @@ function QuestionEditor({
 
       {/* Confirm before deleting a question */}
       {deleteTarget && (
-        <div
-          className="qe-modal-overlay"
-          onClick={() => setDeleteTarget(null)}
-        >
+        <div className="qe-modal-overlay" onClick={() => setDeleteTarget(null)}>
           <div
             className="qe-modal qe-delete-modal"
             role="alertdialog"
@@ -848,10 +841,7 @@ function QuestionEditor({
 
       {/* Upload existing questions */}
       {showUpload && (
-        <div
-          className="qe-modal-overlay"
-          onClick={() => setShowUpload(false)}
-        >
+        <div className="qe-modal-overlay" onClick={() => setShowUpload(false)}>
           <div
             className="qe-modal qe-upload-modal"
             onClick={(event) => event.stopPropagation()}
@@ -883,9 +873,7 @@ function QuestionEditor({
             </label>
 
             {selectedFile && (
-              <p className="qe-selected-file">
-                Selected: {selectedFile.name}
-              </p>
+              <p className="qe-selected-file">Selected: {selectedFile.name}</p>
             )}
 
             <div className="qe-modal-footer">
@@ -903,7 +891,7 @@ function QuestionEditor({
                 disabled={!selectedFile}
                 onClick={() => {
                   alert(
-                    "The file is selected. Question extraction and importing will need to be connected."
+                    "The file is selected. Question extraction and importing will need to be connected.",
                   );
                   setShowUpload(false);
                   setSelectedFile(null);
