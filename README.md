@@ -33,7 +33,8 @@ EdTech LevelUp is an educational assessment platform designed to help older prof
 No actual login or authentication is required to access the application. The prototype assumes that a dummy professor account is already logged in.
 
 Website URL:  https://project-ed-tech-level-up.vercel.app
-Github repo: Manu-Mahi/ProjectEdTechLevelUp 
+
+Github repo: Manu-Mahi/ProjectEdTechLevelUp
 
 ---
 ### How to use the application
