@@ -42,7 +42,7 @@ No login or authentication is required to access the application. The prototype 
 **Access Links**
 
 - **Website URL:**  https://project-ed-tech-level-up.vercel.app
-- **Github repo:** Manu-Mahi/ProjectEdTechLevelUp 
+- **Github repo:** https://Manu-Mahi/ProjectEdTechLevelUp 
 
 
 
