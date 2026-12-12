@@ -30,11 +30,17 @@ EdTech LevelUp is an educational assessment platform designed to help older prof
 ---
 ### How to access the website
 
-No actual login or authentication is required to access the application. The prototype assumes that a dummy professor account is already logged in.
+No login or authentication is required to access the application. The prototype assumes that a dummy professor account is already logged in.
 
-Website URL:  https://project-ed-tech-level-up.vercel.app
+**Device & Browser requirments**
+**Target Device:** Desktop or laptop computer.
+**Operating System:** No specific OS restrictions. Compatible with Windows, macOS, and Linux.
+**Browser:** Modern web browser such as Google Chrome, Microsoft Edge, Firefox, or Safari.
 
-Github repo: Manu-Mahi/ProjectEdTechLevelUp
+**Access Links**
+**Website URL:**  https://project-ed-tech-level-up.vercel.app
+**Github repo:** Manu-Mahi/ProjectEdTechLevelUp 
+
 
 ---
 ### How to use the application
@@ -84,29 +90,29 @@ Requirements:
 
 Instructions:
 1) Open the Manu-Mahi/ProjectEdTechLevelUp  repository.
-2) Click Code -> Download Zip and extract the downloaded folder 
+2) Click **Code -> Download Zip** and extract the downloaded folder 
 3) Open the extracted project folder containing package.json in VS code.
-4) Open the terminal in VS COde by selecting Terminal -> New Terminal
-5) Enter npm install to install required dependencies
-6) Enter npm run dev to start the application
-7) Open the local URL displayed in the terminal (Eg: http://localhost:5173) in your browser.
+4) Open the terminal in VS COde by selecting **Terminal -> New Terminal**
+5) Enter **npm install** to install required dependencies
+6) Enter **npm run dev** to start the application
+7) Open the **local URL** displayed in the terminal (Eg: http://localhost:5173) in your browser.
 
 
-Note for Windows users: If npm commands do not work in PowerShell, use npm.cmd install and npm.cmd run dev instead.
+**Note for Windows users**: If npm commands do not work in PowerShell, use npm.cmd install and npm.cmd run dev instead.
 
 ---
 ### Limitations
 
-- Since we focused heavily on just what we need for the 3 task flows, we only made the group template functional in the sandbox, the other two templates are not but it is a similar concept as the group template 
-- For the exams we only have the bio and chem exam as our examples, the idea is that it would sync with a learning platform to automatically update but there’s not currently an option to add your own exam
-- Maybe minor padding or space differences across pages, although the color palette is consistent.
+- In Sandbox mode only the Group Projects template is available to use. The Open Notes and Group Quiz templates are currently locked since we focused on implementing the Group Projects flow for our prototype.
+- Only sample BIO and CHEM exams are available. The prototype does not currently support adding new exams.
 - Any AI features in app are hardcoded.
 - Minor layout differences may occur on smaller screens.
+- The prototype assumes a professor is already logged in using a dummy account. Actual login and authentication functionality are not implemented.
 
 ---
 ### Walkthrough Video tasks 1 - 3 (Early Prototpe)
 
-Youtube URL: https://youtu.be/EeYwQ5unas4
+**Youtube URL:** https://youtu.be/EeYwQ5unas4
 
 
 
