@@ -101,7 +101,6 @@ Note for Windows users: If npm commands do not work in PowerShell, use npm.cmd i
 - For the exams we only have the bio and chem exam as our examples, the idea is that it would sync with a learning platform to automatically update but there’s not currently an option to add your own exam
 - Maybe minor padding or space differences across pages, although the color palette is consistent.
 - Any AI features in app are hardcoded.
-- Minor layout differences may occur on smaller screens Adjustjusting browser zoom (50%) is recommended for optimal viewing.
 
 ---
 ### Walkthrough Video tasks 1 - 3 (Early Prototpe)
