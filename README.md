@@ -34,15 +34,15 @@ No login or authentication is required to access the application. The prototype 
 
 **Device & Browser requirments**
 
-**Target Device:** Desktop or laptop computer.
-**Operating System:** No specific OS restrictions. Compatible with Windows, macOS, and Linux.
-**Browser:** Modern web browser such as Google Chrome, Microsoft Edge, Firefox, or Safari.
+- **Target Device:** Desktop or laptop computer.
+- **Operating System:** No specific OS restrictions. Compatible with Windows, macOS, and Linux.
+- **Browser:** Modern web browser such as Google Chrome, Microsoft Edge, Firefox, or Safari.
 
 
 **Access Links**
 
-**Website URL:**  https://project-ed-tech-level-up.vercel.app
-**Github repo:** Manu-Mahi/ProjectEdTechLevelUp 
+- **Website URL:**  https://project-ed-tech-level-up.vercel.app
+- **Github repo:** Manu-Mahi/ProjectEdTechLevelUp 
 
 
 
